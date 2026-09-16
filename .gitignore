@@ -7,3 +7,8 @@ next-env.d.ts
 .vinext/
 .wrangler/
 .DS_Store
+.impeccable
+.claude
+.codex
+.cursor
+.PRODUCT.md
