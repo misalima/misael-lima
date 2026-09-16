@@ -1,0 +1,22 @@
+"use client"
+
+import { ProjectCard } from "@/components/projects/project-card"
+import { Section, SectionHeading } from "@/components/layout/section"
+import { localizedProjects } from "@/i18n/localize"
+import { useLocale } from "@/i18n/provider"
+
+export function SelectedWork() {
+  const { locale, t } = useLocale()
+  const projects = localizedProjects(locale).filter((project) => project.featured)
+
+  return (
+    <Section id="work">
+      <SectionHeading title={t.selectedWork} description={t.selectedWorkDescription} />
+      <div className="mt-8 space-y-10">
+        {projects.map((project) => (
+          <ProjectCard key={project.slug} project={project} />
+        ))}
+      </div>
+    </Section>
+  )
+}
