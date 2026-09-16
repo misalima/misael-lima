@@ -3,7 +3,7 @@
 import { SOCIAL_LINKS } from "@/config/links"
 import { SITE } from "@/config/site"
 import { Container } from "@/components/layout/section"
-import { IconGithub, IconLinkedin } from "@/components/ui/icons"
+import { IconGithub, IconInstagram, IconLinkedin } from "@/components/ui/icons"
 import { MediumIcon } from "@/components/ui/medium-icon"
 import { useLocale } from "@/i18n/provider"
 
@@ -13,6 +13,7 @@ export function Footer() {
     { href: SOCIAL_LINKS.linkedin, label: "LinkedIn", icon: IconLinkedin },
     { href: SOCIAL_LINKS.github, label: "GitHub", icon: IconGithub },
     { href: SOCIAL_LINKS.medium, label: "Medium", icon: MediumIcon },
+    { href: SOCIAL_LINKS.instagram, label: "Instagram", icon: IconInstagram },
   ]
 
   return (

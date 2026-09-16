@@ -2,7 +2,7 @@ export const SOCIAL_LINKS = {
   github: "https://github.com/misalima",
   linkedin: "https://www.linkedin.com/in/misaellima",
   medium: "https://medium.com/@misael.lima",
-  instagram: "https://instagram.com/misael.limaa",
+  instagram: "https://www.instagram.com/misael.limaa/",
   email: "mailto:misael.alisson14@gmail.com",
 } as const
 

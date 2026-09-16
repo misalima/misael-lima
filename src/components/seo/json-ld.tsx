@@ -1,3 +1,4 @@
+import { SOCIAL_LINKS } from "@/config/links"
 import { SITE } from "@/config/site"
 
 export function JsonLd() {
@@ -7,6 +8,12 @@ export function JsonLd() {
     name: SITE.name,
     jobTitle: "Software Engineer",
     url: SITE.url,
+    sameAs: [
+      SOCIAL_LINKS.github,
+      SOCIAL_LINKS.linkedin,
+      SOCIAL_LINKS.medium,
+      SOCIAL_LINKS.instagram,
+    ],
     address: {
       "@type": "PostalAddress",
       addressCountry: "BR",

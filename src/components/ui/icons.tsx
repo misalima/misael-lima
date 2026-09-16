@@ -1,4 +1,4 @@
-import { TbArrowDown, TbArrowRight, TbArrowUpRight, TbBrandGithub, TbBrandLinkedin, TbMail, TbMenu2, TbX } from "react-icons/tb"
+import { TbArrowDown, TbArrowRight, TbArrowUpRight, TbBrandGithub, TbBrandInstagram, TbBrandLinkedin, TbMail, TbMenu2, TbX } from "react-icons/tb"
 import { cn } from "@/lib/utils"
 
 const chrome = "size-3.5 shrink-0"
@@ -13,6 +13,10 @@ export function IconGithub({ className }: { className?: string }) {
 
 export function IconLinkedin({ className }: { className?: string }) {
   return <TbBrandLinkedin className={cn(chrome, className)} aria-hidden="true" />
+}
+
+export function IconInstagram({ className }: { className?: string }) {
+  return <TbBrandInstagram className={cn(chrome, className)} aria-hidden="true" />
 }
 
 export function IconMenu({ className }: { className?: string }) {
