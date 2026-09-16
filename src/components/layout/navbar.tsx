@@ -12,8 +12,9 @@ import { useLocale } from "@/i18n/provider"
 
 const NAV = [
   { hash: "work", page: "/work" },
-  { hash: "about", page: "/about" },
+  { hash: "experience" },
   { hash: "writing" },
+  { hash: "about" },
   { hash: "contact" },
 ] as const
 
@@ -77,13 +78,13 @@ export function Navbar() {
   const dialogRef = useRef<HTMLDivElement>(null)
   const previouslyFocused = useRef<HTMLElement | null>(null)
 
-  const routeActive =
-    pathname.startsWith("/work") ? "work" : pathname.startsWith("/about") ? "about" : null
+  const routeActive = pathname.startsWith("/work") ? "work" : null
   const activeHash = onHome ? section : routeActive
   const labels: Record<string, string> = {
     work: t.work,
-    about: t.about,
+    experience: t.experience,
     writing: t.writing,
+    about: t.about,
     contact: t.contact,
   }
 

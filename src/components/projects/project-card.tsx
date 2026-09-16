@@ -29,7 +29,7 @@ export function ProjectCard({
             alt={project.media.heroAlt}
             fallback={project.media.heroType}
             title={project.name}
-            className="aspect-[16/10] w-full border border-line transition-[border-color] duration-200 group-hover:border-accent group-focus-visible:border-accent"
+            className="aspect-[16/10] w-full border border-line transition-[border-color] duration-200 ease-[var(--ease-out-soft)] group-hover:border-accent group-focus-visible:border-accent"
           />
           <div className="min-w-0 pb-1">
             <p className="text-sm text-faint">{project.categories.join(" · ")}</p>
@@ -40,7 +40,7 @@ export function ProjectCard({
             ) : null}
             <span className="mt-6 inline-flex items-center gap-2 text-sm text-mute transition-colors duration-200 group-hover:text-accent-strong">
               {cta}
-              <IconArrowRight />
+              <IconArrowRight className="transition-transform duration-200 ease-[var(--ease-out-soft)] group-hover:translate-x-0.5" />
             </span>
           </div>
         </Link>
@@ -67,7 +67,7 @@ export function ProjectCard({
             </p>
             <span className="mt-6 inline-flex items-center gap-2 text-sm text-mute transition-colors duration-200 group-hover:text-accent-strong">
               {cta}
-              <IconArrowRight />
+              <IconArrowRight className="transition-transform duration-200 ease-[var(--ease-out-soft)] group-hover:translate-x-0.5" />
             </span>
           </div>
           <ProjectMedia
@@ -75,7 +75,7 @@ export function ProjectCard({
             alt={project.media.heroAlt}
             fallback={project.media.heroType}
             title={project.name}
-            className="order-1 aspect-[16/10] w-full border border-line transition-[border-color] duration-200 group-hover:border-accent group-focus-visible:border-accent lg:order-2"
+            className="order-1 aspect-[16/10] w-full border border-line transition-[border-color] duration-200 ease-[var(--ease-out-soft)] group-hover:border-accent group-focus-visible:border-accent lg:order-2"
           />
         </Link>
       </article>
@@ -98,7 +98,7 @@ export function ProjectCard({
           )}
         >
           {cta}
-          <IconArrowRight />
+          <IconArrowRight className="transition-transform duration-200 ease-[var(--ease-out-soft)] group-hover:translate-x-0.5" />
         </span>
       </Link>
     </article>

@@ -50,10 +50,6 @@ export function About({ heading = "h2" }: { heading?: "h1" | "h2" }) {
               </div>
             ))}
           </dl>
-          <div className="mt-10">
-            <h3 className="text-xl tracking-[-0.02em] text-ink sm:text-2xl">{t.exploring}</h3>
-            <p className="mt-3 text-sm leading-6 text-mute">{profile.exploring}</p>
-          </div>
         </div>
       </div>
     </Section>

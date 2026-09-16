@@ -12,9 +12,9 @@ export function Hero() {
   const { t } = useLocale()
 
   return (
-    <section className="pt-8 pb-4 sm:pt-12 sm:pb-5">
-      <div className="mx-auto grid max-w-6xl grid-cols-1 items-start gap-10 px-5 sm:px-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.75fr)] lg:items-center lg:gap-16">
-        <div>
+    <section className="flex min-h-[calc(100svh-4rem)] flex-col justify-center py-12 sm:py-16">
+      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-start gap-10 px-5 sm:px-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.75fr)] lg:items-center lg:gap-16">
+        <div className="hero-copy">
           <h1 className="max-w-[10ch] text-[clamp(2.75rem,7vw,5rem)] leading-[0.98] tracking-[-0.035em] text-ink">
             {SITE.name}
           </h1>
@@ -32,7 +32,7 @@ export function Hero() {
               href={SOCIAL_LINKS.linkedin}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex min-h-11 items-center gap-2 text-sm text-mute transition-colors hover:text-accent-strong"
+              className="inline-flex min-h-11 items-center gap-2 text-sm text-mute transition-colors duration-200 hover:text-accent-strong"
             >
               <IconLinkedin />
               LinkedIn
@@ -41,7 +41,7 @@ export function Hero() {
               href={SOCIAL_LINKS.github}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex min-h-11 items-center gap-2 text-sm text-mute transition-colors hover:text-accent-strong"
+              className="inline-flex min-h-11 items-center gap-2 text-sm text-mute transition-colors duration-200 hover:text-accent-strong"
             >
               <IconGithub />
               GitHub
@@ -57,10 +57,10 @@ export function Hero() {
               }
               scrollToSection("work")
             }}
-            className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm text-faint transition-colors hover:text-mute"
+            className="group mt-5 inline-flex min-h-11 items-center gap-2 text-sm text-faint transition-colors duration-200 hover:text-mute"
           >
             {t.exploreWork}
-            <IconArrowDown />
+            <IconArrowDown className="transition-transform duration-200 ease-[var(--ease-out-soft)] group-hover:translate-y-0.5" />
           </a>
         </div>
         <HeroPortrait />

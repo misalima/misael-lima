@@ -46,7 +46,7 @@ function ExperienceList({
               </p>
             ) : null}
             <div>
-              <h3 className="font-sans text-base font-medium tracking-[-0.02em] text-ink">{item.title}</h3>
+              <h4 className="font-sans text-base font-medium tracking-[-0.02em] text-ink">{item.title}</h4>
               <p className={`max-w-2xl text-sm leading-6 text-mute ${compact ? "mt-2" : "mt-3"}`}>{item.summary}</p>
               {item.points.length > 0 ? (
                 <ul className="mt-4 max-w-2xl space-y-1.5">
@@ -76,17 +76,17 @@ export function Experience({ heading = "h2" }: { heading?: "h1" | "h2" }) {
   return (
     <Section id="experience">
       <SectionHeading as={heading} title={t.experienceTitle} />
-      <div className="mt-10 space-y-10">
+      <div className="mt-10 space-y-12">
         <div>
-          <p className="text-sm font-medium tracking-[-0.01em] text-faint">{t.softwareExperience}</p>
-          <div className="mt-4">
+          <h3 className="text-xl tracking-[-0.02em] text-ink sm:text-2xl">{t.softwareExperience}</h3>
+          <div className="mt-5">
             <ExperienceList items={software} />
           </div>
         </div>
         {additional.length > 0 ? (
           <div>
-            <p className="text-sm font-medium tracking-[-0.01em] text-faint">{t.additionalExperience}</p>
-            <div className="mt-3">
+            <h3 className="text-xl tracking-[-0.02em] text-ink sm:text-2xl">{t.additionalExperience}</h3>
+            <div className="mt-5">
               <ExperienceList items={additional} compact />
             </div>
           </div>

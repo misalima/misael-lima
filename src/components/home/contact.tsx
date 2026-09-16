@@ -2,7 +2,7 @@
 
 import { Section } from "@/components/layout/section"
 import { ButtonLink } from "@/components/ui/button-link"
-import { IconGithub, IconInstagram, IconLinkedin, IconMail } from "@/components/ui/icons"
+import { IconGithub, IconInstagram, IconLinkedin, IconMail, IconWhatsapp } from "@/components/ui/icons"
 import { MediumIcon } from "@/components/ui/medium-icon"
 import { SOCIAL_LINKS } from "@/config/links"
 import { useLocale } from "@/i18n/provider"
@@ -14,15 +14,14 @@ export function Contact() {
     { href: SOCIAL_LINKS.github, label: "GitHub", icon: IconGithub },
     { href: SOCIAL_LINKS.medium, label: "Medium", icon: MediumIcon },
     { href: SOCIAL_LINKS.instagram, label: "Instagram", icon: IconInstagram },
+    { href: SOCIAL_LINKS.whatsapp, label: "WhatsApp", icon: IconWhatsapp },
   ]
 
   return (
     <Section id="contact">
       <h2 className="max-w-[12ch] text-[clamp(2.25rem,5vw,4rem)] leading-[1.08] text-ink">{t.contact}</h2>
       <p className="mt-4 max-w-xl text-base leading-7 text-mute">{t.hireInvite}</p>
-      <p className="mt-2 max-w-xl text-sm leading-6 text-faint">
-        {t.hireInviteSecondary} {t.timezone}
-      </p>
+      <p className="mt-2 max-w-xl text-sm leading-6 text-faint">{t.timezone}</p>
       <div className="mt-8 flex flex-col items-start gap-6">
         <ButtonLink href={SOCIAL_LINKS.email}>
           <IconMail />

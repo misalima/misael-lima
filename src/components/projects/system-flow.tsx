@@ -46,7 +46,7 @@ export function SystemFlow({ steps }: { steps: SystemFlowStep[] }) {
                 aria-labelledby={`${panelId}-btn-${step.id}`}
                 className={cn(
                   "border-x border-b border-accent/40 bg-panel px-4 py-3 lg:!hidden",
-                  selected ? "max-lg:block" : "hidden",
+                  selected ? "flow-panel max-lg:block" : "hidden",
                 )}
               >
                 <p className="text-sm leading-7 text-mute">{step.explanation}</p>
@@ -61,8 +61,10 @@ export function SystemFlow({ steps }: { steps: SystemFlowStep[] }) {
         className="hidden border-t border-line pt-6 lg:block lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8"
         aria-live="polite"
       >
-        <h3 className="text-xl text-ink">{current?.title}</h3>
-        <p className="mt-3 text-sm leading-7 text-mute">{current?.explanation}</p>
+        <div key={current?.id} className="flow-panel">
+          <h3 className="text-xl text-ink">{current?.title}</h3>
+          <p className="mt-3 text-sm leading-7 text-mute">{current?.explanation}</p>
+        </div>
       </aside>
     </div>
   )

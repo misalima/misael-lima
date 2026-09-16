@@ -84,7 +84,6 @@ export function localizedProfile(locale: Locale) {
     headline: labels.headline,
     summary: labels.summary,
     about: copy.about,
-    exploring: copy.exploring,
     technologies: Object.fromEntries(
       Object.entries(TECHNOLOGIES).map(([group, items]) => [
         labels.techGroups[group as keyof typeof labels.techGroups] ?? group,

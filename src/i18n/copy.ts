@@ -6,19 +6,17 @@ export type { UiCopy }
 export const PROFILE_COPY = {
   en: {
     about: [
-      "Alongside my software engineering work, I currently work as a pedagogical coordinator. That direct exposure to school operations informs how I model workflows and data in education products such as ÉlidaHub and EduNex.",
-      "I currently work in both software development and pedagogical coordination, with my long-term career focused on software engineering.",
+      "Alongside my work as a full-stack developer at Centro de Inovação EDGE, I also work as a pedagogical coordinator in public education. Moving between those two worlds has taught me to turn complex, human workflows into clear data models, rules, and software behavior.",
+      "My engineering work centers on backend architecture and product delivery: modeling domains in PostgreSQL, designing asynchronous workflows, and connecting them to interfaces people can actually use. I work across the stack when a product needs it, while deliberately going deeper on backend and systems engineering.",
+      "Software engineering is my long-term direction. I’m especially interested in backend-focused, product-minded teams — including international remote roles.",
     ],
-    exploring:
-      "Currently deepening background-job reliability, concurrency, and workflow integrations with n8n and Langflow.",
   },
   pt: {
     about: [
-      "Além do trabalho em engenharia de software, atuo como coordenador pedagógico. Esse contato direto com as operações escolares informa como modelo fluxos e dados em produtos de educação como o ÉlidaHub e o EduNex.",
-      "Atualmente atuo tanto em desenvolvimento de software quanto em coordenação pedagógica, com a carreira de longo prazo focada em engenharia de software.",
+      "Além do meu trabalho como desenvolvedor full stack no Centro de Inovação EDGE, atuo como coordenador pedagógico na educação pública. Circular entre esses dois ambientes me ensinou a transformar processos humanos e complexos em modelos de dados, regras e comportamentos explícitos de sistema.",
+      "Meu trabalho em engenharia se concentra em arquitetura de backend e entrega de produto: modelar domínios em PostgreSQL, desenhar fluxos assíncronos e conectá-los a interfaces que as pessoas realmente usam. Atuo em toda a stack quando o produto pede, enquanto aprofundo minha especialização em backend e sistemas.",
+      "Minha direção de longo prazo é a engenharia de software. Tenho especial interesse em times orientados a produto, com foco em backend — inclusive em vagas remotas internacionais.",
     ],
-    exploring:
-      "Agora estou aprofundando processamento confiável em background, concorrência e integrações de fluxo com n8n e Langflow.",
   },
 } as const
 

@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils"
 type ButtonVariant = "primary" | "secondary" | "ghost"
 
 const variants: Record<ButtonVariant, string> = {
-  primary: "bg-accent text-accent-ink hover:bg-accent-strong border-transparent",
+  primary: "bg-accent font-semibold text-accent-ink hover:bg-accent-strong border-transparent",
   secondary: "border-line bg-transparent text-ink hover:border-ink/35 hover:bg-panel",
   ghost: "border-transparent text-mute hover:text-ink",
 }

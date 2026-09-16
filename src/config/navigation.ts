@@ -1,7 +1,8 @@
 export const NAV_ITEMS = [
-  { label: "Work", hash: "work", page: "/work" },
-  { label: "About", hash: "about", page: "/about" },
+  { label: "Projects", hash: "work", page: "/work" },
+  { label: "Experience", hash: "experience" },
   { label: "Writing", hash: "writing" },
+  { label: "About", hash: "about" },
   { label: "Contact", hash: "contact" },
 ] as const
 

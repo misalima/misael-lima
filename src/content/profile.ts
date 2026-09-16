@@ -7,8 +7,9 @@ export const PROFILE = {
   summary:
     "Brazilian software engineer focused on backend systems, end-to-end products, and applied AI.",
   about: [
-    "Alongside my software engineering work, I currently work as a pedagogical coordinator. That direct exposure to school operations informs how I model workflows and data in education products such as ÉlidaHub and EduNex.",
-    "I currently work in both software development and pedagogical coordination, with my long-term career focused on software engineering.",
+    "Alongside my work as a full-stack developer at Centro de Inovação EDGE, I also work as a pedagogical coordinator in public education. Moving between those two worlds has taught me to turn complex, human workflows into clear data models, rules, and software behavior.",
+    "My engineering work centers on backend architecture and product delivery: modeling domains in PostgreSQL, designing asynchronous workflows, and connecting them to interfaces people can actually use. I work across the stack when a product needs it, while deliberately going deeper on backend and systems engineering.",
+    "Software engineering is my long-term direction. I’m especially interested in backend-focused, product-minded teams — including international remote roles.",
   ],
   languages: ["Portuguese", "English"],
 } as const

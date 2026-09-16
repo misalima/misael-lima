@@ -14,6 +14,7 @@ export function JsonLd() {
       SOCIAL_LINKS.medium,
       SOCIAL_LINKS.instagram,
     ],
+    telephone: "+5582988434518",
     address: {
       "@type": "PostalAddress",
       addressCountry: "BR",

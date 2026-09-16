@@ -47,8 +47,24 @@ export function ScrollSetup() {
     firstPass.current = false
 
     if (hash) {
-      const frame = window.requestAnimationFrame(() => scrollToSection(hash, "auto"))
-      return () => window.cancelAnimationFrame(frame)
+      let cancelled = false
+      const go = () => {
+        if (!cancelled && document.getElementById(hash)) scrollToSection(hash, "auto")
+      }
+      // Wait for layout: fonts/images can shift section offsets after the first paint.
+      const frame = window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(go)
+      })
+      if (document.readyState === "complete") {
+        go()
+      } else {
+        window.addEventListener("load", go, { once: true })
+      }
+      return () => {
+        cancelled = true
+        window.cancelAnimationFrame(frame)
+        window.removeEventListener("load", go)
+      }
     }
 
     if (isFirst && navigationType() === "reload") {
