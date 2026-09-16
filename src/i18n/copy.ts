@@ -6,117 +6,91 @@ export type { UiCopy }
 export const PROFILE_COPY = {
   en: {
     about: [
-      "I'm a Brazilian software engineer with a background in Information Systems and education. I spent years working directly with real educational workflows before building software to solve some of those problems.",
-      "Today I work across the stack, with deeper focus on backend engineering, architecture and increasingly production AI applications. I work in English and Portuguese.",
+      "Alongside my software engineering work, I currently work as a pedagogical coordinator. That direct exposure to school operations informs how I model workflows and data in education products such as ÉlidaHub and EduNex.",
+      "I currently work in both software development and pedagogical coordination, with my long-term career focused on software engineering.",
     ],
-    focus: [
-      { title: "Backend systems", body: "Go, Node.js, NestJS, APIs, concurrency, async processing." },
-      { title: "Data and reliability", body: "PostgreSQL, Redis, transactions, queues, reliability." },
-      { title: "End-to-end products", body: "React, Next.js, frontend integration, deployment." },
-      { title: "Applied AI", body: "LLM integrations, AI agents, RAG, structured workflows." },
-    ],
-    exploring: [
-      "Distributed systems",
-      "Reliable background processing",
-      "Production AI systems",
-      "Observability",
-      "System design",
-    ],
+    exploring:
+      "Currently deepening background-job reliability, concurrency, and workflow integrations with n8n and Langflow.",
   },
   pt: {
     about: [
-      "Sou um engenheiro de software brasileiro, com formação em Sistemas de Informação e passagem pela educação. Passei anos em contato direto com rotinas escolares antes de construir software para parte desses problemas.",
-      "Hoje trabalho em toda a stack, com mais profundidade em backend, arquitetura e, cada vez mais, aplicações de IA em produção. Trabalho em inglês e em português.",
+      "Além do trabalho em engenharia de software, atuo como coordenador pedagógico. Esse contato direto com as operações escolares informa como modelo fluxos e dados em produtos de educação como o ÉlidaHub e o EduNex.",
+      "Atualmente atuo tanto em desenvolvimento de software quanto em coordenação pedagógica, com a carreira de longo prazo focada em engenharia de software.",
     ],
-    focus: [
-      { title: "Sistemas de backend", body: "Go, Node.js, NestJS, APIs, concorrência, processamento assíncrono." },
-      { title: "Dados e confiabilidade", body: "PostgreSQL, Redis, transações, filas, confiabilidade." },
-      { title: "Produtos de ponta a ponta", body: "React, Next.js, integração de frontend, deploy." },
-      { title: "IA aplicada", body: "Integrações com LLM, agentes, RAG, fluxos estruturados." },
-    ],
-    exploring: [
-      "Sistemas distribuídos",
-      "Processamento em background confiável",
-      "Sistemas de IA em produção",
-      "Observabilidade",
-      "System design",
-    ],
+    exploring:
+      "Agora estou aprofundando processamento confiável em background, concorrência e integrações de fluxo com n8n e Langflow.",
   },
 } as const
 
 export const EXPERIENCE_COPY = {
   en: [
     {
-      title: "Software Engineering",
-      organization: "Centro de Inovação Edge",
-      period: "2026 — Present",
-      summary: "Building production software in a team environment, with a backend focus in TypeScript.",
+      title: "Full-Stack Developer",
+      organization: "Centro de Inovação EDGE",
+      period: "Apr 2026 to Present",
+      summary:
+        "Working in a cross-functional team on a confidential AI-enabled MVP in controlled validation with client users. Joined early and own foundational backend work under technical supervision.",
       points: [
-        "Backend systems and APIs with NestJS and TypeScript",
-        "Frontend integration with React when the product requires it",
-        "AI-enabled features and third-party integrations",
-        "Code review, debugging and delivery in a production/team setting",
+        "NestJS backend with hexagonal architecture, PostgreSQL modeling, and cookie-based auth",
+        "Asynchronous document pipeline with BullMQ, retries, and live status over SSE",
       ],
+      note: "Product and client details are omitted under confidentiality obligations.",
+      group: "software" as const,
     },
     {
-      title: "Backend development",
-      organization: "DIT — IFAL",
-      period: undefined,
+      title: "Backend Development Intern",
+      organization: "DIT, Instituto Federal de Alagoas (IFAL)",
+      period: "May 2025 to May 2026",
       summary:
-        "Backend work on institutional systems, with an emphasis on Go, APIs and maintainable architecture.",
-      points: [
-        "REST APIs in Go",
-        "Hexagonal architecture in practice",
-        "PostgreSQL and Docker as part of the delivery path",
-      ],
+        "One-year internship on institutional systems at IFAL’s IT directorate, focused on Go APIs and maintainable architecture.",
+      points: ["Go REST APIs with hexagonal architecture, PostgreSQL, and Docker"],
+      note: undefined,
+      group: "software" as const,
     },
     {
       title: "Pedagogical Coordinator",
-      organization: "Education",
-      period: undefined,
+      organization: "Secretaria de Estado da Educação de Alagoas",
+      period: "May 2023 to Present",
       summary:
-        "Years working directly with school operations gave me first-hand exposure to workflows that later became software products such as ÉlidaHub and EduNex.",
-      points: [
-        "Direct contact with class councils, student follow-up and coordination routines",
-        "A domain background that informs product and data modeling in education systems",
-      ],
+        "Coordinate student follow-up, class councils, and school operational workflows. This work gives me direct domain knowledge that informs the data models and product decisions behind my education software projects.",
+      points: [] as string[],
+      note: undefined,
+      group: "additional" as const,
     },
   ],
   pt: [
     {
-      title: "Engenharia de software",
-      organization: "Centro de Inovação Edge",
-      period: "2026 — Atual",
-      summary: "Construção de software em produção, em time, com foco em backend em TypeScript.",
+      title: "Desenvolvedor Full Stack",
+      organization: "Centro de Inovação EDGE",
+      period: "abr. de 2026 até agora",
+      summary:
+        "Atuação em equipe multidisciplinar num MVP confidencial com IA, em validação controlada com usuários do cliente. Entrei cedo e cuido do trabalho fundacional de backend sob supervisão técnica.",
       points: [
-        "Sistemas de backend e APIs com NestJS e TypeScript",
-        "Integração de frontend com React quando o produto pede",
-        "Funcionalidades com IA e integrações de terceiros",
-        "Code review, debugging e entrega em ambiente de produção",
+        "Backend NestJS com arquitetura hexagonal, modelagem em PostgreSQL e autenticação em cookies",
+        "Pipeline assíncrono de documentos com BullMQ, retries e status ao vivo via SSE",
       ],
+      note: "Detalhes do produto e do cliente foram omitidos devido a obrigações de confidencialidade.",
+      group: "software" as const,
     },
     {
-      title: "Desenvolvimento backend",
-      organization: "DIT — IFAL",
-      period: undefined,
+      title: "Estagiário de desenvolvimento backend",
+      organization: "DIT, Instituto Federal de Alagoas (IFAL)",
+      period: "maio de 2025 a maio de 2026",
       summary:
-        "Trabalho de backend em sistemas institucionais, com ênfase em Go, APIs e arquitetura sustentável.",
-      points: [
-        "APIs REST em Go",
-        "Arquitetura hexagonal na prática",
-        "PostgreSQL e Docker no caminho de entrega",
-      ],
+        "Estágio de um ano em sistemas institucionais no Núcleo DIT do IFAL, com foco em APIs em Go e arquitetura limpa.",
+      points: ["APIs REST em Go com arquitetura hexagonal, PostgreSQL e Docker"],
+      note: undefined,
+      group: "software" as const,
     },
     {
       title: "Coordenador pedagógico",
-      organization: "Educação",
-      period: undefined,
+      organization: "Secretaria de Estado da Educação de Alagoas",
+      period: "maio de 2023 até agora",
       summary:
-        "Anos em operação escolar me deram contato direto com rotinas que depois viraram produtos como ÉlidaHub e EduNex.",
-      points: [
-        "Contato direto com conselhos de classe, acompanhamento de alunos e rotina de coordenação",
-        "Um repertório de domínio que informa modelagem de produto e de dados em sistemas educacionais",
-      ],
+        "Coordeno acompanhamento de estudantes, conselhos de classe e fluxos operacionais da escola. Esse trabalho me dá conhecimento de domínio direto que informa os modelos de dados e as decisões de produto nos meus projetos de software para educação.",
+      points: [] as string[],
+      note: undefined,
+      group: "additional" as const,
     },
   ],
 } as const
@@ -125,29 +99,29 @@ export const ARTICLE_COPY = {
   en: [
     {
       description:
-        "How retrieval-augmented generation changes context handling in a long-lived chat, including embeddings, similarity thresholds and the limits of vector search.",
+        "How retrieval-augmented generation changes context handling in a long-lived chat, including embeddings, similarity thresholds and the limits of vector search. A practical implementation note, not an operations case study.",
     },
     {
       description:
-        "Integrating an LLM chat into a NestJS backend using GitHub Models, keeping the first iteration off paid inference APIs.",
+        "A learning project: integrating an LLM chat into a NestJS backend using GitHub Models, keeping the first iteration off paid inference APIs.",
     },
     {
       description:
-        "Applying ports and adapters in a Go REST API so domain rules stay independent from HTTP and persistence.",
+        "A tutorial applying ports and adapters in a small Go REST API so domain rules stay independent from HTTP and persistence.",
     },
   ],
   pt: [
     {
       description:
-        "Como retrieval-augmented generation muda o tratamento de contexto num chat de longa duração. Embeddings, limiares de similaridade e os limites da busca vetorial.",
+        "Como retrieval-augmented generation muda o tratamento de contexto num chat de longa duração. Embeddings, limiares de similaridade e os limites da busca vetorial. Nota de implementação, não um caso de operação em produção.",
     },
     {
       description:
-        "Como integrei um chat com LLM num backend NestJS usando GitHub Models, sem pagar API de inferência na primeira versão.",
+        "Projeto de aprendizado: chat com LLM num backend NestJS usando GitHub Models, sem pagar API de inferência na primeira versão.",
     },
     {
       description:
-        "Ports and adapters numa API REST em Go, para as regras de domínio não dependerem de HTTP nem de persistência.",
+        "Tutorial de ports and adapters numa API REST simples em Go, para as regras de domínio não dependerem de HTTP nem de persistência.",
     },
   ],
 } as const

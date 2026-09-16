@@ -9,7 +9,7 @@ export function LanguageSwitch({ className }: { className?: string }) {
 
   return (
     <div
-      className={cn("inline-flex border border-line text-sm", className)}
+      className={cn("inline-flex rounded-md border border-line p-0.5 text-sm", className)}
       role="group"
       aria-label={t.language}
     >
@@ -41,8 +41,8 @@ function LangButton({
       onClick={() => onSelect(value)}
       aria-pressed={active}
       className={cn(
-        "min-w-9 px-2 py-1 transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-primary",
-        active ? "bg-ink text-canvas" : "text-mute hover:text-ink",
+        "min-h-11 min-w-11 rounded-[5px] px-3 py-2 transition-colors duration-200 ease-[var(--ease-out-soft)] cursor-pointer",
+        active ? "bg-accent/15 text-accent-strong" : "text-mute hover:text-ink",
       )}
     >
       {children}

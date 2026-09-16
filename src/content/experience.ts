@@ -4,41 +4,40 @@ export interface ExperienceItem {
   period?: string
   summary: string
   points: string[]
+  note?: string
+  group: "software" | "additional"
 }
 
 export const EXPERIENCE: ExperienceItem[] = [
   {
-    title: "Software Engineering",
-    organization: "Centro de Inovação Edge",
-    period: "2026 — Present",
+    title: "Full-Stack Developer",
+    organization: "Centro de Inovação EDGE",
+    period: "Apr 2026 to Present",
     summary:
-      "Building production software in a team environment, with a backend focus in TypeScript.",
+      "Working in a cross-functional team on a confidential AI-enabled MVP in controlled validation with client users. Joined early and own foundational backend work under technical supervision.",
     points: [
-      "Backend systems and APIs with NestJS and TypeScript",
-      "Frontend integration with React when the product requires it",
-      "AI-enabled features and third-party integrations",
-      "Code review, debugging and delivery in a production/team setting",
+      "NestJS backend with hexagonal architecture, PostgreSQL modeling, and cookie-based auth",
+      "Asynchronous document pipeline with BullMQ, retries, and live status over SSE",
     ],
+    note: "Product and client details are omitted under confidentiality obligations.",
+    group: "software",
   },
   {
-    title: "Backend development",
-    organization: "DIT — IFAL",
+    title: "Backend Development Intern",
+    organization: "DIT, Instituto Federal de Alagoas (IFAL)",
+    period: "May 2025 to May 2026",
     summary:
-      "Backend work on institutional systems, with an emphasis on Go, APIs and maintainable architecture.",
-    points: [
-      "REST APIs in Go",
-      "Hexagonal architecture in practice",
-      "PostgreSQL and Docker as part of the delivery path",
-    ],
+      "One-year internship on institutional systems at IFAL’s IT directorate, focused on Go APIs and maintainable architecture.",
+    points: ["Go REST APIs with hexagonal architecture, PostgreSQL, and Docker"],
+    group: "software",
   },
   {
     title: "Pedagogical Coordinator",
-    organization: "Education",
+    organization: "Secretaria de Estado da Educação de Alagoas",
+    period: "May 2023 to Present",
     summary:
-      "Years working directly with school operations gave me first-hand exposure to workflows that later became software products such as ÉlidaHub and EduNex.",
-    points: [
-      "Direct contact with class councils, student follow-up and coordination routines",
-      "A domain background that informs product and data modeling in education systems",
-    ],
+      "Coordinate student follow-up, class councils, and school operational workflows. This work gives me direct domain knowledge that informs the data models and product decisions behind my education software projects.",
+    points: [],
+    group: "additional",
   },
 ]

@@ -10,5 +10,5 @@ export const PROJECT_MEDIA = {
 } as const
 
 export const PROFILE_MEDIA = {
-  portrait: null as string | null,
+  portrait: "/images/portrait.jpg",
 } as const

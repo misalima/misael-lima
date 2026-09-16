@@ -1,6 +1,7 @@
 "use client"
 
-import { FaGithub } from "react-icons/fa6"
+import Link from "next/link"
+import { IconGithub } from "@/components/ui/icons"
 import { ArchitectureDiagram } from "@/components/architecture/architecture-diagram"
 import { CodeSnippet } from "@/components/projects/code-snippet"
 import { EngineeringDecision } from "@/components/projects/engineering-decision"
@@ -9,26 +10,40 @@ import { ProjectMedia } from "@/components/projects/project-media"
 import { SystemFlow } from "@/components/projects/system-flow"
 import { Container } from "@/components/layout/section"
 import { ButtonLink } from "@/components/ui/button-link"
+import { CASE_STUDIES } from "@/content/projects"
 import { getVerifiedMetrics } from "@/lib/projects"
 import { localizeProject } from "@/i18n/localize"
 import { useLocale } from "@/i18n/provider"
+import { SOCIAL_LINKS } from "@/config/links"
 import type { Project } from "@/content/types"
 
 export function CaseStudy({ project }: { project: Project }) {
   const { locale, t } = useLocale()
   const item = localizeProject(project, locale)
   const metrics = getVerifiedMetrics(item)
+  const next = CASE_STUDIES.find((entry) => entry.slug !== item.slug)
+  const nextItem = next ? localizeProject(next, locale) : null
+
+  const toc: Array<{ id: string; label: string }> = [
+    { id: "problem", label: t.problem },
+    { id: "status", label: t.status },
+  ]
+  if (item.architecture) toc.push({ id: "architecture", label: t.architecture })
+  if (item.flow && item.flow.length > 0) toc.push({ id: "flow", label: t.systemFlow })
+  if (item.decisions && item.decisions.length > 0) toc.push({ id: "decisions", label: t.decisionsTitle })
+  if (item.lessons && item.lessons.length > 0) toc.push({ id: "lessons", label: t.lessons })
 
   return (
     <article className="pb-20">
       <Container className="pt-8 sm:pt-12">
         <p className="text-sm text-faint">{item.categories.join(" · ")}</p>
-        <h1 className="mt-3 text-4xl text-ink sm:text-5xl">{item.name}</h1>
-        <p className="mt-4 max-w-2xl text-lg leading-8 text-mute">{item.tagline}</p>
-        <dl className="mt-8 grid grid-cols-1 gap-4 text-sm sm:grid-cols-3">
+        <h1 className="mt-3 text-[clamp(2.25rem,5vw,4rem)] leading-[1.08] text-ink">{item.name}</h1>
+        <p className="mt-4 max-w-[68ch] text-lg leading-8 text-mute">{item.tagline}</p>
+        <p className="mt-6 max-w-[68ch] text-base leading-[1.65] text-mute">{item.ownership}</p>
+        <dl className="mt-8 grid grid-cols-1 gap-4 text-sm sm:grid-cols-2">
           <div className="min-w-0">
-            <dt className="text-faint">{t.role}</dt>
-            <dd className="mt-1 text-ink">{item.role.join(" · ")}</dd>
+            <dt className="text-faint">{t.stack}</dt>
+            <dd className="mt-1 text-ink">{item.stack.join(" · ")}</dd>
           </div>
           {item.timeline ? (
             <div className="min-w-0">
@@ -36,60 +51,58 @@ export function CaseStudy({ project }: { project: Project }) {
               <dd className="mt-1 text-ink">{item.timeline}</dd>
             </div>
           ) : null}
-          <div className="min-w-0">
-            <dt className="text-faint">{t.stack}</dt>
-            <dd className="mt-1 text-ink">{item.stack.join(" · ")}</dd>
-          </div>
         </dl>
         <div className="mt-8 flex flex-wrap gap-3">
           {item.github ? (
             <ButtonLink href={item.github} variant="secondary" external>
-              <FaGithub />
+              <IconGithub />
               GitHub
             </ButtonLink>
           ) : null}
-          {item.live ? (
-            <ButtonLink href={item.live} variant="secondary" external>
-              {t.live}
-            </ButtonLink>
-          ) : null}
         </div>
-        <div className="mt-10">
-          <ProjectMedia
-            src={item.media.hero}
-            alt={item.media.heroAlt}
-            fallback={item.media.heroType}
-            title={item.name}
-            priority
-            className="aspect-[16/10] w-full min-h-[220px] sm:min-h-[420px]"
-          />
-        </div>
+
+        <nav aria-label={t.onThisPage} className="mt-10 flex flex-wrap items-center gap-y-2 border-t border-line pt-4 text-sm">
+          {toc.map((entry, index) => (
+            <span key={entry.id} className="inline-flex items-center">
+              {index > 0 ? (
+                <span className="mx-3 text-faint/50" aria-hidden="true">
+                  ·
+                </span>
+              ) : null}
+              <a href={`#${entry.id}`} className="text-mute transition-colors hover:text-accent-strong">
+                {entry.label}
+              </a>
+            </span>
+          ))}
+        </nav>
+
+        {item.media.hero || item.media.heroType === "dashboard" ? (
+          <div className="mt-10">
+            <ProjectMedia
+              src={item.media.hero}
+              alt={item.media.heroAlt}
+              fallback={item.media.heroType}
+              title={item.name}
+              priority
+              className="aspect-[16/10] w-full max-w-5xl border border-line"
+            />
+          </div>
+        ) : null}
       </Container>
 
-      <Container className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-12">
-        <div className="space-y-10 lg:col-span-8">
-          <section>
-            <h2 className="text-2xl text-ink">{t.context}</h2>
-            <p className="mt-3 text-base leading-7 text-mute">{item.context}</p>
-          </section>
-          <section>
+      <Container className="mt-14 grid grid-cols-1 gap-12 lg:grid-cols-12">
+        <div className="space-y-12 lg:col-span-8">
+          <section id="problem" className="scroll-mt-28">
             <h2 className="text-2xl text-ink">{t.problem}</h2>
-            <p className="mt-3 text-base leading-7 text-mute">{item.problem}</p>
+            <p className="mt-3 max-w-[68ch] text-base leading-[1.65] text-mute">{item.context}</p>
+            <p className="mt-5 max-w-[68ch] text-base leading-[1.65] text-mute">{item.solution}</p>
           </section>
-          <section>
-            <h2 className="text-2xl text-ink">{t.solution}</h2>
-            <p className="mt-3 text-base leading-7 text-mute">{item.solution}</p>
+          <section id="status" className="scroll-mt-28">
+            <h2 className="text-2xl text-ink">{t.status}</h2>
+            <p className="mt-3 max-w-[68ch] text-base leading-[1.65] text-mute">{item.status}</p>
           </section>
         </div>
         <aside className="space-y-10 lg:col-span-4">
-          <div>
-            <h2 className="text-sm text-ink">{t.owned}</h2>
-            <ul className="mt-3 space-y-2 text-sm text-mute">
-              {item.role.map((entry) => (
-                <li key={entry}>{entry}</li>
-              ))}
-            </ul>
-          </div>
           {metrics.length > 0 ? (
             <div>
               <h2 className="text-sm text-ink">{t.metrics}</h2>
@@ -107,7 +120,7 @@ export function CaseStudy({ project }: { project: Project }) {
       </Container>
 
       {item.architecture ? (
-        <Container className="mt-12">
+        <Container id="architecture" className="mt-14 scroll-mt-28">
           <h2 className="text-2xl text-ink">{t.architecture}</h2>
           <div className="mt-6">
             <ArchitectureDiagram
@@ -120,9 +133,9 @@ export function CaseStudy({ project }: { project: Project }) {
       ) : null}
 
       {item.flow && item.flow.length > 0 ? (
-        <Container className="mt-12">
+        <Container id="flow" className="mt-14 scroll-mt-28">
           <h2 className="text-2xl text-ink">{t.systemFlow}</h2>
-          <p className="mt-3 max-w-2xl text-sm leading-7 text-mute">{t.systemFlowHint}</p>
+          <p className="mt-3 max-w-[68ch] text-sm leading-7 text-mute">{t.systemFlowHint}</p>
           <div className="mt-8">
             <SystemFlow steps={item.flow} />
           </div>
@@ -130,26 +143,35 @@ export function CaseStudy({ project }: { project: Project }) {
       ) : null}
 
       {item.decisions && item.decisions.length > 0 ? (
-        <Container className="mt-12">
+        <Container id="decisions" className="mt-14 scroll-mt-28">
           <h2 className="text-2xl text-ink">{t.decisionsTitle}</h2>
           <div className="mt-4">
-            {item.decisions.map((decision) => (
-              <div key={decision.id} id={decision.id} className="scroll-mt-28">
-                <EngineeringDecision
-                  title={decision.title}
-                  context={decision.context}
-                  decision={decision.decision}
-                  alternatives={decision.alternatives}
-                  tradeoffs={decision.tradeoffs}
-                />
-              </div>
-            ))}
+            {item.decisions.map((decision) => {
+              const evidence =
+                decision.id === "async-ai"
+                  ? item.snippets?.find((snippet) => snippet.filename?.includes("analyzer"))
+                  : undefined
+              return (
+                <div key={decision.id} id={decision.id} className="scroll-mt-28">
+                  <EngineeringDecision
+                    title={decision.title}
+                    context={decision.context}
+                    decision={decision.decision}
+                    alternatives={decision.alternatives}
+                    tradeoffs={decision.tradeoffs}
+                    evidence={evidence}
+                  />
+                </div>
+              )
+            })}
           </div>
         </Container>
       ) : null}
 
-      {item.snippets && item.snippets.length > 0 ? (
-        <Container className="mt-12 space-y-4">
+      {item.snippets &&
+      item.snippets.length > 0 &&
+      !item.decisions?.some((decision) => decision.id === "async-ai") ? (
+        <Container className="mt-14 space-y-4">
           <h2 className="text-2xl text-ink">{t.code}</h2>
           {item.snippets.map((snippet) => (
             <CodeSnippet
@@ -165,26 +187,26 @@ export function CaseStudy({ project }: { project: Project }) {
 
       {(item.challenges && item.challenges.length > 0) ||
       (item.productionConcerns && item.productionConcerns.length > 0) ? (
-        <Container className="mt-12 grid grid-cols-1 gap-10 md:grid-cols-2">
+        <Container className="mt-14 grid grid-cols-1 gap-10 md:grid-cols-2">
           {item.challenges?.map((entry) => (
             <article key={entry.title}>
               <h3 className="text-lg text-ink">{entry.title}</h3>
-              <p className="mt-2 text-sm leading-7 text-mute">{entry.description}</p>
+              <p className="mt-2 max-w-[68ch] text-sm leading-7 text-mute">{entry.description}</p>
             </article>
           ))}
           {item.productionConcerns?.map((entry) => (
             <article key={entry.title}>
               <h3 className="text-lg text-ink">{entry.title}</h3>
-              <p className="mt-2 text-sm leading-7 text-mute">{entry.description}</p>
+              <p className="mt-2 max-w-[68ch] text-sm leading-7 text-mute">{entry.description}</p>
             </article>
           ))}
         </Container>
       ) : null}
 
       {item.lessons && item.lessons.length > 0 ? (
-        <Container className="mt-12">
+        <Container id="lessons" className="mt-14 scroll-mt-28">
           <h2 className="text-2xl text-ink">{t.lessons}</h2>
-          <ul className="mt-4 space-y-3 text-base leading-7 text-mute">
+          <ul className="mt-4 max-w-[68ch] space-y-3 text-base leading-[1.65] text-mute">
             {item.lessons.map((lesson) => (
               <li key={lesson}>{lesson}</li>
             ))}
@@ -192,14 +214,31 @@ export function CaseStudy({ project }: { project: Project }) {
         </Container>
       ) : null}
 
-      {item.media.gallery.length > 0 ? (
-        <Container className="mt-12">
+      {item.media.gallery.some((entry) => Boolean(entry.src)) ? (
+        <Container className="mt-14">
           <h2 className="text-2xl text-ink">{t.interface}</h2>
           <div className="mt-6">
             <ProjectGallery items={item.media.gallery} projectName={item.name} />
           </div>
         </Container>
       ) : null}
+
+      <Container className="mt-16 flex flex-col gap-6 border-t border-line pt-10 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
+          <Link href="/work" className="text-sm text-mute transition-colors hover:text-accent-strong">
+            {t.backToWork}
+          </Link>
+          {nextItem ? (
+            <Link
+              href={`/work/${nextItem.slug}`}
+              className="text-sm text-mute transition-colors hover:text-accent-strong"
+            >
+              {t.nextCaseStudy}: {nextItem.name}
+            </Link>
+          ) : null}
+        </div>
+        <ButtonLink href={SOCIAL_LINKS.email}>{t.emailMe}</ButtonLink>
+      </Container>
     </article>
   )
 }

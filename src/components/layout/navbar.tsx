@@ -2,10 +2,12 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { useEffect, useId, useState } from "react"
-import { FaBars, FaXmark } from "react-icons/fa6"
+import { useEffect, useId, useRef, useState, type MouseEvent } from "react"
+import { SiteMark } from "@/components/layout/site-mark"
+import { IconClose, IconMenu } from "@/components/ui/icons"
 import { LanguageSwitch } from "@/components/layout/language-switch"
 import { cn } from "@/lib/utils"
+import { hashFromHref, scrollToSection } from "@/lib/scroll-to-section"
 import { useLocale } from "@/i18n/provider"
 
 const NAV = [
@@ -69,7 +71,11 @@ export function Navbar() {
   const onHome = pathname === "/"
   const section = useActiveSection(onHome)
   const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
   const titleId = useId()
+  const menuButtonRef = useRef<HTMLButtonElement>(null)
+  const dialogRef = useRef<HTMLDivElement>(null)
+  const previouslyFocused = useRef<HTMLElement | null>(null)
 
   const routeActive =
     pathname.startsWith("/work") ? "work" : pathname.startsWith("/about") ? "about" : null
@@ -81,38 +87,98 @@ export function Navbar() {
     contact: t.contact,
   }
 
+  const goToSection = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
+    const id = hashFromHref(href)
+    if (!id || pathname !== "/" || !document.getElementById(id)) return
+    event.preventDefault()
+    setOpen(false)
+    if (window.location.hash.slice(1) !== id) {
+      history.pushState(null, "", `#${id}`)
+    }
+    scrollToSection(id)
+  }
+
   useEffect(() => {
     setOpen(false)
   }, [pathname])
 
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : ""
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false)
+    const update = () => setScrolled(window.scrollY > 8)
+    update()
+    window.addEventListener("scroll", update, { passive: true })
+    return () => window.removeEventListener("scroll", update)
+  }, [])
+
+  useEffect(() => {
+    const main = document.getElementById("main")
+    const footer = document.querySelector("footer")
+
+    if (!open) {
+      document.body.style.overflow = ""
+      main?.removeAttribute("inert")
+      footer?.removeAttribute("inert")
+      return
     }
-    if (open) window.addEventListener("keydown", onKeyDown)
+
+    previouslyFocused.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    document.body.style.overflow = "hidden"
+    main?.setAttribute("inert", "")
+    footer?.setAttribute("inert", "")
+
+    const dialog = dialogRef.current
+    const focusables = dialog?.querySelectorAll<HTMLElement>("a[href], button:not([disabled])")
+    focusables?.[0]?.focus()
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false)
+        return
+      }
+      if (event.key !== "Tab" || !dialog || !focusables?.length) return
+
+      const items = [...focusables]
+      const first = items[0]
+      const last = items[items.length - 1]
+      if (!first || !last) return
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
+      }
+    }
+
+    window.addEventListener("keydown", onKeyDown)
     return () => {
       document.body.style.overflow = ""
+      main?.removeAttribute("inert")
+      footer?.removeAttribute("inert")
       window.removeEventListener("keydown", onKeyDown)
+      const restore = previouslyFocused.current ?? menuButtonRef.current
+      restore?.focus()
     }
   }, [open])
 
   return (
     <header className="site-header sticky top-0 z-50">
-      <div className="border-b border-line bg-canvas">
-        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-5 sm:h-16 sm:px-8">
-          <div className="flex min-w-0 items-center gap-3">
-            <Link
-              href="/"
-              className="font-logo shrink-0 text-[1.35rem] leading-none tracking-[-0.03em] text-ink sm:text-[1.55rem]"
-            >
-              Misael Lima
-            </Link>
+      <div
+        className={cn(
+          "border-b transition-[background-color,border-color,backdrop-filter] duration-300 ease-[var(--ease-out-soft)]",
+          scrolled || open ? "border-line bg-canvas/95 backdrop-blur-md" : "border-transparent bg-canvas",
+        )}
+      >
+        <div className="mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-8">
+          <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
+            <SiteMark />
             <span className="hidden h-4 w-px shrink-0 bg-line sm:block" aria-hidden="true" />
-            <p className="hidden truncate text-sm text-mute sm:block">{t.availability}</p>
+            <p className="hidden min-w-0 truncate text-sm text-mute sm:block" title={t.availability}>
+              {t.availability}
+            </p>
           </div>
 
-          <div className="flex items-center gap-4 sm:gap-6">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-6">
             <nav aria-label={t.navAria} className="hidden md:block">
               <ul className="flex items-center gap-5">
                 {NAV.map((item) => {
@@ -120,15 +186,29 @@ export function Navbar() {
                   const isActive = activeHash === item.hash
                   return (
                     <li key={item.hash}>
-                      <Link
-                        href={href}
-                        className={cn(
-                          "text-sm transition-colors",
-                          isActive ? "text-ink" : "text-mute hover:text-ink",
-                        )}
-                      >
-                        {labels[item.hash]}
-                      </Link>
+                      {href.startsWith("#") ? (
+                        <a
+                          href={href}
+                          onClick={(event) => goToSection(event, href)}
+                          data-section-nav="true"
+                          className={cn(
+                            "text-sm transition-colors duration-200",
+                            isActive ? "text-accent-strong" : "text-mute hover:text-ink",
+                          )}
+                        >
+                          {labels[item.hash]}
+                        </a>
+                      ) : (
+                        <Link
+                          href={href}
+                          className={cn(
+                            "text-sm transition-colors duration-200",
+                            isActive ? "text-accent-strong" : "text-mute hover:text-ink",
+                          )}
+                        >
+                          {labels[item.hash]}
+                        </Link>
+                      )}
                     </li>
                   )
                 })}
@@ -136,13 +216,14 @@ export function Navbar() {
             </nav>
             <LanguageSwitch />
             <button
+              ref={menuButtonRef}
               type="button"
-              className="inline-flex size-9 items-center justify-center text-ink md:hidden"
+              className="inline-flex size-11 items-center justify-center text-ink md:hidden"
               aria-expanded={open}
               aria-controls="mobile-nav"
               onClick={() => setOpen((value) => !value)}
             >
-              {open ? <FaXmark size={18} /> : <FaBars size={18} />}
+              {open ? <IconClose /> : <IconMenu />}
               <span className="sr-only">{open ? t.closeMenu : t.openMenu}</span>
             </button>
           </div>
@@ -151,32 +232,44 @@ export function Navbar() {
 
       {open ? (
         <div
+          ref={dialogRef}
           id="mobile-nav"
           role="dialog"
           aria-modal="true"
           aria-labelledby={titleId}
-          className="fixed inset-x-0 top-14 bottom-0 z-40 bg-canvas px-5 py-8 md:hidden"
+          className="fixed inset-x-0 top-16 bottom-0 z-40 bg-canvas px-5 py-8 md:hidden"
         >
           <p id={titleId} className="sr-only">
             {t.siteNav}
           </p>
-          <p className="mb-8 text-sm text-mute">{t.availability}</p>
           <ul className="space-y-1">
-            {NAV.map((item) => (
-              <li key={item.hash}>
-                <Link
-                  href={hrefFor(item.hash, "page" in item ? item.page : undefined, pathname)}
-                  className="block py-3 text-3xl text-ink"
-                  onClick={() => setOpen(false)}
-                >
-                  {labels[item.hash]}
-                </Link>
-              </li>
-            ))}
+            {NAV.map((item) => {
+              const href = hrefFor(item.hash, "page" in item ? item.page : undefined, pathname)
+              const isActive = activeHash === item.hash
+              return (
+                <li key={item.hash}>
+                  {href.startsWith("#") ? (
+                    <a
+                      href={href}
+                      data-section-nav="true"
+                      className={cn("block py-3 text-3xl", isActive ? "text-accent-strong" : "text-mute")}
+                      onClick={(event) => goToSection(event, href)}
+                    >
+                      {labels[item.hash]}
+                    </a>
+                  ) : (
+                    <Link
+                      href={href}
+                      className={cn("block py-3 text-3xl", isActive ? "text-accent-strong" : "text-mute")}
+                      onClick={() => setOpen(false)}
+                    >
+                      {labels[item.hash]}
+                    </Link>
+                  )}
+                </li>
+              )
+            })}
           </ul>
-          <div className="mt-10">
-            <LanguageSwitch />
-          </div>
         </div>
       ) : null}
     </header>

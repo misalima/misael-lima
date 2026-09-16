@@ -15,13 +15,14 @@ export function ProjectGallery({
 }) {
   const [active, setActive] = useState<ProjectGalleryItem | null>(null)
   const { t } = useLocale()
+  const visible = items.filter((item) => Boolean(item.src))
 
-  if (items.length === 0) return null
+  if (visible.length === 0) return null
 
   return (
     <>
       <div className="grid gap-4 md:grid-cols-2">
-        {items.map((item) => (
+        {visible.map((item) => (
           <button
             key={item.alt}
             type="button"

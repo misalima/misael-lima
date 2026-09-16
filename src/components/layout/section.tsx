@@ -3,12 +3,14 @@ import { cn } from "@/lib/utils"
 export function Container({
   children,
   className,
+  id,
 }: {
   children: React.ReactNode
   className?: string
+  id?: string
 }) {
   return (
-    <div className={cn("mx-auto w-full max-w-6xl px-5 sm:px-8", className)}>
+    <div id={id} className={cn("mx-auto w-full max-w-6xl px-5 sm:px-8", className)}>
       {children}
     </div>
   )
@@ -24,7 +26,7 @@ export function Section({
   className?: string
 }) {
   return (
-    <section id={id} className={cn("scroll-mt-24 py-12 sm:py-16", className)}>
+    <section id={id} className={cn("py-16 sm:py-20", className)}>
       <Container>{children}</Container>
     </section>
   )
@@ -33,13 +35,15 @@ export function Section({
 export function SectionHeading({
   title,
   description,
+  as: Tag = "h2",
 }: {
   title: string
   description?: string
+  as?: "h1" | "h2"
 }) {
   return (
     <div className="max-w-2xl">
-      <h2 className="text-3xl text-ink sm:text-4xl">{title}</h2>
+      <Tag className="text-3xl text-ink sm:text-4xl">{title}</Tag>
       {description ? <p className="mt-3 text-base leading-7 text-mute">{description}</p> : null}
     </div>
   )

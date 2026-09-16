@@ -1,6 +1,6 @@
 export const MATURITY = {
-  REAL_WORLD: "REAL-WORLD PRODUCT",
-  ACTIVE: "ACTIVE",
+  REAL_WORLD: "IN USE",
+  ACTIVE: "IN DEVELOPMENT",
   PERSONAL: "PERSONAL PROJECT",
   LEARNING: "LEARNING / EXPERIMENT",
 } as const
@@ -78,7 +78,12 @@ export interface Project {
   problem: string
   solution: string
   context: string
-  role: string[]
+  ownership: string
+  status: string
+  cardStatus?: string
+  entryPoint?: string
+  statusUpdated?: string
+  role?: string[]
   stack: string[]
   categories: string[]
   maturity: Maturity

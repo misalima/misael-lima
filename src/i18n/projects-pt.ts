@@ -2,7 +2,16 @@ import type { Project } from "@/content/types"
 
 type ProjectText = Pick<
   Project,
-  "tagline" | "description" | "context" | "problem" | "solution" | "lessons"
+  | "tagline"
+  | "description"
+  | "context"
+  | "problem"
+  | "solution"
+  | "ownership"
+  | "status"
+  | "cardStatus"
+  | "entryPoint"
+  | "lessons"
 > & {
   heroAlt?: string
   galleryAlts?: string[]
@@ -27,22 +36,25 @@ type ProjectText = Pick<
 
 export const PROJECTS_PT: Record<string, ProjectText> = {
   elidahub: {
-    tagline: "Plataforma de gestão educacional para rotinas reais de escola.",
+    tagline:
+      "Aplicação de gestão escolar para registros de alunos, conselhos de classe, intervenções e controle de acesso da equipe.",
     description:
-      "Uma plataforma de gestão educacional usada no dia a dia da escola, de matrícula ao acompanhamento pedagógico.",
+      "Software independente para a Escola Estadual Profª. Maria Élida Dias Carvalho Pereira.",
     context:
-      "As equipes escolares tocavam a operação em planilhas, relatórios soltos e processos informais. Informação de alunos, turmas e acompanhamento existia, mas estava fragmentada e difícil de usar.",
+      "A equipe escolar tocava registros de alunos, conselhos de classe e acompanhamento em planilhas, relatórios soltos e processos informais. A aplicação junta esses fluxos para a coordenação agir a partir de um único registro de aluno.",
     problem:
-      "Informação escolar e fluxos pedagógicos estavam espalhados entre planilhas, relatórios e processos desconectados.",
+      "A equipe escolar tocava registros de alunos, conselhos de classe e acompanhamento em planilhas, relatórios soltos e processos informais.",
     solution:
-      "Uma plataforma web cobrindo gestão de alunos, painéis pedagógicos, conselhos de classe, intervenções, avaliações, rotinas de frequência, controle de acesso e auditoria.",
+      "A aplicação reúne registros de alunos, conselhos de classe e intervenções de acompanhamento num fluxo só, com permissões da equipe e auditoria administrativa.",
+    ownership:
+      "Sistema independente para uma escola pública específica. Eu desenhei e implementei o modelo de domínio, o controle de acesso, os fluxos escolares e o deploy.",
+    status:
+      "Em uso na escola para rotinas operacionais. A landing institucional pública ainda está em construção e não é um demo inspecionável do produto. Última revisão em setembro de 2026.",
+    cardStatus: "Em uso na escola. A landing pública não é um demo do produto.",
+    entryPoint: "Como modelei os fluxos escolares",
     heroAlt: "Painel do ÉlidaHub para registros de alunos e rotinas pedagógicas",
-    galleryAlts: [
-      "Registros de alunos e visão de turmas no ÉlidaHub",
-      "Interface de acompanhamento pedagógico no ÉlidaHub",
-    ],
     architectureCaption:
-      "Aplicação e dados ficam próximos: o produto é uma aplicação Next.js sobre PostgreSQL.",
+      "O Next.js serve a superfície do produto. O PostgreSQL guarda registros de alunos, permissões e auditoria via Supabase.",
     nodeNotes: {
       next: "UI e rotas da aplicação",
       app: "Rotinas escolares e regras de acesso",
@@ -50,215 +62,166 @@ export const PROJECTS_PT: Record<string, ProjectText> = {
     },
     decisions: {
       "school-workflows": {
-        title: "Modelar no software o jeito como a escola já trabalha",
+        title: "Ligar os registros da escola aos fluxos que a equipe já executa",
         homeSummary:
-          "O domínio foi modelado em torno de como a escola opera de fato, não em torno de telas genéricas de CRUD.",
+          "O modelo conecta alunos, conselhos de classe, intervenções e papéis da equipe para o acompanhamento partir de um único registro.",
         context:
-          "A primeira versão do problema não era a falta de um banco. Era operacional: conselho de classe, intervenção, frequência e acompanhamento já existiam como processo, só não como sistema coerente.",
+          "Frequência, avaliações, intervenções e conselhos de classe parecem ferramentas separadas até a coordenação precisar manter um aluno consistente em todos eles.",
         decision:
-          "Modelar o produto a partir das rotinas da escola e só então mapear isso para registros, permissões e painéis. A tela existe para sustentar um processo, não o contrário.",
+          "Modelar alunos, conselhos, intervenções, avaliações e papéis da equipe como registros relacionados, e só então construir telas em torno desses fluxos, não em torno de formulários isolados.",
         alternatives: [
-          "Começar por um CRUD genérico de aluno e adicionar relatórios depois",
-          "Digitalizar cada planilha como um módulo isolado",
+          "Entregar primeiro um diretório de alunos e acrescentar conselho e intervenção depois",
+          "Manter cada planilha como importação separada, sem identidade compartilhada de aluno",
         ],
         tradeoffs: [
           "Modelar o domínio demora mais do que entregar formulários isolados",
-          "Um desenho guiado pelo fluxo é mais difícil de reaproveitar fora da educação",
-          "O produto fica mais perto de como as pessoas realmente trabalham",
+          "Um modelo guiado pelo fluxo é mais difícil de reaproveitar fora desta escola",
+          "A equipe consegue ir de uma decisão de conselho a uma intervenção sem reconciliar arquivos na mão",
         ],
       },
       "access-audit": {
-        title: "Tratar controle de acesso e auditoria como requisito de produto",
+        title: "Fazer a permissão valer na escrita",
         homeSummary:
-          "Acesso por papel e rastreabilidade entraram no desenho do sistema, não como camada posterior.",
+          "Coordenação, docentes e administração têm permissões diferentes; ações administrativas ficam registradas para revisão.",
         context:
-          "Sistema de escola guarda dado sensível de aluno e é usado por pessoas com responsabilidades diferentes. Coordenação, docente e administração não devem ver nem alterar as mesmas coisas.",
+          "O sistema guarda informação de aluno e é usado por pessoas com responsabilidades diferentes. Coordenação, docente e administração não devem ver nem alterar os mesmos registros.",
         decision:
-          "Fazer controle de acesso e auditoria parte de primeira classe da aplicação: papéis limitam o que pode ser feito, e ações importantes podem ser rastreadas.",
+          "Aplicar permissões por papel na camada da aplicação e registrar ações administrativas para revisão posterior. Migrations versionadas mantêm essas regras no código, e o Vitest cobre checagens automatizadas no build.",
         alternatives: [
-          "Um login compartilhado para a equipe da escola",
-          "Deixar auditoria para depois das rotinas operacionais",
+          "Esconder controles só na interface e deixar o modelo de permissão para depois",
+          "Dar a mesma escrita a toda a equipe para avançar mais rápido",
         ],
         tradeoffs: [
-          "Modelo de permissão adiciona complexidade em cada funcionalidade",
-          "Auditoria precisa entrar na escrita, não ser remendada na interface",
-          "O risco operacional de um sistema escolar diminui",
-        ],
-      },
-      "supabase-delivery": {
-        title: "Levar um sistema escolar a produção com Next.js e Supabase",
-        homeSummary:
-          "A stack privilegiou uma superfície de produto coerente e um PostgreSQL gerenciado, em vez de fatiar serviços cedo demais.",
-        context:
-          "O sistema precisava ser usado, não só demonstrado. Isso pedia autenticação, modelo relacional e uma interface que a equipe da escola conseguisse operar.",
-        decision:
-          "Usar Next.js na superfície do produto e Supabase/PostgreSQL para dados, autenticação e persistência, para o sistema chegar a produção como uma aplicação só.",
-        alternatives: [
-          "Um serviço de API separado desde o primeiro dia",
-          "Uma ferramenta escolar mais leve, no-code",
-        ],
-        tradeoffs: [
-          "A lógica da aplicação fica mais perto da camada de produto do que num backend dedicado",
-          "Trocar a camada de dados depois exigiria uma extração explícita",
-          "A superfície operacional permanece menor num sistema de um produto só",
+          "Cada fluxo novo precisa declarar quem pode ler e escrever",
+          "O registro de auditoria complica o caminho de escrita",
+          "Dado sensível de aluno não fica só na convenção",
         ],
       },
     },
     challenges: [
       {
-        title: "Transformar processos escolares fragmentados num modelo só",
+        title: "Manter um único registro de aluno entre os fluxos",
         description:
-          "Frequência, avaliações, intervenções e conselhos de classe parecem ferramentas separadas até você precisar manter o registro de um aluno consistente entre elas.",
+          "Frequência, avaliações, intervenções e conselhos compartilham identidade. O difícil foi fazer esses processos atualizarem o mesmo aluno sem criar cópias paralelas da verdade.",
       },
     ],
     productionConcerns: [
       {
-        title: "Quem pode ver e alterar dado de aluno",
+        title: "O que um visitante consegue inspecionar hoje",
         description:
-          "Produto de escola não termina quando as telas funcionam. Regra de acesso e rastreabilidade têm que aguentar uso real da equipe.",
+          "A aplicação operacional é de uso interno na escola. O site público não é um demo funcional do produto. O GitHub tem o código, as migrations versionadas e o comando de teste.",
       },
     ],
     lessons: [
-      "Software para escola falha quando ignora o fluxo que já existe na instituição.",
-      "Permissão e trilha de auditoria são parte do produto, não extra de infraestrutura.",
+      "Sistema escolar falha quando o aluno existe em mais de um lugar ao mesmo tempo.",
+      "Permissão só segura se rodar no caminho de escrita, não só na interface.",
     ],
   },
   edunex: {
-    tagline:
-      "Uma plataforma para rotinas de coordenação pedagógica, com backend em Go e análise assistida por IA.",
+    tagline: "Um backend em Go para gerir planos de aula e apoiar revisão assistida por IA.",
     description:
-      "Uma plataforma para melhorar o fluxo de coordenação pedagógica, explorando arquitetura de backend e análise de documentos com IA.",
+      "Backend pessoal em Go para armazenamento de planos de aula e núcleo hexagonal. A análise assíncrona por LLM está desenhada, não entregue.",
     context:
-      "Coordenação pedagógica revisa plano de aula, acompanha aluno e tenta manter processo institucional alinhado. Isso fica lento quando depende de leitura manual e arquivo solto. O EduNex é onde esse problema operacional encontra arquitetura de backend e IA aplicada.",
+      "Revisão de planos de aula e registros escolares ainda vivem entre planilhas, PDFs e mensagens. O EduNex é um backend pessoal para esse fluxo: guardar documentos, deixar registros consultáveis e, depois, ligar revisão assistida por IA.",
     problem:
-      "O trabalho de revisão pedagógica é pesado em documento, difícil de padronizar e lento demais para o calendário escolar quando é feito só no braço.",
+      "A revisão de plano de aula é pesada em documento e lenta quando depende de leitura manual e arquivo solto.",
     solution:
-      "Um backend em Go com arquitetura hexagonal, PostgreSQL, processamento assíncrono em background e análise de planos de aula assistida por LLM, com interface Next.js para o fluxo de coordenação.",
-    heroAlt: "Arquitetura do EduNex: API, núcleo da aplicação, PostgreSQL e processamento de IA",
-    galleryAlts: [
-      "Arquitetura de backend do EduNex, da API aos workers",
-      "Fluxo de análise de plano de aula no EduNex",
-    ],
+      "Uma API em Go com arquitetura hexagonal, PostgreSQL, autenticação e storage no Supabase, e upload de plano de aula. Análise assíncrona por LLM, persistência da análise e a interface Next.js continuam no plano.",
+    ownership:
+      "Projeto pessoal independente. Eu desenhei e implementei o backend em Go, o schema PostgreSQL, a autenticação e o armazenamento de planos de aula.",
+    status:
+      "Backend em desenvolvimento ativo. Autenticação e upload/storage de plano de aula funcionam hoje. Análise assíncrona por LLM, persistência da análise e a interface Next.js continuam planejadas. Última revisão em setembro de 2026, contra o README público.",
+    cardStatus: "Autenticação e storage de plano de aula funcionam hoje. Análise por LLM ainda é plano.",
+    entryPoint: "Por que a análise roda em jobs em background",
+    heroAlt: "Arquitetura de backend do EduNex, da API ao PostgreSQL",
     architectureCaption:
-      "A API HTTP permanece fina. A lógica de domínio fica no núcleo, com PostgreSQL e o provedor de IA atrás de fronteiras explícitas.",
+      "A API HTTP permanece fina. A lógica de domínio fica no núcleo. PostgreSQL e Supabase Auth/Storage são adaptadores. O pipeline de LLM não entra neste diagrama porque ainda é plano.",
     nodeNotes: {
-      next: "Interface de coordenação",
       api: "Fronteira HTTP",
       core: "Domínio e casos de uso",
-      postgres: "Estado e registros de job",
-      ai: "Análise por LLM",
-      jobs: "Pipeline assíncrono de documento",
+      postgres: "Registros escolares e de documento",
+      storage: "Arquivos de plano de aula",
     },
     decisions: {
       hexagonal: {
         title: "Manter a lógica de domínio independente da infraestrutura",
         homeSummary:
-          "Arquitetura hexagonal isola o domínio para que HTTP, PostgreSQL e o provedor de IA continuem adaptadores substituíveis.",
+          "Arquitetura hexagonal mantém HTTP, PostgreSQL e storage atrás de ports, para o núcleo pedagógico não importar tipo de infraestrutura.",
         context:
-          "O sistema fala com cliente HTTP, PostgreSQL e um provedor de LLM. Se esses detalhes vazam para o domínio, cada troca de infraestrutura vira mudança de regra de negócio.",
+          "O backend fala com cliente HTTP, PostgreSQL e Supabase. Se esses detalhes vazam para o domínio, cada troca de infraestrutura vira mudança de regra de negócio.",
         decision:
-          "Usar arquitetura hexagonal: o núcleo da aplicação dono dos casos de uso, enquanto HTTP, persistência e o provedor de IA ficam atrás de ports and adapters.",
+          "Manter os casos de uso no núcleo da aplicação, com HTTP, persistência e storage como adaptadores. As interfaces extras adicionam overhead, mas um provedor pode mudar sem mudar a interface do caso de uso.",
         alternatives: [
-          "Um serviço em camadas com tipos de SQL e HTTP nos mesmos arquivos",
-          "Uma estrutura guiada pelo framework, organizada em torno de handlers",
+          "Organizar o serviço em torno de handlers HTTP e deixar modelos GORM atravessarem a API",
+          "Adiar fronteiras até aparecer um segundo provedor",
         ],
         tradeoffs: [
-          "Mais tipos e fronteiras do que um CRUD simples",
-          "Mais lento nos primeiros endpoints, mais rápido quando o provedor muda",
-          "O teste pode mirar o domínio sem levantar infraestrutura",
+          "Mais tipos do que um serviço centrado em handler",
+          "Os primeiros endpoints demoram mais para escrever",
+          "O teste de domínio pode rodar sem levantar HTTP nem o banco",
         ],
       },
       "async-ai": {
-        title: "Desenhar o processamento de IA de forma assíncrona",
+        title: "Pipeline assíncrono de análise (ainda no plano)",
         homeSummary:
-          "A análise por LLM roda em job de background para a requisição HTTP não ficar aberta à latência, ao retry ou à recuperação do modelo.",
+          "O desenho previsto é aceitar o documento, persistir um job e analisar num worker. Esse pipeline ainda não está implementado.",
         context:
-          "Analisar plano de aula depende de extração de documento e de uma chamada a LLM. Esses passos são lentos, podem falhar e não deveriam ditar a vida de uma requisição HTTP.",
+          "Analisar plano de aula depende de extração e de uma chamada a LLM. Esses passos são lentos e podem falhar. Colocá-los na requisição HTTP faria a API herdar a latência do modelo.",
         decision:
-          "Receber o documento pela API, criar um job e deixar um worker rodar extração e análise de forma assíncrona. O cliente lê o resultado quando estiver pronto.",
+          "O caminho desenhado é: receber o documento pela API, persistir o trabalho e deixar um worker rodar extração e análise. O PostgreSQL é o store de job previsto porque o projeto já o opera. Claiming, retry e recuperação ainda não estão implementados.",
         alternatives: [
-          "Rodar a chamada ao LLM dentro da requisição HTTP",
-          "Empurrar o trabalho para um produto de fila dedicado logo de cara",
+          "Chamar o modelo dentro da requisição HTTP quando a funcionalidade existir",
+          "Introduzir um broker separado antes de existir worker",
         ],
         tradeoffs: [
-          "O cliente precisa de um modelo de status de job, não de uma resposta síncrona única",
-          "Workers precisam de idempotência e comportamento de retry",
-          "A API continua responsiva quando o modelo está lento ou indisponível",
-        ],
-      },
-      "pg-jobs": {
-        title: "Por que jobs no PostgreSQL",
-        homeSummary:
-          "Os jobs moram no PostgreSQL primeiro: duráveis, inspecionáveis e alinhados com a stack que o projeto já opera.",
-        context:
-          "O sistema já dependia de PostgreSQL. Introduzir um broker separado adicionaria peça móvel antes de o volume justificar.",
-        decision:
-          "Persistir jobs no PostgreSQL e ter workers reivindicando e processando. Durabilidade e simplicidade operacional importavam mais do que throughput máximo nessa fase.",
-        alternatives: ["Listas ou streams no Redis", "Uma fila hospedada, como SQS"],
-        tradeoffs: [
-          "O throughput fica limitado ao que o PostgreSQL consegue travar e atualizar com folga",
-          "A semântica de fila precisa ser implementada, não herdada",
-          "A operação permanece na infraestrutura que o projeto já roda",
+          "O cliente vai precisar de um modelo de status de job, não de uma resposta síncrona única",
+          "A semântica de fila terá de ser implementada, não herdada",
+          "A API pode continuar responsiva se o modelo estiver lento, quando o worker existir",
         ],
       },
     },
     challenges: [
       {
-        title: "Evitar processamento duplicado em background",
+        title: "Claim e recuperação de job (ainda no plano)",
         description:
-          "Workers podem se sobrepor, retries podem repetir, e um plano de aula não pode ser analisado duas vezes como se fossem dois jobs. Reivindicar o job precisa ser exclusivo e recuperável.",
+          "Quando existirem workers, reivindicar um job precisará ser exclusivo e recuperável para o retry não analisar o mesmo plano duas vezes. Esse mecanismo ainda não está implementado.",
       },
     ],
     productionConcerns: [
       {
-        title: "Estratégia de retry e recuperação",
+        title: "Caminho de retry previsto",
         description:
-          "Chamada a LLM e extração de documento falham de jeitos ordinários. O job precisa de retry definido, estado de falha visível e um jeito de retomar sem corromper resultado.",
+          "Chamada a LLM e extração de documento falham de jeitos ordinários. Política de retry, estado de falha e recuperação ainda precisam existir no código antes de isso poder ser descrito como feature de confiabilidade.",
       },
     ],
     lessons: [
-      "Se o modelo está no caminho da requisição, a API herda a latência e os modos de falha do modelo.",
-      "Fronteiras hexagonais mais valem no momento em que você precisa trocar um provedor ou testar um caso de uso isolado.",
+      "Um README que ainda diz “planned” é a fonte da verdade, mesmo que o documento de arquitetura já descreva o pipeline-alvo.",
+      "Fronteiras hexagonais valem assim que o teste precisa acertar um caso de uso sem a camada HTTP.",
     ],
-    snippetCaptions: ["O domínio depende de uma porta de análise, não de um fornecedor específico de LLM."],
+    snippetCaptions: [
+      "A porta de análise é a costura prevista para um adaptador de LLM. O adaptador em si não prova que a análise já roda.",
+    ],
     flow: [
       {
+        title: "Autenticar",
+        explanation: "Implementado: a API valida um JWT do Supabase e trata o Supabase Auth como fonte da verdade.",
+      },
+      {
         title: "Envio do plano de aula",
-        explanation: "A coordenação envia um documento pela interface do produto.",
+        explanation: "Implementado: o arquivo vai para um bucket do Supabase e o acesso é por URL assinada.",
       },
       {
         title: "API HTTP",
-        explanation: "A API em Go valida a requisição e registra o trabalho a ser feito.",
+        explanation: "Implementado: a API em Go valida a requisição e registra o documento.",
       },
       {
-        title: "Job criado",
-        explanation: "Uma linha de job durável é gravada para a requisição voltar sem esperar o modelo.",
+        title: "Registro persistido",
+        explanation: "Implementado: metadados pedagógicos ficam no PostgreSQL para a requisição voltar sem chamada a modelo.",
       },
       {
-        title: "Worker em background",
-        explanation: "Um worker reivindica o job. A reivindicação precisa ser exclusiva para não duplicar processamento.",
-      },
-      {
-        title: "Extração do documento",
-        explanation: "O arquivo vira texto que o restante do pipeline consegue usar.",
-      },
-      {
-        title: "Análise por LLM",
-        explanation: "O adaptador de análise chama o modelo. Falha aqui deve retentar no nível do job.",
-      },
-      {
-        title: "Resultado persistido",
-        explanation: "O resultado estruturado é gravado e o job marcado como completo para a UI ler.",
+        title: "Job de análise",
+        explanation: "Planejado: linha de job durável, claiming exclusivo, extração, análise por LLM e resultado persistido.",
       },
     ],
-  },
-  next: {
-    tagline: "Um estudo de caso futuro, reservado para trabalho que já dá para escrever.",
-    description:
-      "Este espaço fica vazio até existir outro sistema com problema real, arquitetura clara e preocupações de produção que valham a pena explicar.",
-    context: "",
-    problem: "",
-    solution: "",
-    heroAlt: "Espaço reservado para um projeto futuro",
   },
 }

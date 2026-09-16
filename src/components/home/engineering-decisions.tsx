@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { FaArrowRight } from "react-icons/fa6"
+import { IconArrowRight } from "@/components/ui/icons"
 import { Section, SectionHeading } from "@/components/layout/section"
 import { localizedProjects } from "@/i18n/localize"
 import { useLocale } from "@/i18n/provider"
@@ -21,7 +21,7 @@ export function EngineeringDecisions() {
         {decisions.map((decision) => (
           <article
             key={decision.id}
-            className="grid grid-cols-1 gap-2 py-6 sm:grid-cols-[140px_minmax(0,1fr)_auto] sm:items-baseline sm:gap-8"
+            className="grid grid-cols-1 gap-2 py-3.5 transition-colors duration-200 hover:bg-panel sm:grid-cols-[140px_minmax(0,1fr)_auto] sm:items-baseline sm:gap-8 sm:px-3"
           >
             <p className="text-sm text-faint">{decision.projectName}</p>
             <div>
@@ -33,7 +33,7 @@ export function EngineeringDecisions() {
               className="inline-flex items-center gap-2 text-sm text-mute transition-colors hover:text-ink"
             >
               {t.readDecision}
-              <FaArrowRight size={11} />
+              <IconArrowRight />
             </Link>
           </article>
         ))}

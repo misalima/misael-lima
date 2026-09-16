@@ -10,11 +10,15 @@ export function SelectedWork() {
   const projects = localizedProjects(locale).filter((project) => project.featured)
 
   return (
-    <Section id="work">
+    <Section id="work" className="pt-6 pb-16 sm:pt-8 sm:pb-20">
       <SectionHeading title={t.selectedWork} description={t.selectedWorkDescription} />
-      <div className="mt-8 space-y-10">
+      <div className="mt-8 border-t border-line">
         {projects.map((project) => (
-          <ProjectCard key={project.slug} project={project} />
+          <ProjectCard
+            key={project.slug}
+            project={project}
+            layout={project.slug === "edunex" ? "system" : "product"}
+          />
         ))}
       </div>
     </Section>

@@ -5,16 +5,15 @@ import { Experience } from "@/components/home/experience"
 
 export const metadata: Metadata = {
   title: "About",
-  description:
-    "Brazilian software engineer focused on backend systems, architecture and applied AI.",
+  description: "Software Engineer with a backend focus. Professional experience, background, and tools.",
   alternates: { canonical: "/about" },
 }
 
 export default function AboutPage() {
   return (
     <>
+      <Experience heading="h1" />
       <About />
-      <Experience />
       <Contact />
     </>
   )

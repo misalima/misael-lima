@@ -10,7 +10,7 @@ function applyLabels(project: Project, locale: Locale): Project {
   const copy = ui(locale)
   return {
     ...project,
-    role: project.role.map((item) => copy.roles[item as keyof typeof copy.roles] ?? item),
+    role: project.role?.map((item) => copy.roles[item as keyof typeof copy.roles] ?? item),
     categories: project.categories.map(
       (item) => copy.categories[item as keyof typeof copy.categories] ?? item,
     ),
@@ -30,6 +30,10 @@ export function localizeProject(project: Project, locale: Locale): Project {
     context: overlay.context,
     problem: overlay.problem,
     solution: overlay.solution,
+    ownership: overlay.ownership,
+    status: overlay.status,
+    cardStatus: overlay.cardStatus ?? project.cardStatus,
+    entryPoint: overlay.entryPoint ?? project.entryPoint,
     lessons: overlay.lessons ?? project.lessons,
     media: {
       ...project.media,
@@ -80,7 +84,6 @@ export function localizedProfile(locale: Locale) {
     headline: labels.headline,
     summary: labels.summary,
     about: copy.about,
-    focus: copy.focus,
     exploring: copy.exploring,
     technologies: Object.fromEntries(
       Object.entries(TECHNOLOGIES).map(([group, items]) => [

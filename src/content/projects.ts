@@ -5,25 +5,24 @@ export const PROJECTS: Project[] = [
   {
     slug: "elidahub",
     name: "ÉlidaHub",
-    tagline: "Educational management platform supporting real school workflows.",
+    tagline:
+      "A school management application for student records, class councils, interventions, and staff access control.",
     description:
-      "A real-world educational management platform used to support school operations, from student records to pedagogical follow-up.",
+      "Independent school software used at Escola Estadual Profª. Maria Élida Dias Carvalho Pereira.",
     context:
-      "School teams were running day-to-day operations across spreadsheets, disconnected reports and informal processes. Information about students, classes and pedagogical follow-up existed, but it was fragmented and hard to act on.",
+      "School staff ran student records, class councils, and follow-up across spreadsheets, disconnected reports, and informal processes. The application brings those workflows into one system so coordinators can act from a single student record.",
     problem:
-      "School information and pedagogical workflows were fragmented across spreadsheets, reports and disconnected processes.",
+      "School staff ran student records, class councils, and follow-up across spreadsheets, disconnected reports, and informal processes.",
     solution:
-      "A web platform covering student management, pedagogical dashboards, class councils, interventions, assessments, attendance-related workflows, access control and auditing.",
-    role: ["Product", "Architecture", "Backend", "Frontend", "Deployment"],
-    stack: [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "PostgreSQL",
-      "Supabase",
-      "TanStack Query",
-      "Vitest",
-    ],
+      "The application brings student records, class councils, and follow-up interventions into one workflow, with staff permissions and administrative auditing.",
+    ownership:
+      "Independent system for a specific public school. I designed and implemented the domain model, access control, school workflows, and deployment.",
+    status:
+      "In use at the school for operational workflows. The public institutional landing page is still under construction and is not an inspectable product demo. Last reviewed September 2026.",
+    cardStatus: "In use at the school. The public landing page is not a product demo.",
+    entryPoint: "How I modeled school workflows",
+    statusUpdated: "2026-09",
+    stack: ["Next.js", "React", "TypeScript", "PostgreSQL", "Supabase", "TanStack Query", "Vitest"],
     categories: ["PRODUCT", "FULL STACK", "EDUCATION"],
     maturity: MATURITY.REAL_WORLD,
     github: "https://github.com/misalima/elidahub",
@@ -32,25 +31,15 @@ export const PROJECTS: Project[] = [
       hero: PROJECT_MEDIA.elidahub.hero,
       heroAlt: "ÉlidaHub dashboard for student records and pedagogical workflows",
       heroType: "dashboard",
-      gallery: [
-        {
-          src: PROJECT_MEDIA.elidahub.gallery[0],
-          alt: "Student records and class overview in ÉlidaHub",
-          type: "dashboard",
-        },
-        {
-          src: PROJECT_MEDIA.elidahub.gallery[1],
-          alt: "Pedagogical follow-up interface in ÉlidaHub",
-          type: "product",
-        },
-      ],
+      gallery: [],
     },
     architecture: {
-      caption: "Application and data sit close together, with the product served as a Next.js application over PostgreSQL.",
+      caption:
+        "Next.js serves the product surface. PostgreSQL holds student records, permissions, and audit data through Supabase.",
       nodes: [
-        { id: "next", label: "Next.js", description: "UI and application routes", row: 0, column: 1 },
-        { id: "app", label: "Application", description: "School workflows and access rules", row: 1, column: 1 },
-        { id: "data", label: "Supabase / PostgreSQL", description: "Records, auth and auditing", row: 2, column: 1 },
+        { id: "next", label: "Next.js", description: "UI and application routes", row: 0, column: 0 },
+        { id: "app", label: "Application", description: "School workflows and access rules", row: 1, column: 0 },
+        { id: "data", label: "PostgreSQL", description: "Records, auth and auditing", row: 2, column: 0 },
       ],
       connections: [
         { from: "next", to: "app" },
@@ -60,141 +49,109 @@ export const PROJECTS: Project[] = [
     decisions: [
       {
         id: "school-workflows",
-        title: "Modeling real school workflows in software",
+        title: "Connecting school records to the workflows staff already run",
         projectSlug: "elidahub",
         featured: true,
         homeSummary:
-          "The domain was modeled around how schools actually operate, not around generic CRUD screens.",
+          "The data model connects students, class councils, interventions, and staff roles so follow-up starts from one student record.",
         context:
-          "The first version of the problem was not a missing database. It was operational: class councils, interventions, attendance and student follow-up already existed as real processes, just not as a coherent system.",
+          "Attendance, assessments, interventions, and class councils look like separate tools until a coordinator has to keep one student consistent across all of them.",
         decision:
-          "Model the product around school workflows first, then map those workflows onto records, permissions and dashboards. Screens exist to support a process, not the other way around.",
+          "Model students, class councils, interventions, assessments, and staff roles as related records, then build screens around those workflows instead of around isolated forms.",
         alternatives: [
-          "Start from a generic student CRUD and add reports later",
-          "Digitize each spreadsheet as an isolated module",
+          "Ship a student directory first and add council and intervention modules later",
+          "Keep each spreadsheet as a separate import with no shared student identity",
         ],
         tradeoffs: [
           "Domain modeling takes longer than shipping isolated forms",
-          "Workflow-first design is harder to reuse outside education",
-          "The product stays closer to how people actually work",
+          "A workflow-first model is harder to reuse outside this school",
+          "Staff can move from a council decision to an intervention without reconciling files by hand",
         ],
       },
       {
         id: "access-audit",
-        title: "Treat access control and auditing as product requirements",
+        title: "Enforcing staff permissions on writes",
         projectSlug: "elidahub",
         featured: false,
         homeSummary:
-          "Role-based access and auditability were designed into the system rather than added as a later layer.",
+          "Coordinators, teachers, and administrators have different permissions; administrative actions are recorded for review.",
         context:
-          "School systems hold sensitive student information and are used by people with different responsibilities. A coordinator, a teacher and an administrator should not see or change the same things.",
+          "The system holds student information and is used by people with different responsibilities. A coordinator, a teacher, and an administrator should not see or change the same records.",
         decision:
-          "Make access control and auditing first-class parts of the application: roles constrain what can be done, and important actions can be traced.",
+          "Enforce role-based permissions in the application layer and record administrative actions for later review. Versioned database migrations keep those rules in source control, and Vitest covers automated checks on the build.",
         alternatives: [
-          "A single shared login for the school team",
-          "Defer auditing until after the operational workflows shipped",
+          "Rely on UI hiding alone and add a permission model later",
+          "Give the whole staff the same write access to move faster",
         ],
         tradeoffs: [
-          "Permission models add complexity to every feature",
-          "Auditing has to be designed into writes, not patched onto the UI",
-          "The operational risk of a school system is reduced",
-        ],
-      },
-      {
-        id: "supabase-delivery",
-        title: "Ship a production school system with Next.js and Supabase",
-        projectSlug: "elidahub",
-        featured: false,
-        homeSummary:
-          "The stack favored a coherent product surface and a managed PostgreSQL backend over a custom service split.",
-        context:
-          "The system needed to be used, not merely demonstrated. That meant authentication, a relational data model, and a web interface that school staff could operate.",
-        decision:
-          "Use Next.js for the product surface and Supabase/PostgreSQL for data, auth and persistence so the system could reach production as one application.",
-        alternatives: [
-          "A separate API service from day one",
-          "A lighter no-code school tool",
-        ],
-        tradeoffs: [
-          "Application logic lives closer to the product layer than in a dedicated backend",
-          "Replacing the data layer later would require an explicit extraction",
-          "The operational surface area stays smaller for a single-product system",
+          "Every new workflow has to declare who may read and write it",
+          "Audit records add write-path complexity",
+          "Sensitive student data is not left to convention",
         ],
       },
     ],
     challenges: [
       {
-        title: "Turning fragmented school processes into one coherent model",
+        title: "Keeping one student record consistent across workflows",
         description:
-          "Attendance, assessments, interventions and class councils look like separate tools until you have to keep a single student record consistent across them.",
+          "Attendance, assessments, interventions, and class councils share identity. The hard part was making those processes update the same student without creating parallel copies of the truth.",
       },
     ],
     productionConcerns: [
       {
-        title: "Who can see and change student data",
+        title: "What a visitor can inspect today",
         description:
-          "A school product is not finished when the screens work. Access rules and traceability have to hold under real staff usage.",
+          "The operational application is used internally at the school. The public website is not a working product demo. GitHub has the source, versioned migrations, and the test command.",
       },
     ],
     lessons: [
-      "Software for schools fails when it ignores the workflow that already exists in the institution.",
-      "Permissions and audit trails are part of the product, not infrastructure extras.",
+      "A school system fails when a student exists in more than one place at once.",
+      "Permissions only hold if they run on the write path, not only in the interface.",
     ],
   },
   {
     slug: "edunex",
     name: "EduNex",
-    tagline:
-      "A platform for pedagogical coordination workflows, with a Go backend and AI-assisted analysis.",
+    tagline: "A Go backend for managing lesson plans and supporting AI-assisted review.",
     description:
-      "A platform designed to improve pedagogical coordination workflows while exploring robust backend architecture and AI-assisted document analysis.",
+      "Personal Go backend for lesson-plan storage and a hexagonal core. Asynchronous LLM analysis is designed, not shipped.",
     context:
-      "Pedagogical coordination involves reviewing lesson plans, following student progress and keeping institutional processes aligned. Those reviews are slow when they depend on manual reading and disconnected files. EduNex is where that operational problem meets backend architecture and applied AI.",
+      "Lesson-plan review and school records still live across spreadsheets, PDFs, and messages. EduNex is a personal backend for that workflow: store documents, keep records queryable, and later attach AI-assisted review.",
     problem:
-      "Pedagogical review work is document-heavy, difficult to standardize, and too slow to keep up with the actual school calendar when it is done entirely by hand.",
+      "Lesson-plan review is document-heavy and slow when it depends on manual reading and disconnected files.",
     solution:
-      "A Go backend using hexagonal architecture, PostgreSQL, asynchronous background processing and LLM-assisted analysis of lesson plans, with a Next.js interface for the coordination workflow.",
-    role: ["Product", "Architecture", "Backend", "Frontend", "Deployment"],
-    stack: ["Go", "PostgreSQL", "Supabase", "Docker", "Next.js"],
-    categories: ["BACKEND", "ARCHITECTURE", "APPLIED AI"],
+      "A Go API with hexagonal architecture, PostgreSQL, Supabase auth and storage, and lesson-plan upload. Asynchronous LLM analysis, analysis storage, and the Next.js interface are planned.",
+    ownership:
+      "Independent personal project. I designed and implemented the Go backend, PostgreSQL schema, authentication, and lesson-plan storage.",
+    status:
+      "Backend in active development. Authentication and lesson-plan upload/storage work today. Asynchronous LLM analysis, analysis persistence, and the Next.js interface remain planned. Last reviewed September 2026 against the public README.",
+    cardStatus: "Auth and lesson-plan storage work today. LLM analysis is still planned.",
+    entryPoint: "Why analysis runs in background jobs",
+    statusUpdated: "2026-09",
+    stack: ["Go", "PostgreSQL", "Supabase", "Docker"],
+    categories: ["BACKEND", "ARCHITECTURE"],
     maturity: MATURITY.ACTIVE,
     github: "https://github.com/misalima/edunex-backend",
     featured: true,
     media: {
       hero: PROJECT_MEDIA.edunex.hero,
-      heroAlt: "EduNex architecture spanning API, application core, PostgreSQL and AI processing",
+      heroAlt: "EduNex backend architecture from API to PostgreSQL",
       heroType: "architecture",
-      gallery: [
-        {
-          src: PROJECT_MEDIA.edunex.gallery[0],
-          alt: "EduNex backend architecture from API to workers",
-          type: "architecture",
-        },
-        {
-          src: PROJECT_MEDIA.edunex.gallery[1],
-          alt: "Lesson plan analysis flow in EduNex",
-          type: "analytics",
-        },
-      ],
+      gallery: [],
     },
     architecture: {
-      caption: "The HTTP API stays thin. Domain logic sits in the application core, with PostgreSQL and the AI provider behind explicit boundaries.",
+      caption:
+        "The HTTP API stays thin. Domain logic sits in the application core. PostgreSQL and Supabase Auth/Storage are adapters. The LLM pipeline is not in this diagram because it is still planned.",
       nodes: [
-        { id: "next", label: "Next.js", description: "Coordination UI", row: 0, column: 1 },
-        { id: "api", label: "Go API", description: "HTTP boundary", row: 1, column: 1 },
-        { id: "core", label: "Application Core", description: "Domain and use cases", row: 2, column: 1 },
-        { id: "postgres", label: "PostgreSQL", description: "State and job records", row: 3, column: 0 },
-        { id: "ai", label: "AI Provider", description: "LLM analysis", row: 3, column: 2 },
-        { id: "jobs", label: "Background Jobs", description: "Async document pipeline", row: 4, column: 1 },
+        { id: "api", label: "Go API", description: "HTTP boundary", row: 0, column: 0 },
+        { id: "core", label: "Application Core", description: "Domain and use cases", row: 0, column: 1 },
+        { id: "postgres", label: "PostgreSQL", description: "School and document records", row: 0, column: 2 },
+        { id: "storage", label: "Supabase Storage", description: "Lesson-plan files", row: 1, column: 2 },
       ],
       connections: [
-        { from: "next", to: "api" },
         { from: "api", to: "core" },
         { from: "core", to: "postgres" },
-        { from: "core", to: "ai" },
-        { from: "core", to: "jobs" },
-        { from: "jobs", to: "postgres" },
-        { from: "jobs", to: "ai" },
+        { from: "core", to: "storage" },
       ],
     },
     decisions: [
@@ -204,87 +161,67 @@ export const PROJECTS: Project[] = [
         projectSlug: "edunex",
         featured: true,
         homeSummary:
-          "Hexagonal architecture keeps the domain isolated so HTTP, PostgreSQL and the AI provider remain replaceable adapters.",
+          "Hexagonal architecture keeps HTTP, PostgreSQL, and storage behind ports so the pedagogical core does not import infrastructure types.",
         context:
-          "The system talks to HTTP clients, PostgreSQL and an LLM provider. If those details leak into the domain, every infrastructure change becomes a business-logic change.",
+          "The backend talks to HTTP clients, PostgreSQL, and Supabase. If those details leak into the domain, every infrastructure change becomes a business-logic change.",
         decision:
-          "Use hexagonal architecture: the application core owns use cases, while HTTP, persistence and the AI provider sit behind ports and adapters.",
+          "Keep use cases in an application core, with HTTP, persistence, and storage as adapters. The extra interfaces add implementation overhead, but a provider can change without changing the use-case interface.",
         alternatives: [
-          "A layered service with SQL and HTTP types in the same files",
-          "A framework-first structure organized around handlers",
+          "Organize the service around HTTP handlers and let GORM models travel through the API",
+          "Postpone boundaries until a second provider appears",
         ],
         tradeoffs: [
-          "More types and boundaries than a simple CRUD service",
-          "Slower for the first endpoints, faster when providers change",
-          "Testing can target the domain without standing up infrastructure",
+          "More types than a handler-centric service",
+          "The first endpoints take longer to write",
+          "Domain tests can run without standing up HTTP or the database",
         ],
       },
       {
         id: "async-ai",
-        title: "Designing asynchronous AI processing",
+        title: "Planned asynchronous analysis pipeline",
         projectSlug: "edunex",
         featured: true,
         homeSummary:
-          "LLM analysis runs in background jobs so HTTP requests do not stay open for model latency, retries or recovery.",
+          "The intended design is to accept a document, persist a job, and analyze it in a worker. That pipeline is not implemented yet.",
         context:
-          "Lesson-plan analysis depends on document extraction and an LLM call. Those steps are slow, can fail, and should not dictate the lifetime of an HTTP request.",
+          "Lesson-plan analysis depends on extraction and an LLM call. Those steps are slow and can fail. Putting them on the HTTP request would make the API inherit model latency.",
         decision:
-          "Accept the document through the API, create a job, and let a worker run extraction and analysis asynchronously. The client reads the result when it is ready.",
+          "The designed path is: accept the document through the API, persist work, and let a worker run extraction and analysis. PostgreSQL is the planned job store because the project already runs it. Claiming, retries, and recovery are not implemented yet.",
         alternatives: [
-          "Run the LLM call inside the HTTP request",
-          "Push work to a dedicated queue product immediately",
+          "Call the model inside the HTTP request when the feature ships",
+          "Introduce a separate broker before there is a worker",
         ],
         tradeoffs: [
-          "Clients need a job status model instead of a single synchronous response",
-          "Workers need idempotency and retry behavior",
-          "The API stays responsive when the model is slow or unavailable",
-        ],
-      },
-      {
-        id: "pg-jobs",
-        title: "Why PostgreSQL-backed jobs",
-        projectSlug: "edunex",
-        featured: false,
-        homeSummary:
-          "Jobs live in PostgreSQL first: durable, inspectable, and aligned with the existing operational stack.",
-        context:
-          "The system already depended on PostgreSQL. Introducing a separate broker would add moving parts before the workload justified them.",
-        decision:
-          "Persist jobs in PostgreSQL and have workers claim and process them. Durability and operational simplicity mattered more than maximum throughput at this stage.",
-        alternatives: [
-          "Redis lists or streams",
-          "A hosted queue such as SQS",
-        ],
-        tradeoffs: [
-          "Throughput is bounded by what PostgreSQL can lock and update comfortably",
-          "Queue semantics have to be implemented rather than inherited",
-          "Operations stay inside infrastructure the project already runs",
+          "Clients will need a job-status model instead of one synchronous response",
+          "Queue semantics will have to be implemented rather than inherited",
+          "The API can stay responsive if the model is slow, once the worker exists",
         ],
       },
     ],
     challenges: [
       {
-        title: "Preventing duplicate background processing",
+        title: "Planned job-claiming and recovery behavior",
         description:
-          "Workers can overlap, retries can replay, and a lesson plan must not be analyzed twice as if it were two different jobs. Claiming a job has to be exclusive and recoverable.",
+          "When workers exist, claiming a job will need to be exclusive and recoverable so retries do not analyze the same lesson plan twice. That mechanism is not implemented yet.",
       },
     ],
     productionConcerns: [
       {
-        title: "Retry and recovery strategy",
+        title: "Planned retry path",
         description:
-          "LLM calls and document extraction fail in ordinary ways. Jobs need a defined retry path, a visible failed state, and a way to resume without corrupting results.",
+          "LLM calls and document extraction fail in ordinary ways. A retry policy, a failed state, and a recovery path still need to be defined in code before this can be described as a reliability feature.",
       },
     ],
     lessons: [
-      "If the model is in the request path, the API inherits the model's latency and failure modes.",
-      "Hexagonal boundaries are most useful the moment you need to replace a provider or test a use case in isolation.",
+      "A README that still says “planned” is the source of truth, even if the architecture document already describes the target pipeline.",
+      "Hexagonal boundaries are useful as soon as tests need to hit a use case without the HTTP layer.",
     ],
     snippets: [
       {
         language: "go",
         filename: "lessonplan/analyzer.go",
-        caption: "The domain depends on an analysis port, not on a specific LLM vendor.",
+        caption:
+          "The analysis port is the intended seam for an LLM adapter. The adapter itself is not the evidence that analysis already runs.",
         code: `type LessonPlanAnalyzer interface {
     Analyze(
         ctx context.Context,
@@ -295,63 +232,31 @@ export const PROJECTS: Project[] = [
     ],
     flow: [
       {
+        id: "auth",
+        title: "Authenticate",
+        explanation: "Implemented: the API validates a Supabase JWT and treats Supabase Auth as the source of truth.",
+      },
+      {
         id: "upload",
         title: "Upload lesson plan",
-        explanation: "A coordinator submits a document through the product interface.",
+        explanation: "Implemented: the file is stored in a Supabase bucket and accessed through a signed URL.",
       },
       {
         id: "api",
         title: "HTTP API",
-        explanation: "The Go API validates the request and records the work to be done.",
-      },
-      {
-        id: "job",
-        title: "Job created",
-        explanation: "A durable job row is stored so the request can return without waiting on the model.",
-      },
-      {
-        id: "worker",
-        title: "Background worker",
-        explanation: "A worker claims the job. Claiming has to be exclusive to avoid duplicate processing.",
-      },
-      {
-        id: "extract",
-        title: "Document extraction",
-        explanation: "The file is turned into text the rest of the pipeline can use.",
-      },
-      {
-        id: "llm",
-        title: "LLM analysis",
-        explanation: "The analysis adapter calls the model. Failures here should retry at the job level.",
+        explanation: "Implemented: the Go API validates the request and records the document.",
       },
       {
         id: "persist",
-        title: "Result persisted",
-        explanation: "The structured result is stored and the job is marked complete for the UI to read.",
+        title: "Record persisted",
+        explanation: "Implemented: pedagogical metadata lives in PostgreSQL so the request can return without a model call.",
+      },
+      {
+        id: "job",
+        title: "Analysis job",
+        explanation: "Planned: a durable job row, exclusive claiming, extraction, LLM analysis, and a persisted result.",
       },
     ],
-  },
-  {
-    slug: "next",
-    name: "Next system",
-    tagline: "A future case study, reserved for work that is ready to be written about.",
-    description:
-      "This slot stays empty until there is another system with a real problem, a clear architecture and production concerns worth explaining.",
-    context: "",
-    problem: "",
-    solution: "",
-    role: [],
-    stack: [],
-    categories: ["RESERVED"],
-    maturity: MATURITY.ACTIVE,
-    featured: true,
-    placeholder: true,
-    media: {
-      hero: null,
-      heroAlt: "Placeholder for a future project",
-      heroType: "product",
-      gallery: [],
-    },
   },
 ]
 

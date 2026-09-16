@@ -4,15 +4,13 @@ import { cn } from "@/lib/utils"
 type ButtonVariant = "primary" | "secondary" | "ghost"
 
 const variants: Record<ButtonVariant, string> = {
-  primary:
-    "bg-ink text-canvas hover:bg-ink/90 border-transparent",
-  secondary:
-    "border-line bg-transparent text-ink hover:border-ink/40 hover:bg-panel",
+  primary: "bg-accent text-accent-ink hover:bg-accent-strong border-transparent",
+  secondary: "border-line bg-transparent text-ink hover:border-ink/35 hover:bg-panel",
   ghost: "border-transparent text-mute hover:text-ink",
 }
 
 const shared =
-    "inline-flex items-center justify-center gap-2 rounded border px-3.5 py-2 text-sm transition-colors duration-200"
+  "inline-flex items-center justify-center gap-2 rounded-md border px-4 py-2 text-sm transition-colors duration-200 ease-[var(--ease-out-soft)]"
 
 export function ButtonLink({
   href,
@@ -28,6 +26,14 @@ export function ButtonLink({
   className?: string
 }) {
   const classes = cn(shared, variants[variant], className)
+
+  if (href.startsWith("mailto:")) {
+    return (
+      <a href={href} className={classes}>
+        {children}
+      </a>
+    )
+  }
 
   if (external) {
     return (
