@@ -3,7 +3,7 @@ import { PROFILE, TECHNOLOGIES } from "@/content/profile"
 import { PROJECTS } from "@/content/projects"
 import type { Project } from "@/content/types"
 import type { Locale } from "@/i18n/config"
-import { ARTICLE_COPY, EXPERIENCE_COPY, PROFILE_COPY, ui } from "@/i18n/copy"
+import { ARTICLE_COPY, EXPERIENCE_COPY, EDUCATION_COPY, PROFILE_COPY, ui } from "@/i18n/copy"
 import { PROJECTS_PT } from "@/i18n/projects-pt"
 
 function applyLabels(project: Project, locale: Locale): Project {
@@ -95,6 +95,10 @@ export function localizedProfile(locale: Locale) {
 
 export function localizedExperience(locale: Locale) {
   return EXPERIENCE_COPY[locale]
+}
+
+export function localizedEducation(locale: Locale) {
+  return EDUCATION_COPY[locale]
 }
 
 export function localizedArticles(locale: Locale) {

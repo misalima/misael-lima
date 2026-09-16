@@ -11,7 +11,7 @@ export const PROFILE = {
     "My engineering work centers on backend architecture and product delivery: modeling domains in PostgreSQL, designing asynchronous workflows, and connecting them to interfaces people can actually use. I work across the stack when a product needs it, while deliberately going deeper on backend and systems engineering.",
     "Software engineering is my long-term direction. I’m especially interested in backend-focused, product-minded teams — including international remote roles.",
   ],
-  languages: ["Portuguese", "English"],
+  languages: "Portuguese (native) · English (fluent)",
 } as const
 
 export const TECHNOLOGIES = {

@@ -20,6 +20,33 @@ export const PROFILE_COPY = {
   },
 } as const
 
+export const EDUCATION_COPY = {
+  en: [
+    {
+      institution: "Federal Institute of Alagoas (IFAL), Arapiraca Campus",
+      degree: "Bachelor’s degree in Information Systems",
+      status: "Expected 2026",
+    },
+    {
+      institution: "State University of Alagoas (UNEAL)",
+      degree: "Bachelor’s degree in Letters — English",
+      status: "2019",
+    },
+  ],
+  pt: [
+    {
+      institution: "Instituto Federal de Alagoas (IFAL), Campus Arapiraca",
+      degree: "Bacharelado em Sistemas de Informação",
+      status: "Conclusão prevista para 2026",
+    },
+    {
+      institution: "Universidade Estadual de Alagoas (UNEAL)",
+      degree: "Graduação em Letras — Inglês",
+      status: "2019",
+    },
+  ],
+} as const
+
 export const EXPERIENCE_COPY = {
   en: [
     {

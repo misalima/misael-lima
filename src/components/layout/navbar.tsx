@@ -13,6 +13,7 @@ import { useLocale } from "@/i18n/provider"
 const NAV = [
   { hash: "work", page: "/work" },
   { hash: "experience" },
+  { hash: "education" },
   { hash: "writing" },
   { hash: "about" },
   { hash: "contact" },
@@ -83,6 +84,7 @@ export function Navbar() {
   const labels: Record<string, string> = {
     work: t.work,
     experience: t.experience,
+    education: t.education,
     writing: t.writing,
     about: t.about,
     contact: t.contact,

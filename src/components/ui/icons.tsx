@@ -46,3 +46,51 @@ export function IconArrowDown({ className }: { className?: string }) {
 export function IconArrowUp({ className }: { className?: string }) {
   return <TbArrowUp className={cn(chrome, className)} aria-hidden="true" />
 }
+
+export function IconBrazilFlag({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 22 15"
+      className={cn("h-2.5 w-[15px] shrink-0 text-faint", className)}
+      aria-hidden="true"
+    >
+      <rect
+        x="0.6"
+        y="0.6"
+        width="20.8"
+        height="13.8"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.2"
+      />
+      <path d="M11 2.1 19.6 7.5 11 12.9 2.4 7.5Z" fill="currentColor" />
+      <circle cx="11" cy="7.5" r="2.35" fill="var(--color-canvas)" />
+    </svg>
+  )
+}
+
+export function IconUsFlag({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 22 15"
+      className={cn("h-2.5 w-[15px] shrink-0 text-faint", className)}
+      aria-hidden="true"
+    >
+      <rect
+        x="0.6"
+        y="0.6"
+        width="20.8"
+        height="13.8"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.2"
+      />
+      <path
+        d="M1.2 3.5h19.6M1.2 6.2h19.6M1.2 8.9h19.6M1.2 11.6h19.6"
+        stroke="currentColor"
+        strokeWidth="0.9"
+      />
+      <rect x="1.2" y="1.2" width="8.2" height="6.4" fill="currentColor" />
+    </svg>
+  )
+}

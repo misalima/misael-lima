@@ -1,5 +1,6 @@
 "use client"
 
+import { IconBrazilFlag, IconUsFlag } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 import { useLocale } from "@/i18n/provider"
 import type { Locale } from "@/i18n/config"
@@ -13,12 +14,22 @@ export function LanguageSwitch({ className }: { className?: string }) {
       role="group"
       aria-label={t.language}
     >
-      <LangButton current={locale} value="en" onSelect={setLocale}>
-        EN
-      </LangButton>
-      <LangButton current={locale} value="pt" onSelect={setLocale}>
-        PT
-      </LangButton>
+      <LangButton
+        current={locale}
+        value="en"
+        onSelect={setLocale}
+        label="EN"
+        hint={t.switchToEnglish}
+        flag={<IconUsFlag className="h-2.5 w-[15px] text-current" />}
+      />
+      <LangButton
+        current={locale}
+        value="pt"
+        onSelect={setLocale}
+        label="PT"
+        hint={t.switchToPortuguese}
+        flag={<IconBrazilFlag className="h-2.5 w-[15px] text-current" />}
+      />
     </div>
   )
 }
@@ -27,12 +38,16 @@ function LangButton({
   current,
   value,
   onSelect,
-  children,
+  label,
+  hint,
+  flag,
 }: {
   current: Locale
   value: Locale
   onSelect: (locale: Locale) => void
-  children: React.ReactNode
+  label: string
+  hint: string
+  flag: React.ReactNode
 }) {
   const active = current === value
   return (
@@ -40,12 +55,19 @@ function LangButton({
       type="button"
       onClick={() => onSelect(value)}
       aria-pressed={active}
+      aria-label={hint}
       className={cn(
-        "min-h-11 min-w-11 rounded-[5px] px-3 py-2 transition-colors duration-200 ease-[var(--ease-out-soft)] cursor-pointer",
+        "group/lang relative inline-flex min-h-11 min-w-[3.25rem] items-center justify-center gap-1.5 rounded-[5px] px-2.5 py-2 transition-colors duration-200 ease-[var(--ease-out-soft)] cursor-pointer",
         active ? "bg-accent/15 text-accent-strong" : "text-mute hover:text-ink",
       )}
     >
-      {children}
+      <span className={active ? "text-accent-strong" : "text-faint group-hover/lang:text-mute"}>{flag}</span>      <span aria-hidden="true">{label}</span>
+      <span
+        role="tooltip"
+        className="pointer-events-none absolute left-1/2 top-[calc(100%+0.45rem)] z-50 w-max -translate-x-1/2 translate-y-1 border border-line bg-panel px-2.5 py-1.5 text-xs font-normal normal-case tracking-normal text-mute opacity-0 shadow-[0_8px_24px_rgba(0,0,0,0.35)] transition-[opacity,transform] duration-200 ease-[var(--ease-out-soft)] group-hover/lang:translate-y-0 group-hover/lang:opacity-100 group-focus-visible/lang:translate-y-0 group-focus-visible/lang:opacity-100"
+      >
+        {hint}
+      </span>
     </button>
   )
 }
