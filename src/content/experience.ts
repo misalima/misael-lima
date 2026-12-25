@@ -25,7 +25,7 @@ export const EXPERIENCE: ExperienceItem[] = [
   {
     title: "Backend Development Intern",
     organization: "DIT, Instituto Federal de Alagoas (IFAL)",
-    period: "May 2025 to May 2026",
+    period: "Jun 2025 to Jun 2026",
     summary:
       "One-year internship on institutional systems at IFAL’s IT directorate, focused on Go APIs and maintainable architecture.",
     points: ["Go REST APIs with hexagonal architecture, PostgreSQL, and Docker"],

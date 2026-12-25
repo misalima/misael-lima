@@ -25,7 +25,7 @@ export const EDUCATION_COPY = {
     {
       institution: "Federal Institute of Alagoas (IFAL), Arapiraca Campus",
       degree: "Bachelor’s degree in Information Systems",
-      status: "Expected 2026",
+      status: "Expected February 2027",
     },
     {
       institution: "State University of Alagoas (UNEAL)",
@@ -37,7 +37,7 @@ export const EDUCATION_COPY = {
     {
       institution: "Instituto Federal de Alagoas (IFAL), Campus Arapiraca",
       degree: "Bacharelado em Sistemas de Informação",
-      status: "Conclusão prevista para 2026",
+      status: "Conclusão prevista para fevereiro de 2027",
     },
     {
       institution: "Universidade Estadual de Alagoas (UNEAL)",
@@ -54,21 +54,25 @@ export const EXPERIENCE_COPY = {
       organization: "Centro de Inovação EDGE",
       period: "Apr 2026 to Present",
       summary:
-        "Working in a cross-functional team on a confidential AI-enabled MVP in controlled validation with client users. Joined early and own foundational backend work under technical supervision.",
+        "I work on a client’s AI MVP, with a NestJS backend built around hexagonal architecture and PostgreSQL.",
       points: [
-        "NestJS backend with hexagonal architecture, PostgreSQL modeling, and cookie-based auth",
-        "Asynchronous document pipeline with BullMQ, retries, and live status over SSE",
+        "I built the PDF processing pipeline with BullMQ, using a worker thread with time and memory limits for text extraction and SSE for live status updates in the frontend.",
+        "I separated failures worth retrying, such as running out of memory, from failures like a timeout on a problematic PDF, so a single file wouldn’t keep tying up the queue.",
+        "I implemented immutable versions of agent configurations so each request stays linked to the version it used.",
       ],
-      note: "Product and client details are omitted under confidentiality obligations.",
+      note: undefined,
       group: "software" as const,
     },
     {
       title: "Backend Development Intern",
       organization: "DIT, Instituto Federal de Alagoas (IFAL)",
-      period: "May 2025 to May 2026",
+      period: "Jun 2025 to Jun 2026",
       summary:
-        "One-year internship on institutional systems at IFAL’s IT directorate, focused on Go APIs and maintainable architecture.",
-      points: ["Go REST APIs with hexagonal architecture, PostgreSQL, and Docker"],
+        "I worked on the Go backend of a platform for tracking institutional plans, goals, initiatives, and indicators.",
+      points: [
+        "I revised the PostgreSQL data model to better reflect how the institution organizes its strategic plans.",
+        "I updated the API endpoints and input validation that relied on that model.",
+      ],
       note: undefined,
       group: "software" as const,
     },
@@ -77,8 +81,10 @@ export const EXPERIENCE_COPY = {
       organization: "Secretaria de Estado da Educação de Alagoas",
       period: "May 2023 to Present",
       summary:
-        "Coordinate student follow-up, class councils, and school operational workflows. This work gives me direct domain knowledge that informs the data models and product decisions behind my education software projects.",
-      points: [] as string[],
+        "I work with the school staff to organize class councils and follow up with students.",
+      points: [
+        "I built projects like FélixHub based on problems I encountered firsthand in that work.",
+      ],
       note: undefined,
       group: "additional" as const,
     },
@@ -89,21 +95,25 @@ export const EXPERIENCE_COPY = {
       organization: "Centro de Inovação EDGE",
       period: "abr. de 2026 até agora",
       summary:
-        "Atuação em equipe multidisciplinar num MVP confidencial com IA, em validação controlada com usuários do cliente. Entrei cedo e cuido do trabalho fundacional de backend sob supervisão técnica.",
+        "Trabalho num MVP com IA para um cliente, com backend em NestJS, arquitetura hexagonal e PostgreSQL.",
       points: [
-        "Backend NestJS com arquitetura hexagonal, modelagem em PostgreSQL e autenticação em cookies",
-        "Pipeline assíncrono de documentos com BullMQ, retries e status ao vivo via SSE",
+        "Construí o pipeline de processamento de PDFs com BullMQ, com extração de texto numa worker thread limitada por tempo e memória e status ao vivo no frontend via SSE.",
+        "Separei as falhas que valem nova tentativa, como falta de memória, das que não valem, como um timeout, pra um PDF problemático não ficar ocupando a fila.",
+        "Implementei o versionamento imutável das configurações dos agentes, pra cada requisição continuar ligada à versão que usou.",
       ],
-      note: "Detalhes do produto e do cliente foram omitidos devido a obrigações de confidencialidade.",
+      note: undefined,
       group: "software" as const,
     },
     {
       title: "Estagiário de desenvolvimento backend",
       organization: "DIT, Instituto Federal de Alagoas (IFAL)",
-      period: "maio de 2025 a maio de 2026",
+      period: "jun. de 2025 a jun. de 2026",
       summary:
-        "Estágio de um ano em sistemas institucionais no Núcleo DIT do IFAL, com foco em APIs em Go e arquitetura limpa.",
-      points: ["APIs REST em Go com arquitetura hexagonal, PostgreSQL e Docker"],
+        "Trabalhei no backend em Go de uma plataforma para acompanhar os planos estratégicos da instituição, com metas, iniciativas e indicadores.",
+      points: [
+        "Ajustei o modelo de dados no PostgreSQL pra representar melhor como a instituição organiza seus planos estratégicos.",
+        "Revisei os endpoints e as validações de entrada que usavam esse modelo.",
+      ],
       note: undefined,
       group: "software" as const,
     },
@@ -112,8 +122,10 @@ export const EXPERIENCE_COPY = {
       organization: "Secretaria de Estado da Educação de Alagoas",
       period: "maio de 2023 até agora",
       summary:
-        "Coordeno acompanhamento de estudantes, conselhos de classe e fluxos operacionais da escola. Esse trabalho me dá conhecimento de domínio direto que informa os modelos de dados e as decisões de produto nos meus projetos de software para educação.",
-      points: [] as string[],
+        "Organizo os conselhos de classe e acompanho os alunos junto com a equipe da escola.",
+      points: [
+        "Construí projetos como o FélixHub a partir de problemas que conheci por dentro nesse trabalho.",
+      ],
       note: undefined,
       group: "additional" as const,
     },

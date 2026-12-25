@@ -14,7 +14,7 @@ export const ARTICLES: Article[] = [
       "How retrieval-augmented generation changes context handling in a long-lived chat, including embeddings, similarity thresholds and the limits of vector search.",
     url: "https://medium.com/@misael.lima/o-que-%C3%A9-rag-e-por-que-ele-faz-diferen%C3%A7a-em-um-chat-com-ia-823733bf8c1e",
     publishedAt: "2026-04-05",
-    tags: ["RAG", "TypeScript", "Applied AI"],
+    tags: ["RAG", "TypeScript", "LLM"],
     language: "pt",
   },
   {

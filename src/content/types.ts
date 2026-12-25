@@ -88,6 +88,7 @@ export interface Project {
   categories: string[]
   maturity: Maturity
   github?: string
+  institutionalSite?: string
   live?: string
   timeline?: string
   featured: boolean

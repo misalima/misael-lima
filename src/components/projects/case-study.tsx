@@ -23,11 +23,17 @@ export function CaseStudy({ project }: { project: Project }) {
   const metrics = getVerifiedMetrics(item)
   const next = CASE_STUDIES.find((entry) => entry.slug !== item.slug)
   const nextItem = next ? localizeProject(next, locale) : null
+  const hasGallery = item.media.gallery.some((entry) => Boolean(entry.src))
+  const architectureEvidence = item.slug === "edunex" && item.decisions?.some((entry) => entry.id === "hexagonal")
+    ? item.snippets?.find((snippet) => snippet.filename === "lessonplan/analyzer.go")
+    : undefined
+  const remainingSnippets = item.snippets?.filter((snippet) => snippet !== architectureEvidence) ?? []
 
   const toc: Array<{ id: string; label: string }> = [
     { id: "problem", label: t.problem },
     { id: "status", label: t.status },
   ]
+  if (hasGallery) toc.push({ id: "interface", label: t.interface })
   if (item.architecture) toc.push({ id: "architecture", label: t.architecture })
   if (item.flow && item.flow.length > 0) toc.push({ id: "flow", label: t.systemFlow })
   if (item.decisions && item.decisions.length > 0) toc.push({ id: "decisions", label: t.decisionsTitle })
@@ -61,22 +67,20 @@ export function CaseStudy({ project }: { project: Project }) {
           ) : null}
         </div>
 
-        <nav aria-label={t.onThisPage} className="mt-10 flex flex-wrap items-center gap-y-2 border-t border-line pt-4 text-sm">
-          {toc.map((entry, index) => (
-            <span key={entry.id} className="inline-flex items-center">
-              {index > 0 ? (
-                <span className="mx-3 text-faint/50" aria-hidden="true">
-                  ·
-                </span>
-              ) : null}
-              <a href={`#${entry.id}`} className="text-mute transition-colors hover:text-accent-strong">
-                {entry.label}
-              </a>
-            </span>
-          ))}
+        <nav aria-label={t.onThisPage} className="mt-10 border-y border-line py-3 text-sm">
+          <p className="font-medium text-ink">{t.onThisPage}</p>
+          <ul className="mt-1 flex flex-wrap gap-x-5">
+            {toc.map((entry) => (
+              <li key={entry.id}>
+                <a href={`#${entry.id}`} className="inline-flex min-h-11 items-center text-mute underline decoration-line hover:text-accent-strong focus-visible:text-accent-strong">
+                  {entry.label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </nav>
 
-        {item.media.hero || item.media.heroType === "dashboard" ? (
+        {item.media.hero ? (
           <div className="mt-10">
             <ProjectMedia
               src={item.media.hero}
@@ -99,11 +103,21 @@ export function CaseStudy({ project }: { project: Project }) {
           </section>
           <section id="status" className="scroll-mt-28">
             <h2 className="text-2xl text-ink">{t.status}</h2>
-            <p className="mt-3 max-w-[68ch] text-base leading-[1.65] text-mute">{item.status}</p>
+            <p className="mt-3 max-w-[68ch] text-base leading-[1.65] text-mute">
+              {item.status}
+              {item.institutionalSite && (
+                <>
+                  {" "}
+                  <a href={item.institutionalSite} className="text-ink underline hover:text-accent-strong">
+                    {t.institutionalSite}
+                  </a>.
+                </>
+              )}
+            </p>
           </section>
         </div>
-        <aside className="space-y-10 lg:col-span-4">
-          {metrics.length > 0 ? (
+        {metrics.length > 0 ? (
+          <aside className="lg:col-span-4">
             <div>
               <h2 className="text-sm text-ink">{t.metrics}</h2>
               <ul className="mt-3 space-y-2 text-sm">
@@ -115,9 +129,18 @@ export function CaseStudy({ project }: { project: Project }) {
                 ))}
               </ul>
             </div>
-          ) : null}
-        </aside>
+          </aside>
+        ) : null}
       </Container>
+
+      {hasGallery ? (
+        <Container id="interface" className="mt-14 scroll-mt-28">
+          <h2 className="text-2xl text-ink">{t.interface}</h2>
+          <div className="mt-6">
+            <ProjectGallery items={item.media.gallery} projectName={item.name} />
+          </div>
+        </Container>
+      ) : null}
 
       {item.architecture ? (
         <Container id="architecture" className="mt-14 scroll-mt-28">
@@ -147,10 +170,7 @@ export function CaseStudy({ project }: { project: Project }) {
           <h2 className="text-2xl text-ink">{t.decisionsTitle}</h2>
           <div className="mt-4">
             {item.decisions.map((decision) => {
-              const evidence =
-                decision.id === "async-ai"
-                  ? item.snippets?.find((snippet) => snippet.filename?.includes("analyzer"))
-                  : undefined
+              const evidence = decision.id === "hexagonal" ? architectureEvidence : undefined
               return (
                 <div key={decision.id} id={decision.id} className="scroll-mt-28">
                   <EngineeringDecision
@@ -168,12 +188,10 @@ export function CaseStudy({ project }: { project: Project }) {
         </Container>
       ) : null}
 
-      {item.snippets &&
-      item.snippets.length > 0 &&
-      !item.decisions?.some((decision) => decision.id === "async-ai") ? (
+      {remainingSnippets.length > 0 ? (
         <Container className="mt-14 space-y-4">
           <h2 className="text-2xl text-ink">{t.code}</h2>
-          {item.snippets.map((snippet) => (
+          {remainingSnippets.map((snippet) => (
             <CodeSnippet
               key={snippet.code}
               code={snippet.code}
@@ -211,15 +229,6 @@ export function CaseStudy({ project }: { project: Project }) {
               <li key={lesson}>{lesson}</li>
             ))}
           </ul>
-        </Container>
-      ) : null}
-
-      {item.media.gallery.some((entry) => Boolean(entry.src)) ? (
-        <Container className="mt-14">
-          <h2 className="text-2xl text-ink">{t.interface}</h2>
-          <div className="mt-6">
-            <ProjectGallery items={item.media.gallery} projectName={item.name} />
-          </div>
         </Container>
       ) : null}
 

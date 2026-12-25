@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { Geist, Geist_Mono, Source_Serif_4 } from "next/font/google"
+import { Geist, Geist_Mono, IBM_Plex_Sans } from "next/font/google"
 import { BackToTop } from "@/components/layout/back-to-top"
 import { Footer } from "@/components/layout/footer"
 import { Navbar } from "@/components/layout/navbar"
@@ -15,10 +15,10 @@ const sans = Geist({
   variable: "--font-geist",
 })
 
-const display = Source_Serif_4({
+const display = IBM_Plex_Sans({
   subsets: ["latin", "latin-ext"],
-  weight: ["400", "500"],
-  variable: "--font-source-serif",
+  weight: ["400", "500", "600"],
+  variable: "--font-plex-sans",
 })
 
 const mono = Geist_Mono({

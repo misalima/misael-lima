@@ -35,87 +35,68 @@ type ProjectText = Pick<
 }
 
 export const PROJECTS_PT: Record<string, ProjectText> = {
-  elidahub: {
+  felixhub: {
     tagline:
-      "Aplicação de gestão escolar para registros de alunos, conselhos de classe, intervenções e controle de acesso da equipe.",
+      "Criei o FélixHub na escola onde trabalho para preparar os conselhos de classe e acompanhar os alunos depois das reuniões.",
     description:
-      "Software independente para a Escola Estadual Profª. Maria Élida Dias Carvalho Pereira.",
+      "Desenvolvi o FélixHub para a Escola Estadual Professor José Félix de Carvalho Alves, onde trabalho como coordenador pedagógico.",
     context:
-      "A equipe escolar tocava registros de alunos, conselhos de classe e acompanhamento em planilhas, relatórios soltos e processos informais. A aplicação junta esses fluxos para a coordenação agir a partir de um único registro de aluno.",
+      "Na escola onde trabalho, são mais de 600 alunos e mais de 30 professores. Para preparar os conselhos de classe, a equipe consultava as planilhas de desempenho que saíam do SIGEduc, o sistema da rede. Eu queria usar esses relatórios para consultar o desempenho de cada aluno junto com as intervenções que a escola já vinha acompanhando. Foi daí que saiu o FélixHub.",
     problem:
-      "A equipe escolar tocava registros de alunos, conselhos de classe e acompanhamento em planilhas, relatórios soltos e processos informais.",
-    solution:
-      "A aplicação reúne registros de alunos, conselhos de classe e intervenções de acompanhamento num fluxo só, com permissões da equipe e auditoria administrativa.",
+      "A equipe preparava os conselhos de classe com planilhas do SIGEduc e consultava os registros de acompanhamento separadamente.",
+    solution: "",
     ownership:
-      "Sistema independente para uma escola pública específica. Eu desenhei e implementei o modelo de domínio, o controle de acesso, os fluxos escolares e o deploy.",
+      "Eu fiquei com o projeto inteiro, desde a modelagem do banco e a leitura dos relatórios até as telas que a equipe usa, as permissões e a publicação do sistema.",
     status:
-      "Em uso na escola para rotinas operacionais. A landing institucional pública ainda está em construção e não é um demo inspecionável do produto. Última revisão em setembro de 2026.",
-    cardStatus: "Em uso na escola. A landing pública não é um demo do produto.",
-    entryPoint: "Como modelei os fluxos escolares",
-    heroAlt: "Painel do ÉlidaHub para registros de alunos e rotinas pedagógicas",
-    architectureCaption:
-      "O Next.js serve a superfície do produto. O PostgreSQL guarda registros de alunos, permissões e auditoria via Supabase.",
-    nodeNotes: {
-      next: "UI e rotas da aplicação",
-      app: "Rotinas escolares e regras de acesso",
-      data: "Registros, autenticação e auditoria",
-    },
+      "A equipe usa o FélixHub no dia a dia da escola, com acesso restrito. Pelos prints dá para ver como o sistema funciona, e no GitHub deixei o código, as migrações do banco e o comando para rodar os testes.",
+    cardStatus: "A equipe da escola usa o sistema internamente.",
+    entryPoint: "Como trato os relatórios do SIGEduc no conselho de classe",
+    heroAlt: "Painel de módulos do FélixHub com atalhos para estudantes, dashboard pedagógico, simulados, conselho de classe e ocorrências",
+    galleryAlts: [
+      "Visão da escola por bimestre, com dados de frequência, projeções de aprovação e intervenções em aberto.",
+      "Tela de importação do conselho de classe, onde a coordenação carrega o relatório em Excel e gera a prévia.",
+      "Editor de simulados com o formulário da prova ao lado do banco de questões e acesso à versão para impressão.",
+      "Tela de acesso para gestão, coordenação e equipe docente.",
+    ],
     decisions: {
       "school-workflows": {
-        title: "Ligar os registros da escola aos fluxos que a equipe já executa",
+        title: "A matrícula como chave do cadastro",
         homeSummary:
-          "O modelo conecta alunos, conselhos de classe, intervenções e papéis da equipe para o acompanhamento partir de um único registro.",
+          "Avaliações, registros do conselho de classe e intervenções ficam vinculados ao mesmo registro de aluno.",
         context:
-          "Frequência, avaliações, intervenções e conselhos de classe parecem ferramentas separadas até a coordenação precisar manter um aluno consistente em todos eles.",
+          "Quando vou olhar o desempenho de um aluno para o conselho, também preciso ver se já há uma intervenção em andamento. Para isso, os dados do relatório têm que cair no cadastro que a equipe já usa para acompanhar aquele aluno.",
         decision:
-          "Modelar alunos, conselhos, intervenções, avaliações e papéis da equipe como registros relacionados, e só então construir telas em torno desses fluxos, não em torno de formulários isolados.",
-        alternatives: [
-          "Entregar primeiro um diretório de alunos e acrescentar conselho e intervenção depois",
-          "Manter cada planilha como importação separada, sem identidade compartilhada de aluno",
-        ],
+          "Na importação, uso a matrícula do SIGEduc para atualizar o cadastro ou criar um registro quando aquele número ainda não existe no sistema. Se a mesma matrícula vier com dois nomes no arquivo, o erro aparece na prévia e impede a confirmação. Nos testes com Vitest, também cubro arquivos com matrícula ausente e relatórios de outro ano letivo.",
+        alternatives: [],
+        tradeoffs: [],
+      },
+      "report-versions": {
+        title: "Atualizar o relatório sem perder registros do conselho",
+        homeSummary: "Um relatório corrigido do SIGEduc gera uma nova versão e preserva os registros do conselho.",
+        context:
+          "Às vezes a escola precisa exportar de novo um relatório do SIGEduc enquanto o conselho já está em andamento. Nesse ponto, a equipe pode já ter vinculado professores, definido participantes e lançado registros pedagógicos.",
+        decision:
+          "Separei as versões do relatório dos registros do conselho. Na prévia, a coordenação vê o que mudou em relação à versão ativa, como alunos que entraram, saíram ou mudaram de turma. Quando confirma o novo arquivo, os professores, participantes e registros pedagógicos continuam vinculados ao conselho.",
+        alternatives: [],
         tradeoffs: [
-          "Modelar o domínio demora mais do que entregar formulários isolados",
-          "Um modelo guiado pelo fluxo é mais difícil de reaproveitar fora desta escola",
-          "A equipe consegue ir de uma decisão de conselho a uma intervenção sem reconciliar arquivos na mão",
+          "Se outra versão for confirmada entre a abertura da prévia e a confirmação, peço uma nova prévia para que a coordenação confira as mudanças em relação ao relatório que está ativo naquele momento.",
         ],
       },
       "access-audit": {
-        title: "Fazer a permissão valer na escrita",
+        title: "Onde verifico as permissões da equipe",
         homeSummary:
-          "Coordenação, docentes e administração têm permissões diferentes; ações administrativas ficam registradas para revisão.",
+          "A aplicação verifica o papel da pessoa, e o PostgreSQL aplica as regras de acesso na leitura e na escrita.",
         context:
-          "O sistema guarda informação de aluno e é usado por pessoas com responsabilidades diferentes. Coordenação, docente e administração não devem ver nem alterar os mesmos registros.",
+          "Como a chave anon do Supabase é pública no navegador, uma pessoa pode tentar consultar ou alterar dados por fora da interface. O próprio banco precisa barrar o acesso sem permissão, inclusive se uma falha na aplicação deixar a requisição passar.",
         decision:
-          "Aplicar permissões por papel na camada da aplicação e registrar ações administrativas para revisão posterior. Migrations versionadas mantêm essas regras no código, e o Vitest cobre checagens automatizadas no build.",
-        alternatives: [
-          "Esconder controles só na interface e deixar o modelo de permissão para depois",
-          "Dar a mesma escrita a toda a equipe para avançar mais rápido",
-        ],
+          "Faço a checagem por papel na aplicação e uso RLS e privilégios de tabela no PostgreSQL para restringir leituras e escritas diretas. Na gestão de contas, por exemplo, tenho um teste em Vitest que exige um administrador ativo. Quando alguém cria uma conta, muda seu papel, ativa ou desativa o acesso, a auditoria guarda quem fez a mudança, qual conta foi afetada e em que momento, além dos valores anteriores e novos quando se aplicam.",
+        alternatives: [],
         tradeoffs: [
-          "Cada fluxo novo precisa declarar quem pode ler e escrever",
-          "O registro de auditoria complica o caminho de escrita",
-          "Dado sensível de aluno não fica só na convenção",
+          "Quando mudo o que um papel pode consultar ou alterar, tenho que conferir a regra em TypeScript e a política em SQL para que as duas continuem dizendo a mesma coisa.",
+          "As políticas em SQL são mais difíceis de testar do que as regras em TypeScript.",
         ],
       },
     },
-    challenges: [
-      {
-        title: "Manter um único registro de aluno entre os fluxos",
-        description:
-          "Frequência, avaliações, intervenções e conselhos compartilham identidade. O difícil foi fazer esses processos atualizarem o mesmo aluno sem criar cópias paralelas da verdade.",
-      },
-    ],
-    productionConcerns: [
-      {
-        title: "O que um visitante consegue inspecionar hoje",
-        description:
-          "A aplicação operacional é de uso interno na escola. O site público não é um demo funcional do produto. O GitHub tem o código, as migrations versionadas e o comando de teste.",
-      },
-    ],
-    lessons: [
-      "Sistema escolar falha quando o aluno existe em mais de um lugar ao mesmo tempo.",
-      "Permissão só segura se rodar no caminho de escrita, não só na interface.",
-    ],
   },
   edunex: {
     tagline: "Um backend em Go para gerir planos de aula e apoiar revisão assistida por IA.",

@@ -3,110 +3,104 @@ import { MATURITY, type Project } from "@/content/types"
 
 export const PROJECTS: Project[] = [
   {
-    slug: "elidahub",
-    name: "ÉlidaHub",
+    slug: "felixhub",
+    name: "FélixHub",
     tagline:
-      "A school management application for student records, class councils, interventions, and staff access control.",
+      "I built FélixHub at the school where I work to help prepare for class councils and follow up with students after the meetings.",
     description:
-      "Independent school software used at Escola Estadual Profª. Maria Élida Dias Carvalho Pereira.",
+      "I developed FélixHub for Escola Estadual Professor José Félix de Carvalho Alves, the public school where I work as a pedagogical coordinator.",
     context:
-      "School staff ran student records, class councils, and follow-up across spreadsheets, disconnected reports, and informal processes. The application brings those workflows into one system so coordinators can act from a single student record.",
+      "There are more than 600 students and more than 30 teachers at the school where I work. To prepare for class councils, the staff used performance spreadsheets exported from SIGEduc, the school network’s system. I wanted to use those reports to see how each student was doing alongside any interventions the school was already following up on. That’s where FélixHub started.",
     problem:
-      "School staff ran student records, class councils, and follow-up across spreadsheets, disconnected reports, and informal processes.",
-    solution:
-      "The application brings student records, class councils, and follow-up interventions into one workflow, with staff permissions and administrative auditing.",
+      "The staff prepared for class councils using SIGEduc spreadsheets and consulted student follow-up records separately.",
+    solution: "",
     ownership:
-      "Independent system for a specific public school. I designed and implemented the domain model, access control, school workflows, and deployment.",
+      "I handled the project from the database design and report parsing through to the screens the staff use, access rules, and deployment.",
     status:
-      "In use at the school for operational workflows. The public institutional landing page is still under construction and is not an inspectable product demo. Last reviewed September 2026.",
-    cardStatus: "In use at the school. The public landing page is not a product demo.",
-    entryPoint: "How I modeled school workflows",
+      "The staff use FélixHub internally as part of their work at the school. The screenshots show how the interface works, and I’ve put the source code, database migrations, and test command on GitHub.",
+    cardStatus: "The school staff use it internally.",
+    entryPoint: "How I handle SIGEduc reports for class councils",
     statusUpdated: "2026-09",
     stack: ["Next.js", "React", "TypeScript", "PostgreSQL", "Supabase", "TanStack Query", "Vitest"],
     categories: ["PRODUCT", "FULL STACK", "EDUCATION"],
     maturity: MATURITY.REAL_WORLD,
-    github: "https://github.com/misalima/elidahub",
+    github: "https://github.com/misalima/felixhub",
+    institutionalSite: "https://escolajosefelix.com.br",
     featured: true,
     media: {
-      hero: PROJECT_MEDIA.elidahub.hero,
-      heroAlt: "ÉlidaHub dashboard for student records and pedagogical workflows",
+      hero: PROJECT_MEDIA.felixhub.hero,
+      heroAlt: "FélixHub module dashboard with shortcuts to student records, the academic dashboard, practice exams, class councils, and incident reports",
       heroType: "dashboard",
-      gallery: [],
-    },
-    architecture: {
-      caption:
-        "Next.js serves the product surface. PostgreSQL holds student records, permissions, and audit data through Supabase.",
-      nodes: [
-        { id: "next", label: "Next.js", description: "UI and application routes", row: 0, column: 0 },
-        { id: "app", label: "Application", description: "School workflows and access rules", row: 1, column: 0 },
-        { id: "data", label: "PostgreSQL", description: "Records, auth and auditing", row: 2, column: 0 },
-      ],
-      connections: [
-        { from: "next", to: "app" },
-        { from: "app", to: "data" },
+      gallery: [
+        {
+          src: PROJECT_MEDIA.felixhub.gallery.overview,
+          alt: "School overview by term, with attendance figures, projected pass rates, and open interventions.",
+          type: "dashboard",
+        },
+        {
+          src: PROJECT_MEDIA.felixhub.gallery.reportImport,
+          alt: "The class council import screen, where coordinators upload the Excel report and generate a preview.",
+          type: "dashboard",
+        },
+        {
+          src: PROJECT_MEDIA.felixhub.gallery.examBuilder,
+          alt: "The practice exam editor shows the exam form beside the question bank, with a print preview option.",
+          type: "dashboard",
+        },
+        {
+          src: PROJECT_MEDIA.felixhub.gallery.login,
+          alt: "Sign-in screen for school administrators, coordinators, and teachers.",
+          type: "dashboard",
+        },
       ],
     },
     decisions: [
       {
         id: "school-workflows",
-        title: "Connecting school records to the workflows staff already run",
-        projectSlug: "elidahub",
+        title: "Using enrollment numbers to identify students",
+        projectSlug: "felixhub",
         featured: true,
         homeSummary:
-          "The data model connects students, class councils, interventions, and staff roles so follow-up starts from one student record.",
+          "Assessments, class council records, and interventions are linked to the same student record.",
         context:
-          "Attendance, assessments, interventions, and class councils look like separate tools until a coordinator has to keep one student consistent across all of them.",
+          "When I review a student’s results for a class council, I also need to see whether an intervention is already underway. The report data has to land in the record the staff already use to follow that student.",
         decision:
-          "Model students, class councils, interventions, assessments, and staff roles as related records, then build screens around those workflows instead of around isolated forms.",
-        alternatives: [
-          "Ship a student directory first and add council and intervention modules later",
-          "Keep each spreadsheet as a separate import with no shared student identity",
-        ],
+          "When I import a SIGEduc report, I use the enrollment number to update an existing student record or create one if that number is new. If the same number comes in under two names, the error appears in the preview and blocks confirmation. My Vitest tests also cover missing enrollment numbers and reports for the wrong school year.",
+        alternatives: [],
+        tradeoffs: [],
+      },
+      {
+        id: "report-versions",
+        title: "Updating a report without losing council records",
+        projectSlug: "felixhub",
+        featured: false,
+        homeSummary: "A corrected SIGEduc report creates a new version while keeping the council’s existing records.",
+        context:
+          "Sometimes the school needs to export a corrected SIGEduc report while a council is already underway. By then, the staff may have assigned teachers, added participants, and entered pedagogical records.",
+        decision:
+          "I keep report versions separate from the council records. The preview shows what changed against the active report, including students who joined, left, or moved between classes. When the coordinator confirms the new file, the teachers, participants, and pedagogical records stay attached to the council.",
+        alternatives: [],
         tradeoffs: [
-          "Domain modeling takes longer than shipping isolated forms",
-          "A workflow-first model is harder to reuse outside this school",
-          "Staff can move from a council decision to an intervention without reconciling files by hand",
+          "If another version is confirmed while a coordinator is reviewing the preview, I require a new preview so they can check the changes against the report that is now active.",
         ],
       },
       {
         id: "access-audit",
-        title: "Enforcing staff permissions on writes",
-        projectSlug: "elidahub",
+        title: "Where I check staff permissions",
+        projectSlug: "felixhub",
         featured: false,
         homeSummary:
-          "Coordinators, teachers, and administrators have different permissions; administrative actions are recorded for review.",
+          "The application checks staff roles, and PostgreSQL enforces access rules on reads and writes.",
         context:
-          "The system holds student information and is used by people with different responsibilities. A coordinator, a teacher, and an administrator should not see or change the same records.",
+          "The Supabase anon key is public in the browser, so someone can try to read or write data outside the interface. The database has to reject unauthorized requests, including any that slip through a bug in the application.",
         decision:
-          "Enforce role-based permissions in the application layer and record administrative actions for later review. Versioned database migrations keep those rules in source control, and Vitest covers automated checks on the build.",
-        alternatives: [
-          "Rely on UI hiding alone and add a permission model later",
-          "Give the whole staff the same write access to move faster",
-        ],
+          "I check roles in the application and use PostgreSQL RLS and table privileges to restrict direct reads and writes. For account management, for example, a Vitest test verifies that the user must be an active administrator. When someone creates an account, changes its role, or activates or deactivates it, the audit log records who made the change, which account it affected, when it happened, and the before and after values where applicable.",
+        alternatives: [],
         tradeoffs: [
-          "Every new workflow has to declare who may read and write it",
-          "Audit records add write-path complexity",
-          "Sensitive student data is not left to convention",
+          "When I change what a role can read or write, I have to review the TypeScript rule and the SQL policy so they still agree.",
+          "The SQL policies are harder to test than the TypeScript rules.",
         ],
       },
-    ],
-    challenges: [
-      {
-        title: "Keeping one student record consistent across workflows",
-        description:
-          "Attendance, assessments, interventions, and class councils share identity. The hard part was making those processes update the same student without creating parallel copies of the truth.",
-      },
-    ],
-    productionConcerns: [
-      {
-        title: "What a visitor can inspect today",
-        description:
-          "The operational application is used internally at the school. The public website is not a working product demo. GitHub has the source, versioned migrations, and the test command.",
-      },
-    ],
-    lessons: [
-      "A school system fails when a student exists in more than one place at once.",
-      "Permissions only hold if they run on the write path, not only in the interface.",
     ],
   },
   {

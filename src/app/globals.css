@@ -2,7 +2,7 @@
 
 @theme {
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-source-serif), ui-serif, Georgia, "Times New Roman", serif;
+  --font-display: var(--font-plex-sans), "Helvetica Neue", Arial, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
 
   --color-canvas: #08090a;
@@ -50,8 +50,8 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    font-weight: 400;
-    letter-spacing: -0.025em;
+    font-weight: 500;
+    letter-spacing: -0.035em;
   }
 
   ::selection {
@@ -129,6 +129,10 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .project-gallery-dialog[open] {
+    animation: flow-crossfade 160ms ease-out both;
+  }
+
   .hero-copy {
     animation: hero-copy-in 520ms var(--ease-out-soft) both;
   }

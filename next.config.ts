@@ -8,6 +8,11 @@ const nextConfig: NextConfig = {
         destination: "/#about",
         permanent: true,
       },
+      {
+        source: "/work/elidahub",
+        destination: "/work/felixhub",
+        permanent: true,
+      },
     ]
   },
 }

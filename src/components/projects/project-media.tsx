@@ -14,6 +14,7 @@ export function ProjectMedia({
   title,
   className,
   priority = false,
+  fit = "top",
 }: {
   src?: string | null
   alt: string
@@ -21,6 +22,7 @@ export function ProjectMedia({
   title: string
   className?: string
   priority?: boolean
+  fit?: "top" | "center"
 }) {
   const { t } = useLocale()
   const [failed, setFailed] = useState(false)
@@ -40,8 +42,8 @@ export function ProjectMedia({
           src={src}
           alt={alt}
           fill
-          sizes="(min-width: 1024px) 720px, 100vw"
-          className="object-contain object-left-top bg-panel"
+          unoptimized
+          className={cn("object-contain bg-panel", fit === "top" && "object-left-top")}
           priority={priority}
           onError={() => setFailed(true)}
         />
