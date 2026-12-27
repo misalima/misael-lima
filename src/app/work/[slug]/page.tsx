@@ -18,6 +18,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const project = getProject(slug)
   if (!project) return {}
 
+  const ogImages = project.media.hero
+    ? [
+        {
+          url: project.media.hero,
+          width: 1600,
+          height: 900,
+          alt: project.media.heroAlt,
+        },
+      ]
+    : undefined
+
   return {
     title: project.name,
     description: project.tagline,
@@ -27,6 +38,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       description: project.tagline,
       url: absoluteUrl(`/work/${project.slug}`),
       type: "article",
+      images: ogImages,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${project.name} — Misael Lima`,
+      description: project.tagline,
+      images: project.media.hero ? [project.media.hero] : undefined,
     },
   }
 }

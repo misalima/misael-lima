@@ -28,7 +28,7 @@ function ExperienceList({
 
         return (
           <li
-            key={item.title}
+            key={`${item.title}-${item.organization}-${item.period ?? "current"}`}
             className={
               hasMeta
                 ? `grid grid-cols-1 gap-3 sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-10 ${compact ? "py-4" : "py-6"}`

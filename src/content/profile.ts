@@ -16,7 +16,7 @@ export const PROFILE = {
 
 export const TECHNOLOGIES = {
   Backend: ["Go", "TypeScript", "Node.js", "NestJS"],
-  Data: ["PostgreSQL", "Redis", "Supabase"],
+  Data: ["PostgreSQL", "Prisma", "Redis", "Supabase"],
   Frontend: ["React", "Next.js"],
   Infrastructure: ["Docker"],
   AI: ["LLM integration", "RAG"],

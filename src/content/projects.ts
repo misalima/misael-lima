@@ -13,14 +13,15 @@ export const PROJECTS: Project[] = [
       "There are more than 600 students and more than 30 teachers at the school where I work. To prepare for class councils, the staff used performance spreadsheets exported from SIGEduc, the school network’s system. I wanted to use those reports to see how each student was doing alongside any interventions the school was already following up on. That’s where FélixHub started.",
     problem:
       "The staff prepared for class councils using SIGEduc spreadsheets and consulted student follow-up records separately.",
-    solution: "",
+    solution:
+      "FélixHub imports SIGEduc Excel reports into PostgreSQL, keeps each student’s performance and interventions on the same record, and supports the practice-exam and class-council workflows I use in my coordinator work.",
     ownership:
-      "I handled the project from the database design and report parsing through to the screens the staff use, access rules, and deployment.",
+      "I handled the project from the database design and report parsing through to the screens, access rules, and deployment.",
     status:
-      "The staff use FélixHub internally as part of their work at the school. The screenshots show how the interface works, and I’ve put the source code, database migrations, and test command on GitHub.",
-    cardStatus: "The school staff use it internally.",
+      "I use FélixHub in my day-to-day work as a pedagogical coordinator — especially for practice exams and class councils. The screenshots show how the interface works, and I’ve put the source code, database migrations, and test command on GitHub.",
+    cardStatus: "I use it in my coordinator work at the school.",
     entryPoint: "How I handle SIGEduc reports for class councils",
-    statusUpdated: "2026-09",
+    statusUpdated: "2026-12",
     stack: ["Next.js", "React", "TypeScript", "PostgreSQL", "Supabase", "TanStack Query", "Vitest"],
     categories: ["PRODUCT", "FULL STACK", "EDUCATION"],
     maturity: MATURITY.REAL_WORLD,
@@ -106,46 +107,78 @@ export const PROJECTS: Project[] = [
   {
     slug: "edunex",
     name: "EduNex",
-    tagline: "A Go backend for managing lesson plans and supporting AI-assisted review.",
+    tagline:
+      "A full-stack lesson-plan review product: Go backend, Next.js interface, and asynchronous AI pedagogical analysis.",
     description:
-      "Personal Go backend for lesson-plan storage and a hexagonal core. Asynchronous LLM analysis is designed, not shipped.",
+      "Personal full-stack product for multi-school lesson-plan review. Coordinators upload PDF/DOCX plans, a PostgreSQL-backed worker runs Groq analysis, and the UI surfaces live status plus coordinator feedback.",
     context:
-      "Lesson-plan review and school records still live across spreadsheets, PDFs, and messages. EduNex is a personal backend for that workflow: store documents, keep records queryable, and later attach AI-assisted review.",
+      "As a pedagogical coordinator, lesson-plan review still lives across PDFs, messages, and spreadsheets. EduNex is the end-to-end product I built to keep that workflow in one place: upload, analyze, review, and send feedback across school workspaces.",
     problem:
-      "Lesson-plan review is document-heavy and slow when it depends on manual reading and disconnected files.",
+      "Lesson-plan review is slow when every plan needs manual reading, status lives in chats, and there is no shared place for AI support plus a coordinator verdict.",
     solution:
-      "A Go API with hexagonal architecture, PostgreSQL, Supabase auth and storage, and lesson-plan upload. Asynchronous LLM analysis, analysis storage, and the Next.js interface are planned.",
+      "EduNex pairs a Go hexagonal backend (PostgreSQL job queue, PDF/DOCX extraction, Groq analysis, WebSocket status) with a Next.js 15 frontend (multi-school switcher, review queue, drag-and-drop upload, detail view with AI analysis and coordinator feedback).",
     ownership:
-      "Independent personal project. I designed and implemented the Go backend, PostgreSQL schema, authentication, and lesson-plan storage.",
+      "Independent personal project. I designed and implemented the Go backend, PostgreSQL schema and job worker, WebSocket ticket flow, and the Next.js frontend end to end. The frontend repository is private; the backend is public on GitHub.",
     status:
-      "Backend in active development. Authentication and lesson-plan upload/storage work today. Asynchronous LLM analysis, analysis persistence, and the Next.js interface remain planned. Last reviewed September 2026 against the public README.",
-    cardStatus: "Auth and lesson-plan storage work today. LLM analysis is still planned.",
-    entryPoint: "Why analysis runs in background jobs",
-    statusUpdated: "2026-09",
-    stack: ["Go", "PostgreSQL", "Supabase", "Docker"],
-    categories: ["BACKEND", "ARCHITECTURE"],
-    maturity: MATURITY.ACTIVE,
+      "Full-stack product reviewed December 2026. Authentication, multi-school workspaces, lesson-plan upload, asynchronous AI analysis, live status updates, coordinator review, and profile preferences are implemented. Link points to the public Go backend.",
+    cardStatus: "Full-stack product with AI analysis and coordinator review.",
+    entryPoint: "Why analysis runs in a PostgreSQL job queue",
+    statusUpdated: "2026-12",
+    stack: ["Go", "PostgreSQL", "Next.js", "React", "Redux Toolkit", "Tailwind CSS", "Supabase", "Groq"],
+    categories: ["PRODUCT", "FULL STACK", "APPLIED AI"],
+    maturity: MATURITY.PERSONAL,
     github: "https://github.com/misalima/edunex-backend",
     featured: true,
     media: {
       hero: PROJECT_MEDIA.edunex.hero,
-      heroAlt: "EduNex backend architecture from API to PostgreSQL",
-      heroType: "architecture",
-      gallery: [],
+      heroAlt: "EduNex lesson-plan review queue with status summary, filters, and next-step actions",
+      heroType: "dashboard",
+      gallery: [
+        {
+          src: PROJECT_MEDIA.edunex.gallery.detail,
+          alt: "Lesson-plan detail with AI pedagogical analysis and coordinator verdict feedback.",
+          type: "dashboard",
+        },
+        {
+          src: PROJECT_MEDIA.edunex.gallery.upload,
+          alt: "Drag-and-drop lesson-plan upload for PDF and DOCX files.",
+          type: "dashboard",
+        },
+        {
+          src: PROJECT_MEDIA.edunex.gallery.schoolSettings,
+          alt: "School settings with disciplines managed for the active workspace.",
+          type: "dashboard",
+        },
+        {
+          src: PROJECT_MEDIA.edunex.gallery.profile,
+          alt: "User profile and preferences screen.",
+          type: "dashboard",
+        },
+        {
+          src: PROJECT_MEDIA.edunex.gallery.login,
+          alt: "EduNex sign-in screen.",
+          type: "dashboard",
+        },
+      ],
     },
     architecture: {
       caption:
-        "The HTTP API stays thin. Domain logic sits in the application core. PostgreSQL and Supabase Auth/Storage are adapters. The LLM pipeline is not in this diagram because it is still planned.",
+        "The HTTP API stays thin. Domain logic sits in the application core. PostgreSQL holds school data and the job queue. Storage, Groq, and WebSocket tickets are adapters. The Next.js client talks to the API and subscribes to status updates.",
       nodes: [
-        { id: "api", label: "Go API", description: "HTTP boundary", row: 0, column: 0 },
-        { id: "core", label: "Application Core", description: "Domain and use cases", row: 0, column: 1 },
-        { id: "postgres", label: "PostgreSQL", description: "School and document records", row: 0, column: 2 },
-        { id: "storage", label: "Supabase Storage", description: "Lesson-plan files", row: 1, column: 2 },
+        { id: "web", label: "Next.js UI", description: "Review queue and upload", row: 0, column: 0 },
+        { id: "api", label: "Go API", description: "HTTP + WebSocket", row: 0, column: 1 },
+        { id: "core", label: "Application Core", description: "Domain and use cases", row: 0, column: 2 },
+        { id: "postgres", label: "PostgreSQL", description: "Records + job queue", row: 1, column: 2 },
+        { id: "worker", label: "Analysis Worker", description: "Extract + Groq", row: 1, column: 1 },
+        { id: "storage", label: "Object Storage", description: "Lesson-plan files", row: 1, column: 0 },
       ],
       connections: [
+        { from: "web", to: "api" },
         { from: "api", to: "core" },
         { from: "core", to: "postgres" },
         { from: "core", to: "storage" },
+        { from: "worker", to: "postgres" },
+        { from: "worker", to: "core" },
       ],
     },
     decisions: [
@@ -155,13 +188,13 @@ export const PROJECTS: Project[] = [
         projectSlug: "edunex",
         featured: true,
         homeSummary:
-          "Hexagonal architecture keeps HTTP, PostgreSQL, and storage behind ports so the pedagogical core does not import infrastructure types.",
+          "Hexagonal architecture keeps HTTP, PostgreSQL, storage, and Groq behind ports so the pedagogical core does not import infrastructure types.",
         context:
-          "The backend talks to HTTP clients, PostgreSQL, and Supabase. If those details leak into the domain, every infrastructure change becomes a business-logic change.",
+          "The backend talks to HTTP clients, PostgreSQL, object storage, Groq, and WebSocket clients. If those details leak into the domain, every infrastructure change becomes a business-logic change.",
         decision:
-          "Keep use cases in an application core, with HTTP, persistence, and storage as adapters. The extra interfaces add implementation overhead, but a provider can change without changing the use-case interface.",
+          "Keep use cases in an application core, with HTTP, persistence, storage, and the LLM as adapters. The extra interfaces add implementation overhead, but a provider can change without changing the use-case interface.",
         alternatives: [
-          "Organize the service around HTTP handlers and let GORM models travel through the API",
+          "Organize the service around HTTP handlers and let persistence models travel through the API",
           "Postpone boundaries until a second provider appears",
         ],
         tradeoffs: [
@@ -172,83 +205,276 @@ export const PROJECTS: Project[] = [
       },
       {
         id: "async-ai",
-        title: "Planned asynchronous analysis pipeline",
+        title: "Homemade PostgreSQL job queue for analysis",
         projectSlug: "edunex",
         featured: true,
         homeSummary:
-          "The intended design is to accept a document, persist a job, and analyze it in a worker. That pipeline is not implemented yet.",
+          "Lesson-plan analysis runs in a PostgreSQL-backed worker with SKIP LOCKED claiming, LISTEN/NOTIFY, retries, panic recovery, and a stale-job reaper.",
         context:
-          "Lesson-plan analysis depends on extraction and an LLM call. Those steps are slow and can fail. Putting them on the HTTP request would make the API inherit model latency.",
+          "Extraction and Groq calls are slow and can fail. Putting them on the HTTP request would make the API inherit model latency and leave no clean retry path.",
         decision:
-          "The designed path is: accept the document through the API, persist work, and let a worker run extraction and analysis. PostgreSQL is the planned job store because the project already runs it. Claiming, retries, and recovery are not implemented yet.",
+          "Accept the document through the API, persist the lesson plan and enqueue a job in the same transaction, then let a worker claim rows with FOR UPDATE SKIP LOCKED. LISTEN/NOTIFY wakes workers, attempt counts drive retries, panic recovery marks failed work, and a periodic reaper reclaims stale jobs. Clients get live status over WebSocket (single-use tickets) with polling as a fallback.",
         alternatives: [
-          "Call the model inside the HTTP request when the feature ships",
-          "Introduce a separate broker before there is a worker",
+          "Call the model inside the HTTP request",
+          "Introduce a separate broker before the first worker existed",
         ],
         tradeoffs: [
-          "Clients will need a job-status model instead of one synchronous response",
-          "Queue semantics will have to be implemented rather than inherited",
-          "The API can stay responsive if the model is slow, once the worker exists",
+          "Clients need a job-status model instead of one synchronous response",
+          "Queue semantics are implemented in SQL rather than inherited from a broker",
+          "The API stays responsive when the model is slow",
         ],
       },
     ],
     challenges: [
       {
-        title: "Planned job-claiming and recovery behavior",
+        title: "Exclusive claiming without double analysis",
         description:
-          "When workers exist, claiming a job will need to be exclusive and recoverable so retries do not analyze the same lesson plan twice. That mechanism is not implemented yet.",
+          "Workers must claim a job exclusively and recover from crashes so retries do not analyze the same lesson plan twice. SKIP LOCKED, attempt counting, and the stale-job reaper are the recovery path.",
       },
     ],
     productionConcerns: [
       {
-        title: "Planned retry path",
+        title: "Extraction and model failure modes",
         description:
-          "LLM calls and document extraction fail in ordinary ways. A retry policy, a failed state, and a recovery path still need to be defined in code before this can be described as a reliability feature.",
+          "PDF/DOCX extraction and Groq calls fail in ordinary ways. Failed jobs surface as readable status in the queue so a coordinator can retry or intervene instead of waiting on a silent request.",
       },
     ],
     lessons: [
-      "A README that still says “planned” is the source of truth, even if the architecture document already describes the target pipeline.",
-      "Hexagonal boundaries are useful as soon as tests need to hit a use case without the HTTP layer.",
+      "A transactional enqueue next to the lesson-plan insert keeps “accepted” and “queued for analysis” from drifting apart.",
+      "Hexagonal boundaries stay useful once tests need to hit a use case without the HTTP layer or the worker process.",
     ],
     snippets: [
       {
         language: "go",
-        filename: "lessonplan/analyzer.go",
+        filename: "infra/postgres/job_queue.go",
         caption:
-          "The analysis port is the intended seam for an LLM adapter. The adapter itself is not the evidence that analysis already runs.",
-        code: `type LessonPlanAnalyzer interface {
-    Analyze(
-        ctx context.Context,
-        input AnalysisInput,
-    ) (AnalysisResult, error)
-}`,
+          "Workers claim the next runnable job with FOR UPDATE SKIP LOCKED so two processes cannot analyze the same lesson plan.",
+        code: `const claimJobSQL = \`
+UPDATE analysis_jobs
+SET status = 'running',
+    attempts = attempts + 1,
+    claimed_at = NOW()
+WHERE id = (
+  SELECT id FROM analysis_jobs
+  WHERE status = 'pending'
+  ORDER BY created_at
+  FOR UPDATE SKIP LOCKED
+  LIMIT 1
+)
+RETURNING id, lesson_plan_id, attempts
+\``,
       },
     ],
     flow: [
       {
         id: "auth",
         title: "Authenticate",
-        explanation: "Implemented: the API validates a Supabase JWT and treats Supabase Auth as the source of truth.",
+        explanation: "Supabase Auth issues the session; the Go API validates the JWT and scopes work to the active school workspace.",
       },
       {
         id: "upload",
         title: "Upload lesson plan",
-        explanation: "Implemented: the file is stored in a Supabase bucket and accessed through a signed URL.",
+        explanation: "The Next.js UI accepts PDF/DOCX via drag-and-drop. The API stores the file, validates metadata, and records the plan.",
       },
       {
-        id: "api",
-        title: "HTTP API",
-        explanation: "Implemented: the Go API validates the request and records the document.",
+        id: "enqueue",
+        title: "Enqueue analysis",
+        explanation: "In the same transaction as the lesson-plan insert, a job row is written so acceptance and queueing cannot diverge.",
       },
       {
-        id: "persist",
-        title: "Record persisted",
-        explanation: "Implemented: pedagogical metadata lives in PostgreSQL so the request can return without a model call.",
+        id: "worker",
+        title: "Extract and analyze",
+        explanation: "A worker claims the job, extracts text from PDF/DOCX, calls Groq for pedagogical analysis, and persists the structured result.",
       },
       {
-        id: "job",
-        title: "Analysis job",
-        explanation: "Planned: a durable job row, exclusive claiming, extraction, LLM analysis, and a persisted result.",
+        id: "review",
+        title: "Coordinator review",
+        explanation: "Live WebSocket updates (with polling fallback) move the plan through the queue. The coordinator reads the AI analysis, writes a verdict and feedback, and marks the devolutiva as sent.",
+      },
+    ],
+  },
+  {
+    slug: "memora",
+    name: "Memora",
+    tagline:
+      "Full-stack AI chat with a four-layer long-term memory pipeline and a live transparency panel.",
+    description:
+      "Personal NestJS + React chat product that combines a recent message window, conversation summary, pgvector semantic retrieval, and durable UserMemory facts extracted in the background.",
+    context:
+      "Most chat UIs forget everything outside the current prompt window. Memora is the product I built to study multi-layer memory in a real chat loop: what to keep recent, what to summarize, what to retrieve, and what to remember about the user across conversations.",
+    problem:
+      "A single recent-message window loses older context, while dumping whole histories into the prompt wastes tokens and still fails across conversations.",
+    solution:
+      "Memora streams replies over SSE while assembling context from four layers in parallel, then shows exactly what was used in an “O que o Memora lembrou” panel. Durable facts are extracted asynchronously into UserMemory and managed from settings.",
+    ownership:
+      "Independent personal project. I designed and implemented the NestJS backend, Prisma/pgvector schema, memory services, SSE chat API, and the React + Vite frontend.",
+    status:
+      "Full-stack personal project reviewed December 2026. Auth, streaming chat, four-layer memory, voice dictation, cursor-paginated history, profile menu, and the three-tab settings modal are implemented.",
+    cardStatus: "Streaming chat with multi-layer memory and a live recall panel.",
+    entryPoint: "How four memory layers share one prompt budget",
+    statusUpdated: "2026-12",
+    stack: ["NestJS", "Prisma", "PostgreSQL", "pgvector", "React", "Vite", "Tailwind CSS", "SSE"],
+    categories: ["PRODUCT", "FULL STACK", "APPLIED AI"],
+    maturity: MATURITY.PERSONAL,
+    github: "https://github.com/misalima/memora-chat",
+    featured: true,
+    media: {
+      hero: PROJECT_MEDIA.memora.hero,
+      heroAlt: "Memora chat with the Memória usada chip and the O que o Memora lembrou side panel open",
+      heroType: "dashboard",
+      gallery: [
+        {
+          src: PROJECT_MEDIA.memora.gallery.personalization,
+          alt: "Settings personalization with memory toggle, custom instructions, and saved memories.",
+          type: "dashboard",
+        },
+        {
+          src: PROJECT_MEDIA.memora.gallery.profileMenu,
+          alt: "Chat sidebar with the profile menu open for settings and account actions.",
+          type: "dashboard",
+        },
+        {
+          src: PROJECT_MEDIA.memora.gallery.general,
+          alt: "Settings general tab with theme selector and voice dictation language.",
+          type: "dashboard",
+        },
+        {
+          src: PROJECT_MEDIA.memora.gallery.login,
+          alt: "Memora sign-in screen.",
+          type: "dashboard",
+        },
+      ],
+    },
+    architecture: {
+      caption:
+        "The React client streams chat over SSE. NestJS orchestrates four memory layers against PostgreSQL + pgvector, then builds the prompt before calling the LLM. Embedding, summarization, and UserMemory extraction run in the background.",
+      nodes: [
+        { id: "web", label: "React + Vite", description: "Chat and settings UI", row: 0, column: 0 },
+        { id: "api", label: "NestJS API", description: "Auth, chat, SSE", row: 0, column: 1 },
+        { id: "memory", label: "Memory Service", description: "Four-layer context", row: 0, column: 2 },
+        { id: "postgres", label: "PostgreSQL", description: "Messages + UserMemory", row: 1, column: 2 },
+        { id: "vector", label: "pgvector HNSW", description: "Semantic retrieval", row: 1, column: 1 },
+        { id: "llm", label: "LLM + Embeddings", description: "Chat and vectors", row: 1, column: 0 },
+      ],
+      connections: [
+        { from: "web", to: "api" },
+        { from: "api", to: "memory" },
+        { from: "memory", to: "postgres" },
+        { from: "memory", to: "vector" },
+        { from: "memory", to: "llm" },
+        { from: "api", to: "llm" },
+      ],
+    },
+    decisions: [
+      {
+        id: "four-layer-memory",
+        title: "Splitting memory into four layers",
+        projectSlug: "memora",
+        featured: true,
+        homeSummary:
+          "Each reply draws from a recent window, a rolling summary, cross-conversation pgvector retrieval, and durable UserMemory facts extracted asynchronously.",
+        context:
+          "A fixed recent window forgets older turns. Sending the whole history wastes the context budget. Cross-conversation facts need a store that is not tied to one thread.",
+        decision:
+          "Build context from four parallel sources: the last N messages, the latest conversation summary, top-K similar messages via pgvector HNSW with a similarity floor, and UserMemory facts extracted after the turn completes. Embedding, summarization, and extraction stay off the hot path so a slow model call cannot break the reply.",
+        alternatives: [
+          "Keep only a recent message window",
+          "Persist full transcripts into every prompt",
+          "Use a single vector store without summaries or durable facts",
+        ],
+        tradeoffs: [
+          "More moving parts than a simple chat proxy",
+          "Similarity thresholds and caps need tuning",
+          "Long conversations stay within budget while older facts survive across chats",
+        ],
+      },
+      {
+        id: "memory-transparency",
+        title: "Showing what the model remembered",
+        projectSlug: "memora",
+        featured: true,
+        homeSummary:
+          "SSE emits memory metadata before tokens so the UI can open an “O que o Memora lembrou” panel for the current reply.",
+        context:
+          "Layered memory is hard to trust if the product never shows which excerpts, summary, or user facts entered the prompt.",
+        decision:
+          "The stream emits a memory event right after conversationReady and before the first token. The frontend keeps that metadata for the live session and opens a side panel with short-term count, summary preview, RAG excerpts, and user memories. Settings expose a memory toggle, custom instructions, and CRUD for saved facts.",
+        alternatives: [
+          "Hide retrieval entirely behind the reply",
+          "Persist per-message memory metadata in a new table from day one",
+        ],
+        tradeoffs: [
+          "Recall chips only survive for replies from the current session unless metadata is persisted later",
+          "Users can inspect and edit what the system knows about them",
+        ],
+      },
+    ],
+    challenges: [
+      {
+        title: "Keeping retrieval relevant",
+        description:
+          "Top-K vector search always returns something. A minimum cosine similarity threshold is required so irrelevant older messages stay out of the prompt.",
+      },
+    ],
+    productionConcerns: [
+      {
+        title: "Non-fatal memory failures",
+        description:
+          "Embedding, summary, and extraction errors are logged and skipped so the chat reply still completes. Without real API keys the app runs in mock mode for local end-to-end work.",
+      },
+    ],
+    lessons: [
+      "Context is a budget: recent turns, retrieved excerpts, a compressed summary, and durable facts each earn their place for different reasons.",
+      "Transparency in the UI makes a multi-layer memory system inspectable instead of magical.",
+    ],
+    snippets: [
+      {
+        language: "typescript",
+        filename: "memory/memory.service.ts",
+        caption:
+          "The four retrievals run in parallel after a single query embedding, then the prompt is assembled in a fixed order.",
+        code: `const [shortTerm, longTerm, summary, userMemories] =
+  await Promise.all([
+    this.shortTerm.getRecent(conversationId),
+    this.longTerm.search(queryEmbedding),
+    this.summary.getLatest(conversationId),
+    this.userMemory.retrieve(userId, queryEmbedding),
+  ])
+
+return this.buildMessages({
+  shortTerm,
+  longTerm,
+  summary,
+  userMemories,
+  currentMessage,
+})`,
+      },
+    ],
+    flow: [
+      {
+        id: "auth",
+        title: "Authenticate",
+        explanation: "Register/login with bcrypt-hashed passwords and JWT. Profile preferences include memoryEnabled and customInstructions.",
+      },
+      {
+        id: "send",
+        title: "Send message",
+        explanation: "The client posts to the SSE chat endpoint. A conversation is created on the first message.",
+      },
+      {
+        id: "memory",
+        title: "Build memory context",
+        explanation: "Four layers resolve in parallel: recent window, rolling summary, pgvector retrieval, and UserMemory facts.",
+      },
+      {
+        id: "stream",
+        title: "Stream the reply",
+        explanation: "SSE emits memory metadata, then tokens. The UI can open the recall panel while the answer is still streaming.",
+      },
+      {
+        id: "background",
+        title: "Background persistence",
+        explanation: "Embeddings, optional summarization, and UserMemory extraction run asynchronously after the turn.",
       },
     ],
   },

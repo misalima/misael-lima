@@ -24,9 +24,12 @@ export function CaseStudy({ project }: { project: Project }) {
   const next = CASE_STUDIES.find((entry) => entry.slug !== item.slug)
   const nextItem = next ? localizeProject(next, locale) : null
   const hasGallery = item.media.gallery.some((entry) => Boolean(entry.src))
-  const architectureEvidence = item.slug === "edunex" && item.decisions?.some((entry) => entry.id === "hexagonal")
-    ? item.snippets?.find((snippet) => snippet.filename === "lessonplan/analyzer.go")
-    : undefined
+  const architectureEvidence =
+    item.slug === "edunex" && item.decisions?.some((entry) => entry.id === "async-ai")
+      ? item.snippets?.find((snippet) => snippet.filename === "infra/postgres/job_queue.go")
+      : item.slug === "memora" && item.decisions?.some((entry) => entry.id === "four-layer-memory")
+        ? item.snippets?.find((snippet) => snippet.filename === "memory/memory.service.ts")
+        : undefined
   const remainingSnippets = item.snippets?.filter((snippet) => snippet !== architectureEvidence) ?? []
 
   const toc: Array<{ id: string; label: string }> = [
@@ -170,7 +173,10 @@ export function CaseStudy({ project }: { project: Project }) {
           <h2 className="text-2xl text-ink">{t.decisionsTitle}</h2>
           <div className="mt-4">
             {item.decisions.map((decision) => {
-              const evidence = decision.id === "hexagonal" ? architectureEvidence : undefined
+              const evidence =
+                decision.id === "async-ai" || decision.id === "four-layer-memory"
+                  ? architectureEvidence
+                  : undefined
               return (
                 <div key={decision.id} id={decision.id} className="scroll-mt-28">
                   <EngineeringDecision

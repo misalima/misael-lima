@@ -54,13 +54,14 @@ export const EXPERIENCE_COPY = {
       organization: "Centro de Inovação EDGE",
       period: "Apr 2026 to Present",
       summary:
-        "I work on a client’s AI MVP, with a NestJS backend built around hexagonal architecture and PostgreSQL.",
+        "I work on a confidential client MVP with a NestJS hexagonal backend, React, PostgreSQL, Prisma, BullMQ, Redis, and SSE.",
       points: [
-        "I built the PDF processing pipeline with BullMQ, using a worker thread with time and memory limits for text extraction and SSE for live status updates in the frontend.",
+        "I built the asynchronous PDF processing pipeline with BullMQ, using a worker thread with time and memory limits for text extraction and SSE for live status updates in the frontend.",
+        "I implemented token-rotation auth and a configurable business-rules engine with a React Flow visual editor.",
         "I separated failures worth retrying, such as running out of memory, from failures like a timeout on a problematic PDF, so a single file wouldn’t keep tying up the queue.",
         "I implemented immutable versions of agent configurations so each request stays linked to the version it used.",
       ],
-      note: undefined,
+      note: "Product and client details are omitted under confidentiality obligations.",
       group: "software" as const,
     },
     {
@@ -68,10 +69,23 @@ export const EXPERIENCE_COPY = {
       organization: "DIT, Instituto Federal de Alagoas (IFAL)",
       period: "Jun 2025 to Jun 2026",
       summary:
-        "I worked on the Go backend of a platform for tracking institutional plans, goals, initiatives, and indicators.",
+        "One-year internship on institutional systems at IFAL’s IT directorate, focused on Go APIs and a strategic-planning platform.",
       points: [
-        "I revised the PostgreSQL data model to better reflect how the institution organizes its strategic plans.",
-        "I updated the API endpoints and input validation that relied on that model.",
+        "I worked on the Go backend for tracking institutional plans, goals, initiatives, and indicators.",
+        "I revised the PostgreSQL data model and the API endpoints and input validation that relied on that model.",
+      ],
+      note: undefined,
+      group: "software" as const,
+    },
+    {
+      title: "Backend Development Apprentice",
+      organization: "DIT, Instituto Federal de Alagoas (IFAL)",
+      period: "Jan 2024 to Jun 2025",
+      summary:
+        "Apprenticeship at IFAL’s IT directorate building Go REST APIs and an authentication microservice.",
+      points: [
+        "I developed REST APIs in Go with GORM and PostgreSQL.",
+        "I worked on an authentication microservice used by institutional systems.",
       ],
       note: undefined,
       group: "software" as const,
@@ -83,7 +97,7 @@ export const EXPERIENCE_COPY = {
       summary:
         "I work with the school staff to organize class councils and follow up with students.",
       points: [
-        "I built projects like FélixHub based on problems I encountered firsthand in that work.",
+        "I built projects like FélixHub and EduNex based on problems I encountered firsthand in that work.",
       ],
       note: undefined,
       group: "additional" as const,
@@ -95,13 +109,14 @@ export const EXPERIENCE_COPY = {
       organization: "Centro de Inovação EDGE",
       period: "abr. de 2026 até agora",
       summary:
-        "Trabalho num MVP com IA para um cliente, com backend em NestJS, arquitetura hexagonal e PostgreSQL.",
+        "Trabalho num MVP confidencial de cliente com backend NestJS em arquitetura hexagonal, React, PostgreSQL, Prisma, BullMQ, Redis e SSE.",
       points: [
-        "Construí o pipeline de processamento de PDFs com BullMQ, com extração de texto numa worker thread limitada por tempo e memória e status ao vivo no frontend via SSE.",
+        "Construí o pipeline assíncrono de processamento de PDFs com BullMQ, com extração de texto numa worker thread limitada por tempo e memória e status ao vivo no frontend via SSE.",
+        "Implementei autenticação com rotação de tokens e um motor configurável de regras de negócio com editor visual em React Flow.",
         "Separei as falhas que valem nova tentativa, como falta de memória, das que não valem, como um timeout, pra um PDF problemático não ficar ocupando a fila.",
         "Implementei o versionamento imutável das configurações dos agentes, pra cada requisição continuar ligada à versão que usou.",
       ],
-      note: undefined,
+      note: "Detalhes de produto e cliente omitidos por obrigação de confidencialidade.",
       group: "software" as const,
     },
     {
@@ -109,10 +124,23 @@ export const EXPERIENCE_COPY = {
       organization: "DIT, Instituto Federal de Alagoas (IFAL)",
       period: "jun. de 2025 a jun. de 2026",
       summary:
-        "Trabalhei no backend em Go de uma plataforma para acompanhar os planos estratégicos da instituição, com metas, iniciativas e indicadores.",
+        "Estágio de um ano em sistemas institucionais na diretoria de TI do IFAL, com foco em APIs em Go e numa plataforma de planejamento estratégico.",
       points: [
-        "Ajustei o modelo de dados no PostgreSQL pra representar melhor como a instituição organiza seus planos estratégicos.",
-        "Revisei os endpoints e as validações de entrada que usavam esse modelo.",
+        "Trabalhei no backend em Go para acompanhar planos institucionais, metas, iniciativas e indicadores.",
+        "Ajustei o modelo de dados no PostgreSQL e os endpoints e validações de entrada que usavam esse modelo.",
+      ],
+      note: undefined,
+      group: "software" as const,
+    },
+    {
+      title: "Aprendiz de desenvolvimento backend",
+      organization: "DIT, Instituto Federal de Alagoas (IFAL)",
+      period: "jan. de 2024 a jun. de 2025",
+      summary:
+        "Aprendizagem na diretoria de TI do IFAL construindo APIs REST em Go e um microsserviço de autenticação.",
+      points: [
+        "Desenvolvi APIs REST em Go com GORM e PostgreSQL.",
+        "Trabalhei num microsserviço de autenticação usado por sistemas institucionais.",
       ],
       note: undefined,
       group: "software" as const,
@@ -124,7 +152,7 @@ export const EXPERIENCE_COPY = {
       summary:
         "Organizo os conselhos de classe e acompanho os alunos junto com a equipe da escola.",
       points: [
-        "Construí projetos como o FélixHub a partir de problemas que conheci por dentro nesse trabalho.",
+        "Construí projetos como o FélixHub e o EduNex a partir de problemas que conheci por dentro nesse trabalho.",
       ],
       note: undefined,
       group: "additional" as const,

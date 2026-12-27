@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" fill="none">
-  <rect width="1200" height="750" rx="32" fill="#12141a"/>
-  <text x="80" y="120" fill="#c9a36a" font-family="ui-monospace, monospace" font-size="28">type Analyzer interface {</text>
-  <text x="120" y="180" fill="#eeeae3" font-family="ui-monospace, monospace" font-size="28">Analyze(ctx, input) (Result, error)</text>
-  <text x="80" y="240" fill="#c9a36a" font-family="ui-monospace, monospace" font-size="28">}</text>
-  <rect x="80" y="320" width="720" height="16" rx="4" fill="#24262e"/>
-  <rect x="80" y="360" width="520" height="16" rx="4" fill="#24262e"/>
-  <rect x="80" y="400" width="640" height="16" rx="4" fill="#24262e"/>
-</svg>

@@ -17,7 +17,7 @@ export function SelectedWork() {
           <ProjectCard
             key={project.slug}
             project={project}
-            layout={project.slug === "edunex" ? "system" : "product"}
+            layout="product"
           />
         ))}
       </div>

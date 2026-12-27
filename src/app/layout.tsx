@@ -7,6 +7,7 @@ import { ScrollSetup } from "@/components/layout/scroll-setup"
 import { SkipLink } from "@/components/layout/skip-link"
 import { JsonLd } from "@/components/seo/json-ld"
 import { LocaleProvider } from "@/i18n/provider"
+import { SITE_MEDIA } from "@/config/assets"
 import { SITE } from "@/config/site"
 import "./globals.css"
 
@@ -43,11 +44,20 @@ export const metadata: Metadata = {
     siteName: SITE.name,
     locale: SITE.locale,
     type: "website",
+    images: [
+      {
+        url: SITE_MEDIA.ogImage,
+        width: 1200,
+        height: 630,
+        alt: SITE.title,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: SITE.title,
     description: SITE.description,
+    images: [SITE_MEDIA.ogImage],
   },
   robots: {
     index: true,
