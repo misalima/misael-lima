@@ -69,7 +69,7 @@ function ExperienceList({
 
 export function Experience({ heading = "h2" }: { heading?: "h1" | "h2" }) {
   const { locale, t } = useLocale()
-  const items = localizedExperience(locale)
+  const items = localizedExperience(locale) as readonly ExperienceListItem[]
   const software = items.filter((item) => item.group === "software")
   const additional = items.filter((item) => item.group === "additional")
 

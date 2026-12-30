@@ -57,6 +57,7 @@ export const EXPERIENCE_COPY = {
         "Building a confidential client MVP with a NestJS hexagonal backend, React, PostgreSQL, Prisma, BullMQ, Redis, and SSE.",
       points: [
         "Built an asynchronous PDF processing pipeline with BullMQ — text extraction in a worker thread with time/memory limits, and live status updates over SSE.",
+        "Built a Meta Ads integration in NestJS, from OAuth connection to a daily BullMQ collection of Graph API insights per ad account, reprocessing a rolling 28 day window through idempotent PostgreSQL upserts and classifying quota and auth errors so revoked tokens move the connection to a reconnect state.",
         "Implemented token-rotation auth and a configurable business-rules engine with a React Flow visual editor.",
         "Separated retryable failures (e.g. out-of-memory) from terminal ones (e.g. timeout on a bad PDF) so one file couldn’t stall the queue.",
         "Introduced immutable agent-configuration versions so each request stays tied to the version it used.",
@@ -90,18 +91,6 @@ export const EXPERIENCE_COPY = {
       note: undefined,
       group: "software" as const,
     },
-    {
-      title: "Pedagogical Coordinator",
-      organization: "Secretaria de Estado da Educação de Alagoas",
-      period: "May 2023 to Present",
-      summary:
-        "I work with the school staff to organize class councils and follow up with students.",
-      points: [
-        "I built projects like FélixHub and EduNex based on problems I encountered firsthand in that work.",
-      ],
-      note: undefined,
-      group: "additional" as const,
-    },
   ],
   pt: [
     {
@@ -112,6 +101,7 @@ export const EXPERIENCE_COPY = {
         "Trabalho num MVP confidencial de cliente com backend NestJS em arquitetura hexagonal, React, PostgreSQL, Prisma, BullMQ, Redis e SSE.",
       points: [
         "Construí o pipeline assíncrono de processamento de PDFs com BullMQ, com extração de texto numa worker thread limitada por tempo e memória e status ao vivo no frontend via SSE.",
+        "Construí uma integração com Meta Ads em NestJS, da conexão via OAuth até uma coleta diária com BullMQ de métricas da Graph API por conta de anúncio, reprocessando uma janela móvel de 28 dias com upserts idempotentes no PostgreSQL e classificando erros de cota e de autenticação para que tokens revogados levem a conexão ao estado de reconexão.",
         "Implementei autenticação com rotação de tokens e um motor configurável de regras de negócio com editor visual em React Flow.",
         "Separei as falhas que valem nova tentativa, como falta de memória, das que não valem, como um timeout, pra um PDF problemático não ficar ocupando a fila.",
         "Implementei o versionamento imutável das configurações dos agentes, pra cada requisição continuar ligada à versão que usou.",
@@ -144,18 +134,6 @@ export const EXPERIENCE_COPY = {
       ],
       note: undefined,
       group: "software" as const,
-    },
-    {
-      title: "Coordenador pedagógico",
-      organization: "Secretaria de Estado da Educação de Alagoas",
-      period: "maio de 2023 até agora",
-      summary:
-        "Organizo os conselhos de classe e acompanho os alunos junto com a equipe da escola.",
-      points: [
-        "Construí projetos como o FélixHub e o EduNex a partir de problemas que conheci por dentro nesse trabalho.",
-      ],
-      note: undefined,
-      group: "additional" as const,
     },
   ],
 } as const
