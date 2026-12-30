@@ -28,7 +28,7 @@ export const UI = {
     headline: "Backend engineer working with Go, TypeScript and PostgreSQL",
     currentRole: "Full-Stack Developer at EDGE Innovation Center (UFAL) · NestJS / TypeScript",
     summary:
-      "I design and ship backend systems and end-to-end products with Go, TypeScript/NestJS, PostgreSQL, React/Next.js, queues, and asynchronous processing.",
+      "I build products end to end, with most of my work on the backend, from data modeling and APIs to the React interfaces on top.",
     timezone: "Brazil · UTC−3",
     portraitAlt: "Portrait of Misael Lima",
     portraitForthcoming: "Portrait forthcoming",
@@ -156,7 +156,7 @@ export const UI = {
     headline: "Engenheiro backend trabalhando com Go, TypeScript e PostgreSQL",
     currentRole: "Full-Stack Developer no Centro de Inovação EDGE (UFAL) · NestJS / TypeScript",
     summary:
-      "Construo sistemas de backend e produtos ponta a ponta com Go, TypeScript/NestJS, PostgreSQL, React/Next.js, filas e processamento assíncrono.",
+      "Construo produtos de ponta a ponta, com a maior parte do meu trabalho no backend, da modelagem de dados e das APIs até as interfaces em React.",
     timezone: "Brasil · UTC−3",
     portraitAlt: "Retrato de Misael Lima",
     portraitForthcoming: "Retrato em breve",
