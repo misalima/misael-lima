@@ -9,6 +9,7 @@ import { LanguageSwitch } from "@/components/layout/language-switch"
 import { cn } from "@/lib/utils"
 import { hashFromHref, scrollToSection } from "@/lib/scroll-to-section"
 import { useLocale } from "@/i18n/provider"
+import { localizedPath, stripLocalePrefix } from "@/i18n/routing"
 
 const NAV = [
   { hash: "work", page: "/work" },
@@ -19,9 +20,10 @@ const NAV = [
   { hash: "contact" },
 ] as const
 
-function hrefFor(hash: string, page: string | undefined, pathname: string) {
-  if (pathname === "/") return `#${hash}`
-  return page ?? `/#${hash}`
+function hrefFor(hash: string, page: string | undefined, barePath: string, locale: "en" | "pt") {
+  if (barePath === "/") return `#${hash}`
+  if (page) return localizedPath(locale, page)
+  return `${localizedPath(locale, "/")}#${hash}`
 }
 
 function useActiveSection(enabled: boolean) {
@@ -69,8 +71,9 @@ function useActiveSection(enabled: boolean) {
 
 export function Navbar() {
   const pathname = usePathname()
-  const { t } = useLocale()
-  const onHome = pathname === "/"
+  const { locale, t } = useLocale()
+  const { pathname: barePath } = stripLocalePrefix(pathname)
+  const onHome = barePath === "/"
   const section = useActiveSection(onHome)
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -79,7 +82,7 @@ export function Navbar() {
   const dialogRef = useRef<HTMLDivElement>(null)
   const previouslyFocused = useRef<HTMLElement | null>(null)
 
-  const routeActive = pathname.startsWith("/work") ? "work" : null
+  const routeActive = barePath.startsWith("/work") ? "work" : null
   const activeHash = onHome ? section : routeActive
   const labels: Record<string, string> = {
     work: t.work,
@@ -92,7 +95,7 @@ export function Navbar() {
 
   const goToSection = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
     const id = hashFromHref(href)
-    if (!id || pathname !== "/" || !document.getElementById(id)) return
+    if (!id || !onHome || !document.getElementById(id)) return
     event.preventDefault()
     setOpen(false)
     if (window.location.hash.slice(1) !== id) {
@@ -185,7 +188,7 @@ export function Navbar() {
             <nav aria-label={t.navAria} className="hidden md:block">
               <ul className="flex items-center gap-5">
                 {NAV.map((item) => {
-                  const href = hrefFor(item.hash, "page" in item ? item.page : undefined, pathname)
+                  const href = hrefFor(item.hash, "page" in item ? item.page : undefined, barePath, locale)
                   const isActive = activeHash === item.hash
                   return (
                     <li key={item.hash}>
@@ -247,7 +250,7 @@ export function Navbar() {
           </p>
           <ul className="space-y-1">
             {NAV.map((item) => {
-              const href = hrefFor(item.hash, "page" in item ? item.page : undefined, pathname)
+              const href = hrefFor(item.hash, "page" in item ? item.page : undefined, barePath, locale)
               const isActive = activeHash === item.hash
               return (
                 <li key={item.hash}>

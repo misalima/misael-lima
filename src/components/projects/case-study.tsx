@@ -14,6 +14,7 @@ import { CASE_STUDIES } from "@/content/projects"
 import { getVerifiedMetrics } from "@/lib/projects"
 import { localizeProject } from "@/i18n/localize"
 import { useLocale } from "@/i18n/provider"
+import { localizedPath } from "@/i18n/routing"
 import { SOCIAL_LINKS } from "@/config/links"
 import type { Project } from "@/content/types"
 
@@ -247,12 +248,15 @@ export function CaseStudy({ project }: { project: Project }) {
 
       <Container className="mt-16 flex flex-col gap-6 border-t border-line pt-10 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
-          <Link href="/work" className="text-sm text-mute transition-colors hover:text-accent-strong">
+          <Link
+            href={localizedPath(locale, "/work")}
+            className="text-sm text-mute transition-colors hover:text-accent-strong"
+          >
             {t.backToWork}
           </Link>
           {nextItem ? (
             <Link
-              href={`/work/${nextItem.slug}`}
+              href={localizedPath(locale, `/work/${nextItem.slug}`)}
               className="text-sm text-mute transition-colors hover:text-accent-strong"
             >
               {t.nextCaseStudy}: {nextItem.name}

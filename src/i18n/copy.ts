@@ -6,16 +6,16 @@ export type { UiCopy }
 export const PROFILE_COPY = {
   en: {
     about: [
-      "Alongside my work as a full-stack developer at Centro de Inovação EDGE, I also work as a pedagogical coordinator in public education. Moving between those two worlds has taught me to turn complex, human workflows into clear data models, rules, and software behavior.",
-      "My engineering work centers on backend architecture and product delivery: modeling domains in PostgreSQL, designing asynchronous workflows, and connecting them to interfaces people can actually use. I work across the stack when a product needs it, while deliberately going deeper on backend and systems engineering.",
-      "I’m especially interested in backend-focused, product-minded teams — including international remote roles.",
+      "I’m a full-stack developer at Centro de Inovação EDGE and a pedagogical coordinator in public education. Working across both has taught me to turn messy, human workflows into clear data models, rules, and software behavior.",
+      "Day to day I focus on backend architecture and product delivery: modeling domains in PostgreSQL, designing asynchronous workflows, and connecting them to interfaces people can actually use. I work across the stack when the product needs it, with a deliberate depth in backend and systems engineering.",
+      "I’m looking for backend-focused, product-minded teams — especially international remote roles.",
     ],
   },
   pt: {
     about: [
       "Além do meu trabalho como desenvolvedor full stack no Centro de Inovação EDGE, atuo como coordenador pedagógico na educação pública. Circular entre esses dois ambientes me ensinou a transformar processos humanos e complexos em modelos de dados, regras e comportamentos explícitos de sistema.",
       "Meu trabalho em engenharia se concentra em arquitetura de backend e entrega de produto: modelar domínios em PostgreSQL, desenhar fluxos assíncronos e conectá-los a interfaces que as pessoas realmente usam. Atuo em toda a stack quando o produto pede, enquanto aprofundo minha especialização em backend e sistemas.",
-      "Tenho especial interesse em times orientados a produto, com foco em backend — inclusive em vagas remotas internacionais.",
+      "Busco times orientados a produto, com foco em backend — em especial vagas remotas internacionais.",
     ],
   },
 } as const
@@ -54,12 +54,12 @@ export const EXPERIENCE_COPY = {
       organization: "Centro de Inovação EDGE",
       period: "Apr 2026 to Present",
       summary:
-        "I work on a confidential client MVP with a NestJS hexagonal backend, React, PostgreSQL, Prisma, BullMQ, Redis, and SSE.",
+        "Building a confidential client MVP with a NestJS hexagonal backend, React, PostgreSQL, Prisma, BullMQ, Redis, and SSE.",
       points: [
-        "I built the asynchronous PDF processing pipeline with BullMQ, using a worker thread with time and memory limits for text extraction and SSE for live status updates in the frontend.",
-        "I implemented token-rotation auth and a configurable business-rules engine with a React Flow visual editor.",
-        "I separated failures worth retrying, such as running out of memory, from failures like a timeout on a problematic PDF, so a single file wouldn’t keep tying up the queue.",
-        "I implemented immutable versions of agent configurations so each request stays linked to the version it used.",
+        "Built an asynchronous PDF processing pipeline with BullMQ — text extraction in a worker thread with time/memory limits, and live status updates over SSE.",
+        "Implemented token-rotation auth and a configurable business-rules engine with a React Flow visual editor.",
+        "Separated retryable failures (e.g. out-of-memory) from terminal ones (e.g. timeout on a bad PDF) so one file couldn’t stall the queue.",
+        "Introduced immutable agent-configuration versions so each request stays tied to the version it used.",
       ],
       note: "Product and client details are omitted under confidentiality obligations.",
       group: "software" as const,
@@ -71,8 +71,8 @@ export const EXPERIENCE_COPY = {
       summary:
         "One-year internship on institutional systems at IFAL’s IT directorate, focused on Go APIs and a strategic-planning platform.",
       points: [
-        "I worked on the Go backend for tracking institutional plans, goals, initiatives, and indicators.",
-        "I revised the PostgreSQL data model and the API endpoints and input validation that relied on that model.",
+        "Worked on the Go backend for tracking institutional plans, goals, initiatives, and indicators.",
+        "Revised the PostgreSQL data model and the API endpoints and validation that depended on it.",
       ],
       note: undefined,
       group: "software" as const,
@@ -84,8 +84,8 @@ export const EXPERIENCE_COPY = {
       summary:
         "Volunteer work at IFAL’s IT directorate building Go REST APIs and an authentication microservice.",
       points: [
-        "I developed REST APIs in Go with GORM and PostgreSQL.",
-        "I worked on an authentication microservice used by institutional systems.",
+        "Developed REST APIs in Go with GORM and PostgreSQL.",
+        "Contributed to an authentication microservice used by institutional systems.",
       ],
       note: undefined,
       group: "software" as const,
