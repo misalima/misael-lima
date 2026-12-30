@@ -1,6 +1,6 @@
 import { ARTICLES } from "@/content/articles"
 import { PROFILE, TECHNOLOGIES } from "@/content/profile"
-import { PROJECTS } from "@/content/projects"
+import { FEATURED_PROJECTS, CASE_STUDIES, PROJECTS, orderProjects } from "@/content/projects"
 import type { Project } from "@/content/types"
 import type { Locale } from "@/i18n/config"
 import { ARTICLE_COPY, EXPERIENCE_COPY, EDUCATION_COPY, PROFILE_COPY, ui } from "@/i18n/copy"
@@ -72,7 +72,15 @@ export function localizeProject(project: Project, locale: Locale): Project {
 }
 
 export function localizedProjects(locale: Locale) {
-  return PROJECTS.map((project) => localizeProject(project, locale))
+  return orderProjects(PROJECTS).map((project) => localizeProject(project, locale))
+}
+
+export function localizedFeaturedProjects(locale: Locale) {
+  return FEATURED_PROJECTS.map((project) => localizeProject(project, locale))
+}
+
+export function localizedCaseStudies(locale: Locale) {
+  return CASE_STUDIES.map((project) => localizeProject(project, locale))
 }
 
 export function localizedProfile(locale: Locale) {

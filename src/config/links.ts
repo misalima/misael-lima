@@ -6,3 +6,5 @@ export const SOCIAL_LINKS = {
 } as const
 
 export const EMAIL_LABEL = "misael.alisson14@gmail.com"
+
+export const RESUME_PATH = "/misael-lima-resume.pdf"

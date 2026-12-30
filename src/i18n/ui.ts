@@ -21,11 +21,12 @@ export const UI = {
     hireInvite:
       "Open to international remote roles on product-minded engineering teams. If that sounds like a fit, I’d like to hear from you.",
     emailMe: "Email me",
+    downloadCv: "Download CV",
     screenshotForthcoming: "Screenshot forthcoming",
     availability: "Brazil",
     eyebrow: "Software engineer · Brazil",
-    headline: "Software engineer with a backend focus.",
-    currentRole: "Full-Stack Developer at Centro de Inovação EDGE · NestJS / TypeScript",
+    headline: "Backend engineer working with Go, TypeScript and PostgreSQL",
+    currentRole: "Full-Stack Developer at EDGE Innovation Center (UFAL) · NestJS / TypeScript",
     summary:
       "I design and ship backend systems and end-to-end products with Go, TypeScript/NestJS, PostgreSQL, React/Next.js, queues, and asynchronous processing.",
     timezone: "Brazil · UTC−3",
@@ -148,11 +149,12 @@ export const UI = {
     hireInvite:
       "Aberto a vagas remotas internacionais em times de engenharia orientados a produto. Se fizer sentido, entre em contato.",
     emailMe: "Enviar e-mail",
+    downloadCv: "Baixar currículo",
     screenshotForthcoming: "Imagem em breve",
     availability: "Brasil",
     eyebrow: "Engenheiro de software · Brasil",
-    headline: "Engenheiro de software com foco em backend.",
-    currentRole: "Desenvolvedor Full Stack no Centro de Inovação EDGE · NestJS / TypeScript",
+    headline: "Engenheiro backend trabalhando com Go, TypeScript e PostgreSQL",
+    currentRole: "Full-Stack Developer no Centro de Inovação EDGE (UFAL) · NestJS / TypeScript",
     summary:
       "Construo sistemas de backend e produtos ponta a ponta com Go, TypeScript/NestJS, PostgreSQL, React/Next.js, filas e processamento assíncrono.",
     timezone: "Brasil · UTC−3",

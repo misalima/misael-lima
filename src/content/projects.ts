@@ -30,12 +30,13 @@ export const PROJECTS: Project[] = [
     featured: true,
     media: {
       hero: PROJECT_MEDIA.felixhub.hero,
-      heroAlt: "FélixHub module dashboard with shortcuts to student records, the academic dashboard, practice exams, class councils, and incident reports",
+      heroAlt:
+        "FélixHub module dashboard with shortcuts to student records, the academic dashboard, practice exams, class councils, and incident reports. The interface is in Portuguese because it serves a Brazilian school.",
       heroType: "dashboard",
       gallery: [
         {
           src: PROJECT_MEDIA.felixhub.gallery.overview,
-          alt: "School overview by term, with attendance figures, projected pass rates, and open interventions.",
+          alt: "School overview by term, with attendance figures, projected pass rates, and open interventions. Interface in Portuguese — FélixHub serves a Brazilian school.",
           type: "dashboard",
         },
         {
@@ -227,16 +228,16 @@ export const PROJECTS: Project[] = [
     ],
     challenges: [
       {
-        title: "Exclusive claiming without double analysis",
+        title: "Exclusive claiming and crash recovery",
         description:
-          "Workers must claim a job exclusively and recover from crashes so retries do not analyze the same lesson plan twice. SKIP LOCKED, attempt counting, and the stale-job reaper are the recovery path.",
+          "Workers claim a job exclusively with SKIP LOCKED, and attempt counting plus the stale job reaper recover work from crashed workers.",
       },
     ],
     productionConcerns: [
       {
         title: "Extraction and model failure modes",
         description:
-          "PDF/DOCX extraction and Groq calls fail in ordinary ways. Failed jobs surface as readable status in the queue so a coordinator can retry or intervene instead of waiting on a silent request.",
+          "PDF/DOCX extraction and Groq calls fail in ordinary ways. Failed jobs surface as a readable failed status over WebSocket instead of a silent hanging request.",
       },
     ],
     lessons: [
@@ -485,5 +486,20 @@ return this.buildMessages({
   },
 ]
 
-export const FEATURED_PROJECTS = PROJECTS.filter((project) => project.featured)
-export const CASE_STUDIES = PROJECTS.filter((project) => !project.placeholder)
+/** Display / navigation order for home, /work, and next-case-study cycle. */
+export const PROJECT_ORDER = ["edunex", "memora", "felixhub"] as const
+
+export function orderProjects(projects: Project[]): Project[] {
+  const rank = new Map(PROJECT_ORDER.map((slug, index) => [slug, index]))
+  return [...projects].sort((a, b) => {
+    const aRank = rank.get(a.slug as (typeof PROJECT_ORDER)[number])
+    const bRank = rank.get(b.slug as (typeof PROJECT_ORDER)[number])
+    if (aRank === undefined && bRank === undefined) return 0
+    if (aRank === undefined) return 1
+    if (bRank === undefined) return -1
+    return aRank - bRank
+  })
+}
+
+export const FEATURED_PROJECTS = orderProjects(PROJECTS).filter((project) => project.featured)
+export const CASE_STUDIES = orderProjects(PROJECTS).filter((project) => !project.placeholder)

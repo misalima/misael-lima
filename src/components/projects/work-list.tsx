@@ -2,12 +2,12 @@
 
 import { ProjectCard } from "@/components/projects/project-card"
 import { Section, SectionHeading } from "@/components/layout/section"
-import { localizedProjects } from "@/i18n/localize"
+import { localizedCaseStudies } from "@/i18n/localize"
 import { useLocale } from "@/i18n/provider"
 
 export function WorkList() {
   const { locale, t } = useLocale()
-  const projects = localizedProjects(locale).filter((project) => !project.placeholder)
+  const projects = localizedCaseStudies(locale)
 
   return (
     <Section>

@@ -174,16 +174,16 @@ export const PROJECTS_PT: Record<string, ProjectText> = {
     },
     challenges: [
       {
-        title: "Claim exclusivo sem análise duplicada",
+        title: "Claim exclusivo e recuperação de crashes",
         description:
-          "Os workers precisam reivindicar um job de forma exclusiva e se recuperar de quedas para o retry não analisar o mesmo plano duas vezes. SKIP LOCKED, contagem de tentativas e o reaper de jobs travados formam esse caminho.",
+          "Os workers reivindicam um job de forma exclusiva com SKIP LOCKED, e a contagem de tentativas mais o reaper de jobs travados recuperam o trabalho de workers que caíram.",
       },
     ],
     productionConcerns: [
       {
         title: "Falhas de extração e do modelo",
         description:
-          "Extração de PDF/DOCX e chamadas à Groq falham de jeitos ordinários. Jobs com falha aparecem com status legível na fila para a coordenação retentar ou intervir, em vez de esperar uma requisição silenciosa.",
+          "Extração de PDF/DOCX e chamadas à Groq falham de jeitos ordinários. Jobs com falha aparecem como status failed legível via WebSocket, em vez de uma requisição silenciosa que nunca termina.",
       },
     ],
     lessons: [

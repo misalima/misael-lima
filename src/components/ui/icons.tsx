@@ -1,10 +1,14 @@
-import { TbArrowDown, TbArrowRight, TbArrowUp, TbArrowUpRight, TbBrandGithub, TbBrandInstagram, TbBrandLinkedin, TbBrandWhatsapp, TbMail, TbMenu2, TbX } from "react-icons/tb"
+import { TbArrowDown, TbArrowRight, TbArrowUp, TbArrowUpRight, TbBrandGithub, TbBrandInstagram, TbBrandLinkedin, TbBrandWhatsapp, TbDownload, TbMail, TbMenu2, TbX } from "react-icons/tb"
 import { cn } from "@/lib/utils"
 
 const chrome = "size-3.5 shrink-0"
 
 export function IconMail({ className }: { className?: string }) {
   return <TbMail className={cn(chrome, className)} aria-hidden="true" />
+}
+
+export function IconDownload({ className }: { className?: string }) {
+  return <TbDownload className={cn(chrome, className)} aria-hidden="true" />
 }
 
 export function IconGithub({ className }: { className?: string }) {

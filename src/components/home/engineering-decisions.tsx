@@ -3,13 +3,13 @@
 import Link from "next/link"
 import { IconArrowRight } from "@/components/ui/icons"
 import { Section, SectionHeading } from "@/components/layout/section"
-import { localizedProjects } from "@/i18n/localize"
+import { localizedCaseStudies } from "@/i18n/localize"
 import { useLocale } from "@/i18n/provider"
 import { localizedPath } from "@/i18n/routing"
 
 export function EngineeringDecisions() {
   const { locale, t } = useLocale()
-  const decisions = localizedProjects(locale).flatMap((project) =>
+  const decisions = localizedCaseStudies(locale).flatMap((project) =>
     (project.decisions ?? [])
       .filter((decision) => decision.featured)
       .map((decision) => ({ ...decision, projectName: project.name })),

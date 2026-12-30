@@ -17,12 +17,14 @@ export function ButtonLink({
   children,
   variant = "primary",
   external = false,
+  download = false,
   className,
 }: {
   href: string
   children: React.ReactNode
   variant?: ButtonVariant
   external?: boolean
+  download?: boolean | string
   className?: string
 }) {
   const classes = cn(shared, variants[variant], className)
@@ -30,6 +32,18 @@ export function ButtonLink({
   if (href.startsWith("mailto:")) {
     return (
       <a href={href} className={classes}>
+        {children}
+      </a>
+    )
+  }
+
+  if (download) {
+    return (
+      <a
+        href={href}
+        className={classes}
+        download={download === true ? true : download}
+      >
         {children}
       </a>
     )

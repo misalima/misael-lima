@@ -2,12 +2,12 @@
 
 import { ProjectCard } from "@/components/projects/project-card"
 import { Section, SectionHeading } from "@/components/layout/section"
-import { localizedProjects } from "@/i18n/localize"
+import { localizedFeaturedProjects } from "@/i18n/localize"
 import { useLocale } from "@/i18n/provider"
 
 export function SelectedWork() {
   const { locale, t } = useLocale()
-  const projects = localizedProjects(locale).filter((project) => project.featured)
+  const projects = localizedFeaturedProjects(locale)
 
   return (
     <Section id="work" className="pt-14 pb-16 sm:pt-16 sm:pb-20">
