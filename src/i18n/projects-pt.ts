@@ -113,7 +113,7 @@ export const PROJECTS_PT: Record<string, ProjectText> = {
     ownership:
       "Projeto pessoal independente. Eu desenhei e implementei o backend em Go, o schema e o worker PostgreSQL, o fluxo de tickets WebSocket e o frontend Next.js de ponta a ponta. O repositório do frontend é privado; o backend é público no GitHub.",
     status:
-      "Produto full stack revisado em dezembro de 2026. Autenticação, workspaces multi-escola, upload de plano, análise assíncrona por IA, status ao vivo, revisão da coordenação e preferências de perfil estão implementados. O link aponta para o backend público em Go.",
+      "Autenticação, workspaces multi-escola, upload de plano, análise assíncrona por IA, status ao vivo, revisão da coordenação e preferências de perfil estão implementados. O link público aponta para o backend em Go na branch develop.",
     cardStatus: "Produto full stack com análise por IA e revisão da coordenação.",
     entryPoint: "Por que a análise roda numa fila de jobs em PostgreSQL",
     heroAlt: "Fila de revisão de planos de aula do EduNex com resumo de status, filtros e próximos passos",
@@ -191,7 +191,7 @@ export const PROJECTS_PT: Record<string, ProjectText> = {
       "Fronteiras hexagonais continuam úteis quando o teste precisa acertar um caso de uso sem a camada HTTP nem o processo do worker.",
     ],
     snippetCaptions: [
-      "Os workers reivindicam o próximo job executável com FOR UPDATE SKIP LOCKED para dois processos não analisarem o mesmo plano.",
+      "Os workers reivindicam o próximo job pendente com FOR UPDATE SKIP LOCKED e, na mesma transação, marcam status processing, started_at e incrementam attempts.",
     ],
     flow: [
       {
@@ -230,7 +230,7 @@ export const PROJECTS_PT: Record<string, ProjectText> = {
     ownership:
       "Projeto pessoal independente. Eu desenhei e implementei o backend NestJS, o schema Prisma/pgvector, os serviços de memória, a API de chat por SSE e o frontend React + Vite.",
     status:
-      "Projeto pessoal full stack revisado em dezembro de 2026. Autenticação, chat com streaming, memória em quatro camadas, ditado por voz, histórico com paginação por cursor, menu de perfil e o modal de configurações em três abas estão implementados.",
+      "Autenticação, chat com streaming, memória em quatro camadas, ditado por voz, histórico com paginação por cursor, menu de perfil e o modal de configurações em três abas estão implementados.",
     cardStatus: "Chat com streaming, memória em camadas e painel de recall ao vivo.",
     entryPoint: "Como quatro camadas de memória dividem o orçamento do prompt",
     heroAlt: "Chat do Memora com o chip Memória usada e o painel O que o Memora lembrou aberto",
@@ -254,11 +254,11 @@ export const PROJECTS_PT: Record<string, ProjectText> = {
       "four-layer-memory": {
         title: "Dividir a memória em quatro camadas",
         homeSummary:
-          "Cada resposta usa uma janela recente, um resumo contínuo, recuperação semântica com pgvector entre conversas e fatos duráveis de UserMemory extraídos de forma assíncrona.",
+          "Cada resposta usa uma janela recente, um resumo contínuo, recuperação semântica com pgvector na mesma conversa e fatos duráveis de UserMemory que atravessam conversas.",
         context:
-          "Uma janela recente fixa esquece turnos antigos. Mandar o histórico inteiro desperdiça o orçamento de contexto. Fatos entre conversas precisam de um store que não esteja preso a um único fio.",
+          "Uma janela recente fixa esquece turnos antigos na mesma conversa. Mandar o histórico inteiro desperdiça o orçamento de contexto. Fatos que precisam sobreviver numa conversa nova pedem um store que não esteja preso a um único fio.",
         decision:
-          "Montar o contexto a partir de quatro fontes em paralelo: as últimas N mensagens, o resumo mais recente da conversa, as top-K mensagens semelhantes via pgvector HNSW com piso de similaridade, e fatos de UserMemory extraídos depois que o turno termina. Embedding, resumo e extração ficam fora do caminho quente para uma chamada lenta ao modelo não quebrar a resposta.",
+          "Montar o contexto a partir de quatro fontes em paralelo: as últimas N mensagens, o resumo mais recente da conversa, as top-K mensagens semelhantes via pgvector HNSW filtradas por conversationId, e fatos de UserMemory extraídos depois que o turno termina. Embedding, resumo e extração ficam fora do caminho quente para uma chamada lenta ao modelo não quebrar a resposta.",
         alternatives: [
           "Manter só uma janela de mensagens recentes",
           "Persistir o transcript completo em todo prompt",
@@ -267,7 +267,7 @@ export const PROJECTS_PT: Record<string, ProjectText> = {
         tradeoffs: [
           "Mais peças móveis do que um proxy simples de chat",
           "Limiares de similaridade e tetos precisam de ajuste",
-          "Conversas longas cabem no orçamento enquanto fatos antigos sobrevivem entre chats",
+          "Conversas longas cabem no orçamento enquanto o UserMemory guarda fatos duráveis entre chats",
         ],
       },
       "memory-transparency": {
@@ -307,7 +307,7 @@ export const PROJECTS_PT: Record<string, ProjectText> = {
       "Transparência na interface torna um sistema de memória em camadas inspecionável, em vez de mágico.",
     ],
     snippetCaptions: [
-      "As quatro recuperações rodam em paralelo depois de um único embedding da consulta; em seguida o prompt é montado numa ordem fixa.",
+      "As quatro recuperações rodam em paralelo depois de um único embedding da consulta — a busca pgvector fica filtrada por conversationId; em seguida o prompt é montado numa ordem fixa.",
     ],
     flow: [
       {
@@ -320,7 +320,7 @@ export const PROJECTS_PT: Record<string, ProjectText> = {
       },
       {
         title: "Montar contexto de memória",
-        explanation: "Quatro camadas resolvem em paralelo: janela recente, resumo contínuo, recuperação com pgvector e fatos de UserMemory.",
+        explanation: "Quatro camadas resolvem em paralelo: janela recente, resumo contínuo, recuperação com pgvector na mesma conversa e fatos de UserMemory entre conversas.",
       },
       {
         title: "Transmitir a resposta",

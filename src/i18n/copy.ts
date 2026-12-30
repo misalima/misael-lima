@@ -8,14 +8,14 @@ export const PROFILE_COPY = {
     about: [
       "Alongside my work as a full-stack developer at Centro de Inovação EDGE, I also work as a pedagogical coordinator in public education. Moving between those two worlds has taught me to turn complex, human workflows into clear data models, rules, and software behavior.",
       "My engineering work centers on backend architecture and product delivery: modeling domains in PostgreSQL, designing asynchronous workflows, and connecting them to interfaces people can actually use. I work across the stack when a product needs it, while deliberately going deeper on backend and systems engineering.",
-      "Software engineering is my long-term direction. I’m especially interested in backend-focused, product-minded teams — including international remote roles.",
+      "I’m especially interested in backend-focused, product-minded teams — including international remote roles.",
     ],
   },
   pt: {
     about: [
       "Além do meu trabalho como desenvolvedor full stack no Centro de Inovação EDGE, atuo como coordenador pedagógico na educação pública. Circular entre esses dois ambientes me ensinou a transformar processos humanos e complexos em modelos de dados, regras e comportamentos explícitos de sistema.",
       "Meu trabalho em engenharia se concentra em arquitetura de backend e entrega de produto: modelar domínios em PostgreSQL, desenhar fluxos assíncronos e conectá-los a interfaces que as pessoas realmente usam. Atuo em toda a stack quando o produto pede, enquanto aprofundo minha especialização em backend e sistemas.",
-      "Minha direção de longo prazo é a engenharia de software. Tenho especial interesse em times orientados a produto, com foco em backend — inclusive em vagas remotas internacionais.",
+      "Tenho especial interesse em times orientados a produto, com foco em backend — inclusive em vagas remotas internacionais.",
     ],
   },
 } as const
@@ -25,7 +25,7 @@ export const EDUCATION_COPY = {
     {
       institution: "Federal Institute of Alagoas (IFAL), Arapiraca Campus",
       degree: "Bachelor’s degree in Information Systems",
-      status: "Expected February 2027",
+      status: "Expected June 2027",
     },
     {
       institution: "State University of Alagoas (UNEAL)",
@@ -37,7 +37,7 @@ export const EDUCATION_COPY = {
     {
       institution: "Instituto Federal de Alagoas (IFAL), Campus Arapiraca",
       degree: "Bacharelado em Sistemas de Informação",
-      status: "Conclusão prevista para fevereiro de 2027",
+      status: "Previsão jun/2027",
     },
     {
       institution: "Universidade Estadual de Alagoas (UNEAL)",
@@ -78,11 +78,11 @@ export const EXPERIENCE_COPY = {
       group: "software" as const,
     },
     {
-      title: "Backend Development Apprentice",
+      title: "Backend Development Volunteer",
       organization: "DIT, Instituto Federal de Alagoas (IFAL)",
       period: "Jan 2024 to Jun 2025",
       summary:
-        "Apprenticeship at IFAL’s IT directorate building Go REST APIs and an authentication microservice.",
+        "Volunteer work at IFAL’s IT directorate building Go REST APIs and an authentication microservice.",
       points: [
         "I developed REST APIs in Go with GORM and PostgreSQL.",
         "I worked on an authentication microservice used by institutional systems.",
@@ -133,11 +133,11 @@ export const EXPERIENCE_COPY = {
       group: "software" as const,
     },
     {
-      title: "Aprendiz de desenvolvimento backend",
+      title: "Voluntário de desenvolvimento backend",
       organization: "DIT, Instituto Federal de Alagoas (IFAL)",
       period: "jan. de 2024 a jun. de 2025",
       summary:
-        "Aprendizagem na diretoria de TI do IFAL construindo APIs REST em Go e um microsserviço de autenticação.",
+        "Trabalho voluntário na diretoria de TI do IFAL construindo APIs REST em Go e um microsserviço de autenticação.",
       points: [
         "Desenvolvi APIs REST em Go com GORM e PostgreSQL.",
         "Trabalhei num microsserviço de autenticação usado por sistemas institucionais.",
@@ -164,25 +164,25 @@ export const ARTICLE_COPY = {
   en: [
     {
       description:
-        "How retrieval-augmented generation changes context handling in a long-lived chat, including embeddings, similarity thresholds and the limits of vector search. A practical implementation note, not an operations case study.",
+        "How retrieval-augmented generation changes context handling in a long-lived chat, including embeddings, similarity thresholds, and the limits of vector search.",
     },
     {
       description:
-        "A learning project: integrating an LLM chat into a NestJS backend using GitHub Models, keeping the first iteration off paid inference APIs.",
+        "Integrating an LLM chat into a NestJS backend using GitHub Models, keeping the first iteration off paid inference APIs.",
     },
     {
       description:
-        "A tutorial applying ports and adapters in a small Go REST API so domain rules stay independent from HTTP and persistence.",
+        "Applying ports and adapters in a small Go REST API so domain rules stay independent from HTTP and persistence.",
     },
   ],
   pt: [
     {
       description:
-        "Como retrieval-augmented generation muda o tratamento de contexto num chat de longa duração. Embeddings, limiares de similaridade e os limites da busca vetorial. Nota de implementação, não um caso de operação em produção.",
+        "Como retrieval-augmented generation muda o tratamento de contexto num chat de longa duração: embeddings, limiares de similaridade e os limites da busca vetorial.",
     },
     {
       description:
-        "Projeto de aprendizado: chat com LLM num backend NestJS usando GitHub Models, sem pagar API de inferência na primeira versão.",
+        "Como integrar chat com LLM num backend NestJS usando GitHub Models, sem pagar API de inferência na primeira versão.",
     },
     {
       description:

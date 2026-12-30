@@ -21,8 +21,12 @@ export function Hero() {
           <p className="mt-5 max-w-[22ch] font-display text-2xl leading-snug tracking-[-0.02em] text-ink sm:text-[1.75rem]">
             {t.headline}
           </p>
-          <p className="mt-4 max-w-[62ch] text-base leading-7 text-mute">{t.summary}</p>
-          <p className="mt-4 text-sm text-accent-strong">{t.currentRole}</p>
+          {t.summary ? (
+            <p className="mt-4 max-w-[62ch] text-base leading-7 text-mute">{t.summary}</p>
+          ) : null}
+          {t.currentRole ? (
+            <p className="mt-4 text-sm text-accent-strong">{t.currentRole}</p>
+          ) : null}
           <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
             <ButtonLink href={SOCIAL_LINKS.email}>
               <IconMail />

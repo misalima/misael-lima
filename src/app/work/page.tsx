@@ -3,7 +3,8 @@ import { WorkList } from "@/components/projects/work-list"
 
 export const metadata: Metadata = {
   title: "Projects",
-  description: "Case studies: school software and a Go backend, with implementation status and technical decisions.",
+  description:
+    "Case studies for FélixHub, EduNex, and Memora: context, implementation status, and technical decisions.",
   alternates: { canonical: "/work" },
 }
 

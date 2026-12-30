@@ -120,14 +120,14 @@ export const PROJECTS: Project[] = [
     ownership:
       "Independent personal project. I designed and implemented the Go backend, PostgreSQL schema and job worker, WebSocket ticket flow, and the Next.js frontend end to end. The frontend repository is private; the backend is public on GitHub.",
     status:
-      "Full-stack product reviewed December 2026. Authentication, multi-school workspaces, lesson-plan upload, asynchronous AI analysis, live status updates, coordinator review, and profile preferences are implemented. Link points to the public Go backend.",
+      "Authentication, multi-school workspaces, lesson-plan upload, asynchronous AI analysis, live status updates, coordinator review, and profile preferences are implemented. The public link points to the Go backend on the develop branch.",
     cardStatus: "Full-stack product with AI analysis and coordinator review.",
     entryPoint: "Why analysis runs in a PostgreSQL job queue",
     statusUpdated: "2026-12",
     stack: ["Go", "PostgreSQL", "Next.js", "React", "Redux Toolkit", "Tailwind CSS", "Supabase", "Groq"],
     categories: ["PRODUCT", "FULL STACK", "APPLIED AI"],
     maturity: MATURITY.PERSONAL,
-    github: "https://github.com/misalima/edunex-backend",
+    github: "https://github.com/misalima/edunex-backend/tree/develop",
     featured: true,
     media: {
       hero: PROJECT_MEDIA.edunex.hero,
@@ -246,23 +246,24 @@ export const PROJECTS: Project[] = [
     snippets: [
       {
         language: "go",
-        filename: "infra/postgres/job_queue.go",
+        filename: "internal/infra/postgres/analysis_job_repository.go",
         caption:
-          "Workers claim the next runnable job with FOR UPDATE SKIP LOCKED so two processes cannot analyze the same lesson plan.",
-        code: `const claimJobSQL = \`
-UPDATE analysis_jobs
-SET status = 'running',
-    attempts = attempts + 1,
-    claimed_at = NOW()
-WHERE id = (
-  SELECT id FROM analysis_jobs
-  WHERE status = 'pending'
-  ORDER BY created_at
-  FOR UPDATE SKIP LOCKED
+          "Workers claim the next pending job with FOR UPDATE SKIP LOCKED, then mark it processing and bump attempts in the same transaction.",
+        code: `err := txSilent.Raw(\`
+  SELECT * FROM analysis_jobs
+  WHERE status = 'pending' AND attempts < ?
+  ORDER BY created_at ASC
   LIMIT 1
-)
-RETURNING id, lesson_plan_id, attempts
-\``,
+  FOR UPDATE SKIP LOCKED
+\`, maxAttempts).Scan(&job).Error
+
+result := tx.Model(&job).
+  Where("attempts < ?", maxAttempts).
+  Updates(map[string]interface{}{
+    "status":     domain.JobProcessing,
+    "started_at": now,
+    "attempts":   job.Attempts + 1,
+  })`,
       },
     ],
     flow: [
@@ -309,7 +310,7 @@ RETURNING id, lesson_plan_id, attempts
     ownership:
       "Independent personal project. I designed and implemented the NestJS backend, Prisma/pgvector schema, memory services, SSE chat API, and the React + Vite frontend.",
     status:
-      "Full-stack personal project reviewed December 2026. Auth, streaming chat, four-layer memory, voice dictation, cursor-paginated history, profile menu, and the three-tab settings modal are implemented.",
+      "Auth, streaming chat, four-layer memory, voice dictation, cursor-paginated history, profile menu, and the three-tab settings modal are implemented.",
     cardStatus: "Streaming chat with multi-layer memory and a live recall panel.",
     entryPoint: "How four memory layers share one prompt budget",
     statusUpdated: "2026-12",
@@ -372,11 +373,11 @@ RETURNING id, lesson_plan_id, attempts
         projectSlug: "memora",
         featured: true,
         homeSummary:
-          "Each reply draws from a recent window, a rolling summary, cross-conversation pgvector retrieval, and durable UserMemory facts extracted asynchronously.",
+          "Each reply draws from a recent window, a rolling summary, same-conversation pgvector retrieval, and durable UserMemory facts that travel across conversations.",
         context:
-          "A fixed recent window forgets older turns. Sending the whole history wastes the context budget. Cross-conversation facts need a store that is not tied to one thread.",
+          "A fixed recent window forgets older turns in the same chat. Sending the whole history wastes the context budget. Facts that should survive into a new conversation need a store that is not tied to one thread.",
         decision:
-          "Build context from four parallel sources: the last N messages, the latest conversation summary, top-K similar messages via pgvector HNSW with a similarity floor, and UserMemory facts extracted after the turn completes. Embedding, summarization, and extraction stay off the hot path so a slow model call cannot break the reply.",
+          "Build context from four parallel sources: the last N messages, the latest conversation summary, top-K similar messages via pgvector HNSW filtered by conversationId, and UserMemory facts extracted after the turn completes. Embedding, summarization, and extraction stay off the hot path so a slow model call cannot break the reply.",
         alternatives: [
           "Keep only a recent message window",
           "Persist full transcripts into every prompt",
@@ -385,7 +386,7 @@ RETURNING id, lesson_plan_id, attempts
         tradeoffs: [
           "More moving parts than a simple chat proxy",
           "Similarity thresholds and caps need tuning",
-          "Long conversations stay within budget while older facts survive across chats",
+          "Long conversations stay within budget while UserMemory keeps durable facts across chats",
         ],
       },
       {
@@ -436,7 +437,11 @@ RETURNING id, lesson_plan_id, attempts
         code: `const [shortTerm, longTerm, summary, userMemories] =
   await Promise.all([
     this.shortTerm.getRecent(conversationId),
-    this.longTerm.search(queryEmbedding),
+    this.longTermMemory.retrieveRelevantContext(
+      conversationId,
+      queryEmbedding,
+      excludeMessageId,
+    ),
     this.summary.getLatest(conversationId),
     this.userMemory.retrieve(userId, queryEmbedding),
   ])
@@ -464,7 +469,7 @@ return this.buildMessages({
       {
         id: "memory",
         title: "Build memory context",
-        explanation: "Four layers resolve in parallel: recent window, rolling summary, pgvector retrieval, and UserMemory facts.",
+        explanation: "Four layers resolve in parallel: recent window, rolling summary, same-conversation pgvector retrieval, and cross-conversation UserMemory facts.",
       },
       {
         id: "stream",

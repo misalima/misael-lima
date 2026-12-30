@@ -21,12 +21,18 @@ export function CaseStudy({ project }: { project: Project }) {
   const { locale, t } = useLocale()
   const item = localizeProject(project, locale)
   const metrics = getVerifiedMetrics(item)
-  const next = CASE_STUDIES.find((entry) => entry.slug !== item.slug)
-  const nextItem = next ? localizeProject(next, locale) : null
+  const currentIndex = CASE_STUDIES.findIndex((entry) => entry.slug === item.slug)
+  const next =
+    CASE_STUDIES.length > 1 && currentIndex >= 0
+      ? CASE_STUDIES[(currentIndex + 1) % CASE_STUDIES.length]
+      : undefined
+  const nextItem = next && next.slug !== item.slug ? localizeProject(next, locale) : null
   const hasGallery = item.media.gallery.some((entry) => Boolean(entry.src))
   const architectureEvidence =
     item.slug === "edunex" && item.decisions?.some((entry) => entry.id === "async-ai")
-      ? item.snippets?.find((snippet) => snippet.filename === "infra/postgres/job_queue.go")
+      ? item.snippets?.find(
+          (snippet) => snippet.filename === "internal/infra/postgres/analysis_job_repository.go",
+        )
       : item.slug === "memora" && item.decisions?.some((entry) => entry.id === "four-layer-memory")
         ? item.snippets?.find((snippet) => snippet.filename === "memory/memory.service.ts")
         : undefined
@@ -108,14 +114,15 @@ export function CaseStudy({ project }: { project: Project }) {
             <h2 className="text-2xl text-ink">{t.status}</h2>
             <p className="mt-3 max-w-[68ch] text-base leading-[1.65] text-mute">
               {item.status}
-              {item.institutionalSite && (
+              {item.institutionalSite ? (
                 <>
                   {" "}
                   <a href={item.institutionalSite} className="text-ink underline hover:text-accent-strong">
                     {t.institutionalSite}
-                  </a>.
+                  </a>
+                  .
                 </>
-              )}
+              ) : null}
             </p>
           </section>
         </div>

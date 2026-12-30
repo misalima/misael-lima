@@ -8,13 +8,7 @@ export function JsonLd() {
     name: SITE.name,
     jobTitle: "Software Engineer",
     url: SITE.url,
-    sameAs: [
-      SOCIAL_LINKS.github,
-      SOCIAL_LINKS.linkedin,
-      SOCIAL_LINKS.medium,
-      SOCIAL_LINKS.instagram,
-    ],
-    telephone: "+5582988434518",
+    sameAs: [SOCIAL_LINKS.github, SOCIAL_LINKS.linkedin, SOCIAL_LINKS.medium],
     address: {
       "@type": "PostalAddress",
       addressCountry: "BR",
