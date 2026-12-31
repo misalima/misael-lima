@@ -3,7 +3,7 @@ export const PROFILE = {
   role: "Software Engineer",
   location: "Brazil",
   eyebrow: "Software engineer · Brazil",
-  headline: "Backend engineer working with Go, TypeScript and PostgreSQL",
+  headline: "Software Engineer",
   summary:
     "Brazilian software engineer focused on backend systems, end-to-end products, and applied AI.",
   about: [
