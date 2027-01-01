@@ -5,6 +5,7 @@ import { IconArrowRight } from "@/components/ui/icons"
 import { ProjectMedia } from "@/components/projects/project-media"
 import type { Project } from "@/content/types"
 import { useLocale } from "@/i18n/provider"
+import { localizedPath } from "@/i18n/routing"
 import { cn } from "@/lib/utils"
 
 export function ProjectCard({
@@ -14,14 +15,15 @@ export function ProjectCard({
   project: Project
   layout?: "grid" | "product" | "system"
 }) {
-  const { t } = useLocale()
+  const { locale, t } = useLocale()
+  const href = localizedPath(locale, `/work/${project.slug}`)
   const cta = project.entryPoint ?? t.viewCaseStudy
 
   if (layout === "product") {
     return (
       <article className="border-b border-line py-8 sm:py-10">
         <Link
-          href={`/work/${project.slug}`}
+          href={href}
           className="group grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] lg:items-end lg:gap-12"
         >
           <ProjectMedia
@@ -52,7 +54,7 @@ export function ProjectCard({
     return (
       <article className="border-b border-line py-8 sm:py-10">
         <Link
-          href={`/work/${project.slug}`}
+          href={href}
           className="group grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] lg:items-center lg:gap-12"
         >
           <div className="min-w-0 order-2 lg:order-1">
@@ -84,7 +86,7 @@ export function ProjectCard({
 
   return (
     <article className="border-r border-b border-line transition-[box-shadow] duration-200 ease-[var(--ease-out-soft)] hover:shadow-[inset_0_0_0_1px_var(--color-accent)]">
-      <Link href={`/work/${project.slug}`} className="group flex h-full cursor-pointer flex-col p-6">
+      <Link href={href} className="group flex h-full cursor-pointer flex-col p-6">
         <p className="text-sm text-faint">{project.categories.join(" · ")}</p>
         <h3 className="mt-2 text-2xl text-ink sm:text-[1.75rem]">{project.name}</h3>
         <p className="mt-2 text-sm leading-6 text-mute">{project.tagline}</p>

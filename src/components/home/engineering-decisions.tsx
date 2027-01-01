@@ -3,12 +3,13 @@
 import Link from "next/link"
 import { IconArrowRight } from "@/components/ui/icons"
 import { Section, SectionHeading } from "@/components/layout/section"
-import { localizedProjects } from "@/i18n/localize"
+import { localizedCaseStudies } from "@/i18n/localize"
 import { useLocale } from "@/i18n/provider"
+import { localizedPath } from "@/i18n/routing"
 
 export function EngineeringDecisions() {
   const { locale, t } = useLocale()
-  const decisions = localizedProjects(locale).flatMap((project) =>
+  const decisions = localizedCaseStudies(locale).flatMap((project) =>
     (project.decisions ?? [])
       .filter((decision) => decision.featured)
       .map((decision) => ({ ...decision, projectName: project.name })),
@@ -29,7 +30,7 @@ export function EngineeringDecisions() {
               <p className="mt-2 max-w-2xl text-sm leading-6 text-mute">{decision.homeSummary}</p>
             </div>
             <Link
-              href={`/work/${decision.projectSlug}#${decision.id}`}
+              href={`${localizedPath(locale, `/work/${decision.projectSlug}`)}#${decision.id}`}
               className="inline-flex items-center gap-2 text-sm text-mute transition-colors hover:text-ink"
             >
               {t.readDecision}

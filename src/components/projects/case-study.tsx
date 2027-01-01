@@ -14,6 +14,7 @@ import { CASE_STUDIES } from "@/content/projects"
 import { getVerifiedMetrics } from "@/lib/projects"
 import { localizeProject } from "@/i18n/localize"
 import { useLocale } from "@/i18n/provider"
+import { localizedPath } from "@/i18n/routing"
 import { SOCIAL_LINKS } from "@/config/links"
 import type { Project } from "@/content/types"
 
@@ -21,12 +22,21 @@ export function CaseStudy({ project }: { project: Project }) {
   const { locale, t } = useLocale()
   const item = localizeProject(project, locale)
   const metrics = getVerifiedMetrics(item)
-  const next = CASE_STUDIES.find((entry) => entry.slug !== item.slug)
-  const nextItem = next ? localizeProject(next, locale) : null
+  const currentIndex = CASE_STUDIES.findIndex((entry) => entry.slug === item.slug)
+  const next =
+    CASE_STUDIES.length > 1 && currentIndex >= 0
+      ? CASE_STUDIES[(currentIndex + 1) % CASE_STUDIES.length]
+      : undefined
+  const nextItem = next && next.slug !== item.slug ? localizeProject(next, locale) : null
   const hasGallery = item.media.gallery.some((entry) => Boolean(entry.src))
-  const architectureEvidence = item.slug === "edunex" && item.decisions?.some((entry) => entry.id === "hexagonal")
-    ? item.snippets?.find((snippet) => snippet.filename === "lessonplan/analyzer.go")
-    : undefined
+  const architectureEvidence =
+    item.slug === "edunex" && item.decisions?.some((entry) => entry.id === "async-ai")
+      ? item.snippets?.find(
+          (snippet) => snippet.filename === "internal/infra/postgres/analysis_job_repository.go",
+        )
+      : item.slug === "memora" && item.decisions?.some((entry) => entry.id === "four-layer-memory")
+        ? item.snippets?.find((snippet) => snippet.filename === "memory/memory.service.ts")
+        : undefined
   const remainingSnippets = item.snippets?.filter((snippet) => snippet !== architectureEvidence) ?? []
 
   const toc: Array<{ id: string; label: string }> = [
@@ -105,14 +115,15 @@ export function CaseStudy({ project }: { project: Project }) {
             <h2 className="text-2xl text-ink">{t.status}</h2>
             <p className="mt-3 max-w-[68ch] text-base leading-[1.65] text-mute">
               {item.status}
-              {item.institutionalSite && (
+              {item.institutionalSite ? (
                 <>
                   {" "}
                   <a href={item.institutionalSite} className="text-ink underline hover:text-accent-strong">
                     {t.institutionalSite}
-                  </a>.
+                  </a>
+                  .
                 </>
-              )}
+              ) : null}
             </p>
           </section>
         </div>
@@ -170,7 +181,10 @@ export function CaseStudy({ project }: { project: Project }) {
           <h2 className="text-2xl text-ink">{t.decisionsTitle}</h2>
           <div className="mt-4">
             {item.decisions.map((decision) => {
-              const evidence = decision.id === "hexagonal" ? architectureEvidence : undefined
+              const evidence =
+                decision.id === "async-ai" || decision.id === "four-layer-memory"
+                  ? architectureEvidence
+                  : undefined
               return (
                 <div key={decision.id} id={decision.id} className="scroll-mt-28">
                   <EngineeringDecision
@@ -234,12 +248,15 @@ export function CaseStudy({ project }: { project: Project }) {
 
       <Container className="mt-16 flex flex-col gap-6 border-t border-line pt-10 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
-          <Link href="/work" className="text-sm text-mute transition-colors hover:text-accent-strong">
+          <Link
+            href={localizedPath(locale, "/work")}
+            className="text-sm text-mute transition-colors hover:text-accent-strong"
+          >
             {t.backToWork}
           </Link>
           {nextItem ? (
             <Link
-              href={`/work/${nextItem.slug}`}
+              href={localizedPath(locale, `/work/${nextItem.slug}`)}
               className="text-sm text-mute transition-colors hover:text-accent-strong"
             >
               {t.nextCaseStudy}: {nextItem.name}

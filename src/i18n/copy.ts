@@ -6,16 +6,16 @@ export type { UiCopy }
 export const PROFILE_COPY = {
   en: {
     about: [
-      "Alongside my work as a full-stack developer at Centro de Inovação EDGE, I also work as a pedagogical coordinator in public education. Moving between those two worlds has taught me to turn complex, human workflows into clear data models, rules, and software behavior.",
-      "My engineering work centers on backend architecture and product delivery: modeling domains in PostgreSQL, designing asynchronous workflows, and connecting them to interfaces people can actually use. I work across the stack when a product needs it, while deliberately going deeper on backend and systems engineering.",
-      "Software engineering is my long-term direction. I’m especially interested in backend-focused, product-minded teams — including international remote roles.",
+      "I’m a backend engineer focused on Go, TypeScript, and PostgreSQL — modeling domains, designing asynchronous workflows, and shipping the interfaces people need to use them.",
+      "As a pedagogical coordinator in public education, I translate messy human workflows into data models, which is how FélixHub and EduNex started.",
+      "I’m looking for backend-focused, product-minded teams — especially international remote roles.",
     ],
   },
   pt: {
     about: [
-      "Além do meu trabalho como desenvolvedor full stack no Centro de Inovação EDGE, atuo como coordenador pedagógico na educação pública. Circular entre esses dois ambientes me ensinou a transformar processos humanos e complexos em modelos de dados, regras e comportamentos explícitos de sistema.",
-      "Meu trabalho em engenharia se concentra em arquitetura de backend e entrega de produto: modelar domínios em PostgreSQL, desenhar fluxos assíncronos e conectá-los a interfaces que as pessoas realmente usam. Atuo em toda a stack quando o produto pede, enquanto aprofundo minha especialização em backend e sistemas.",
-      "Minha direção de longo prazo é a engenharia de software. Tenho especial interesse em times orientados a produto, com foco em backend — inclusive em vagas remotas internacionais.",
+      "Sou engenheiro backend focado em Go, TypeScript e PostgreSQL — modelar domínios, desenhar fluxos assíncronos e entregar as interfaces que as pessoas precisam para usá-los.",
+      "Como coordenador pedagógico na educação pública, traduzo fluxos humanos bagunçados em modelos de dados — foi assim que nasceram o FélixHub e o EduNex.",
+      "Busco times orientados a produto, com foco em backend — em especial vagas remotas internacionais.",
     ],
   },
 } as const
@@ -25,7 +25,7 @@ export const EDUCATION_COPY = {
     {
       institution: "Federal Institute of Alagoas (IFAL), Arapiraca Campus",
       degree: "Bachelor’s degree in Information Systems",
-      status: "Expected February 2027",
+      status: "Expected June 2027",
     },
     {
       institution: "State University of Alagoas (UNEAL)",
@@ -37,7 +37,7 @@ export const EDUCATION_COPY = {
     {
       institution: "Instituto Federal de Alagoas (IFAL), Campus Arapiraca",
       degree: "Bacharelado em Sistemas de Informação",
-      status: "Conclusão prevista para fevereiro de 2027",
+      status: "Previsão jun/2027",
     },
     {
       institution: "Universidade Estadual de Alagoas (UNEAL)",
@@ -51,16 +51,18 @@ export const EXPERIENCE_COPY = {
   en: [
     {
       title: "Full-Stack Developer",
-      organization: "Centro de Inovação EDGE",
+      organization: "EDGE Innovation Center (UFAL)",
       period: "Apr 2026 to Present",
       summary:
-        "I work on a client’s AI MVP, with a NestJS backend built around hexagonal architecture and PostgreSQL.",
+        "Building a confidential client MVP with a NestJS hexagonal backend, React, PostgreSQL, Prisma, BullMQ, Redis, and SSE.",
       points: [
-        "I built the PDF processing pipeline with BullMQ, using a worker thread with time and memory limits for text extraction and SSE for live status updates in the frontend.",
-        "I separated failures worth retrying, such as running out of memory, from failures like a timeout on a problematic PDF, so a single file wouldn’t keep tying up the queue.",
-        "I implemented immutable versions of agent configurations so each request stays linked to the version it used.",
+        "Built an asynchronous PDF processing pipeline with BullMQ — text extraction in a worker thread with time/memory limits, and live status updates over SSE.",
+        "Built a Meta Ads integration in NestJS, from OAuth connection to a daily BullMQ collection of Graph API insights per ad account, reprocessing a rolling 28 day window through idempotent PostgreSQL upserts and classifying quota and auth errors so revoked tokens move the connection to a reconnect state.",
+        "Implemented refresh-token rotation with reuse detection in Redis, and a configurable business-rules engine with a React Flow visual editor.",
+        "Separated retryable failures (e.g. out-of-memory) from terminal ones (e.g. timeout on a bad PDF) so one file couldn’t stall the queue.",
+        "Introduced immutable agent-configuration versions so each request stays tied to the version it used.",
       ],
-      note: undefined,
+      note: "Product and client details are omitted under confidentiality obligations.",
       group: "software" as const,
     },
     {
@@ -68,40 +70,43 @@ export const EXPERIENCE_COPY = {
       organization: "DIT, Instituto Federal de Alagoas (IFAL)",
       period: "Jun 2025 to Jun 2026",
       summary:
-        "I worked on the Go backend of a platform for tracking institutional plans, goals, initiatives, and indicators.",
+        "One-year internship on institutional systems at IFAL’s IT directorate, focused on Go APIs and a strategic-planning platform.",
       points: [
-        "I revised the PostgreSQL data model to better reflect how the institution organizes its strategic plans.",
-        "I updated the API endpoints and input validation that relied on that model.",
+        "Worked on the Go backend for tracking institutional plans, goals, initiatives, and indicators.",
+        "Revised the PostgreSQL data model and the API endpoints and validation that depended on it.",
       ],
       note: undefined,
       group: "software" as const,
     },
     {
-      title: "Pedagogical Coordinator",
-      organization: "Secretaria de Estado da Educação de Alagoas",
-      period: "May 2023 to Present",
+      title: "Backend Development Volunteer",
+      organization: "DIT, Instituto Federal de Alagoas (IFAL)",
+      period: "Jan 2024 to Jun 2025",
       summary:
-        "I work with the school staff to organize class councils and follow up with students.",
+        "Volunteer work at IFAL’s IT directorate building Go REST APIs and an authentication microservice.",
       points: [
-        "I built projects like FélixHub based on problems I encountered firsthand in that work.",
+        "Developed REST APIs in Go with GORM and PostgreSQL.",
+        "Contributed to an authentication microservice used by institutional systems.",
       ],
       note: undefined,
-      group: "additional" as const,
+      group: "software" as const,
     },
   ],
   pt: [
     {
-      title: "Desenvolvedor Full Stack",
-      organization: "Centro de Inovação EDGE",
+      title: "Full-Stack Developer",
+      organization: "Centro de Inovação EDGE (UFAL)",
       period: "abr. de 2026 até agora",
       summary:
-        "Trabalho num MVP com IA para um cliente, com backend em NestJS, arquitetura hexagonal e PostgreSQL.",
+        "Trabalho num MVP confidencial de cliente com backend NestJS em arquitetura hexagonal, React, PostgreSQL, Prisma, BullMQ, Redis e SSE.",
       points: [
-        "Construí o pipeline de processamento de PDFs com BullMQ, com extração de texto numa worker thread limitada por tempo e memória e status ao vivo no frontend via SSE.",
+        "Construí o pipeline assíncrono de processamento de PDFs com BullMQ, com extração de texto numa worker thread limitada por tempo e memória e status ao vivo no frontend via SSE.",
+        "Construí uma integração com Meta Ads em NestJS, da conexão via OAuth até uma coleta diária com BullMQ de métricas da Graph API por conta de anúncio, reprocessando uma janela móvel de 28 dias com upserts idempotentes no PostgreSQL e classificando erros de cota e de autenticação para que tokens revogados levem a conexão ao estado de reconexão.",
+        "Implementei rotação de refresh token com detecção de reuso no Redis e um motor configurável de regras de negócio com editor visual em React Flow.",
         "Separei as falhas que valem nova tentativa, como falta de memória, das que não valem, como um timeout, pra um PDF problemático não ficar ocupando a fila.",
         "Implementei o versionamento imutável das configurações dos agentes, pra cada requisição continuar ligada à versão que usou.",
       ],
-      note: undefined,
+      note: "Detalhes de produto e cliente omitidos por obrigação de confidencialidade.",
       group: "software" as const,
     },
     {
@@ -109,25 +114,26 @@ export const EXPERIENCE_COPY = {
       organization: "DIT, Instituto Federal de Alagoas (IFAL)",
       period: "jun. de 2025 a jun. de 2026",
       summary:
-        "Trabalhei no backend em Go de uma plataforma para acompanhar os planos estratégicos da instituição, com metas, iniciativas e indicadores.",
+        "Estágio de um ano em sistemas institucionais na diretoria de TI do IFAL, com foco em APIs em Go e numa plataforma de planejamento estratégico.",
       points: [
-        "Ajustei o modelo de dados no PostgreSQL pra representar melhor como a instituição organiza seus planos estratégicos.",
-        "Revisei os endpoints e as validações de entrada que usavam esse modelo.",
+        "Trabalhei no backend em Go para acompanhar planos institucionais, metas, iniciativas e indicadores.",
+        "Ajustei o modelo de dados no PostgreSQL e os endpoints e validações de entrada que usavam esse modelo.",
       ],
       note: undefined,
       group: "software" as const,
     },
     {
-      title: "Coordenador pedagógico",
-      organization: "Secretaria de Estado da Educação de Alagoas",
-      period: "maio de 2023 até agora",
+      title: "Voluntário de desenvolvimento backend",
+      organization: "DIT, Instituto Federal de Alagoas (IFAL)",
+      period: "jan. de 2024 a jun. de 2025",
       summary:
-        "Organizo os conselhos de classe e acompanho os alunos junto com a equipe da escola.",
+        "Trabalho voluntário na diretoria de TI do IFAL construindo APIs REST em Go e um microsserviço de autenticação.",
       points: [
-        "Construí projetos como o FélixHub a partir de problemas que conheci por dentro nesse trabalho.",
+        "Desenvolvi APIs REST em Go com GORM e PostgreSQL.",
+        "Trabalhei num microsserviço de autenticação usado por sistemas institucionais.",
       ],
       note: undefined,
-      group: "additional" as const,
+      group: "software" as const,
     },
   ],
 } as const
@@ -136,25 +142,25 @@ export const ARTICLE_COPY = {
   en: [
     {
       description:
-        "How retrieval-augmented generation changes context handling in a long-lived chat, including embeddings, similarity thresholds and the limits of vector search. A practical implementation note, not an operations case study.",
+        "How retrieval-augmented generation changes context handling in a long-lived chat, including embeddings, similarity thresholds, and the limits of vector search.",
     },
     {
       description:
-        "A learning project: integrating an LLM chat into a NestJS backend using GitHub Models, keeping the first iteration off paid inference APIs.",
+        "Integrating an LLM chat into a NestJS backend using GitHub Models, keeping the first iteration off paid inference APIs.",
     },
     {
       description:
-        "A tutorial applying ports and adapters in a small Go REST API so domain rules stay independent from HTTP and persistence.",
+        "Applying ports and adapters in a small Go REST API so domain rules stay independent from HTTP and persistence.",
     },
   ],
   pt: [
     {
       description:
-        "Como retrieval-augmented generation muda o tratamento de contexto num chat de longa duração. Embeddings, limiares de similaridade e os limites da busca vetorial. Nota de implementação, não um caso de operação em produção.",
+        "Como retrieval-augmented generation muda o tratamento de contexto num chat de longa duração: embeddings, limiares de similaridade e os limites da busca vetorial.",
     },
     {
       description:
-        "Projeto de aprendizado: chat com LLM num backend NestJS usando GitHub Models, sem pagar API de inferência na primeira versão.",
+        "Como integrar chat com LLM num backend NestJS usando GitHub Models, sem pagar API de inferência na primeira versão.",
     },
     {
       description:

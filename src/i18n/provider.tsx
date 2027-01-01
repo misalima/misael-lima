@@ -1,33 +1,31 @@
 "use client"
 
-import { createContext, useContext, useEffect, useMemo, useState } from "react"
-import { DEFAULT_LOCALE, detectLocale, STORAGE_KEY, type Locale } from "@/i18n/config"
+import { createContext, useContext, useEffect, useMemo } from "react"
+import type { Locale } from "@/i18n/config"
+import { htmlLang } from "@/i18n/routing"
 import { ui, type UiCopy } from "@/i18n/copy"
 
 interface LocaleContextValue {
   locale: Locale
-  setLocale: (locale: Locale) => void
   t: UiCopy
 }
 
 const LocaleContext = createContext<LocaleContextValue | null>(null)
 
-export function LocaleProvider({ children }: { children: React.ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>(DEFAULT_LOCALE)
-
+export function LocaleProvider({
+  locale,
+  children,
+}: {
+  locale: Locale
+  children: React.ReactNode
+}) {
   useEffect(() => {
-    setLocaleState(detectLocale())
-  }, [])
-
-  useEffect(() => {
-    document.documentElement.lang = locale === "pt" ? "pt-BR" : "en"
-    window.localStorage.setItem(STORAGE_KEY, locale)
+    document.documentElement.lang = htmlLang(locale)
   }, [locale])
 
   const value = useMemo(
     () => ({
       locale,
-      setLocale: setLocaleState,
       t: ui(locale),
     }),
     [locale],

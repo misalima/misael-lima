@@ -9,11 +9,30 @@ export const PROJECT_MEDIA = {
     },
   },
   edunex: {
-    hero: null,
-    gallery: [null, null] as Array<string | null>,
+    hero: "/images/projects/edunex/lesson-plans-queue.webp",
+    gallery: {
+      detail: "/images/projects/edunex/lesson-plan-detail.webp",
+      upload: "/images/projects/edunex/lesson-plan-upload.webp",
+      schoolSettings: "/images/projects/edunex/school-settings.webp",
+      profile: "/images/projects/edunex/profile.webp",
+      login: "/images/projects/edunex/login.webp",
+    },
+  },
+  memora: {
+    hero: "/images/projects/memora/chat-memory-panel.webp",
+    gallery: {
+      personalization: "/images/projects/memora/settings-personalization.webp",
+      profileMenu: "/images/projects/memora/chat-profile-menu.webp",
+      general: "/images/projects/memora/settings-general.webp",
+      login: "/images/projects/memora/login.webp",
+    },
   },
 } as const
 
 export const PROFILE_MEDIA = {
   portrait: "/images/portrait.jpg",
+} as const
+
+export const SITE_MEDIA = {
+  ogImage: "/images/og-image.png",
 } as const

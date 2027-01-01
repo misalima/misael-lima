@@ -1,9 +1,9 @@
 "use client"
 
 import { HeroPortrait } from "@/components/home/hero-portrait"
-import { IconArrowDown, IconGithub, IconLinkedin, IconMail } from "@/components/ui/icons"
+import { IconArrowDown, IconDownload, IconGithub, IconLinkedin, IconMail } from "@/components/ui/icons"
 import { ButtonLink } from "@/components/ui/button-link"
-import { SOCIAL_LINKS } from "@/config/links"
+import { RESUME_PATH, SOCIAL_LINKS } from "@/config/links"
 import { SITE } from "@/config/site"
 import { useLocale } from "@/i18n/provider"
 import { scrollToSection } from "@/lib/scroll-to-section"
@@ -18,15 +18,23 @@ export function Hero() {
           <h1 className="max-w-[10ch] text-[clamp(2.75rem,7vw,5rem)] leading-[0.98] tracking-[-0.035em] text-ink">
             {SITE.name}
           </h1>
-          <p className="mt-5 max-w-[22ch] font-display text-2xl leading-snug tracking-[-0.02em] text-ink sm:text-[1.75rem]">
+          <p className="mt-5 max-w-[28ch] font-display text-2xl leading-snug tracking-[-0.02em] text-ink sm:text-[1.75rem]">
             {t.headline}
           </p>
-          <p className="mt-4 max-w-[62ch] text-base leading-7 text-mute">{t.summary}</p>
-          <p className="mt-4 text-sm text-accent-strong">{t.currentRole}</p>
+          {t.summary ? (
+            <p className="mt-4 max-w-[62ch] text-base leading-7 text-mute">{t.summary}</p>
+          ) : null}
+          {t.currentRole ? (
+            <p className="mt-4 text-sm text-accent-strong">{t.currentRole}</p>
+          ) : null}
           <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
             <ButtonLink href={SOCIAL_LINKS.email}>
               <IconMail />
               {t.emailMe}
+            </ButtonLink>
+            <ButtonLink href={RESUME_PATH} variant="secondary" download>
+              <IconDownload />
+              {t.downloadCv}
             </ButtonLink>
             <a
               href={SOCIAL_LINKS.linkedin}

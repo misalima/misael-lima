@@ -1,9 +1,15 @@
+"use client"
+
 import Link from "next/link"
+import { useLocale } from "@/i18n/provider"
+import { localizedPath } from "@/i18n/routing"
 
 export function SiteMark() {
+  const { locale } = useLocale()
+
   return (
     <Link
-      href="/"
+      href={localizedPath(locale, "/")}
       aria-label="misaellima.com"
       className="group inline-flex shrink-0 items-baseline select-none leading-none"
     >

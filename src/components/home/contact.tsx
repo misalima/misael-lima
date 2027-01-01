@@ -2,7 +2,7 @@
 
 import { Section } from "@/components/layout/section"
 import { ButtonLink } from "@/components/ui/button-link"
-import { IconGithub, IconInstagram, IconLinkedin, IconMail, IconWhatsapp } from "@/components/ui/icons"
+import { IconGithub, IconLinkedin, IconMail } from "@/components/ui/icons"
 import { MediumIcon } from "@/components/ui/medium-icon"
 import { SOCIAL_LINKS } from "@/config/links"
 import { useLocale } from "@/i18n/provider"
@@ -13,8 +13,6 @@ export function Contact() {
     { href: SOCIAL_LINKS.linkedin, label: "LinkedIn", icon: IconLinkedin },
     { href: SOCIAL_LINKS.github, label: "GitHub", icon: IconGithub },
     { href: SOCIAL_LINKS.medium, label: "Medium", icon: MediumIcon },
-    { href: SOCIAL_LINKS.instagram, label: "Instagram", icon: IconInstagram },
-    { href: SOCIAL_LINKS.whatsapp, label: "WhatsApp", icon: IconWhatsapp },
   ]
 
   return (
