@@ -129,7 +129,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .project-gallery-dialog[open] {
+  .image-lightbox-dialog[open] {
     animation: flow-crossfade 160ms ease-out both;
   }
 
