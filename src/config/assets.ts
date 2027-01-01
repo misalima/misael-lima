@@ -29,10 +29,6 @@ export const PROJECT_MEDIA = {
   },
 } as const
 
-export const PROFILE_MEDIA = {
-  portrait: "/images/portrait.jpg",
-} as const
-
 export const SITE_MEDIA = {
   ogImage: "/images/og-image.png",
 } as const

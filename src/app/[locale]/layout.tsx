@@ -8,7 +8,7 @@ import { Navbar } from "@/components/layout/navbar"
 import { ScrollSetup } from "@/components/layout/scroll-setup"
 import { SkipLink } from "@/components/layout/skip-link"
 import { JsonLd } from "@/components/seo/json-ld"
-import { SITE } from "@/config/site"
+import { SITE, siteDescription } from "@/config/site"
 import { LOCALES, isLocale, type Locale } from "@/i18n/config"
 import { LocaleProvider } from "@/i18n/provider"
 import { htmlLang, ogLocale } from "@/i18n/routing"
@@ -45,7 +45,7 @@ export async function generateMetadata({
   const locale = raw as Locale
   const meta = buildPageMetadata({
     locale,
-    description: SITE.description,
+    description: siteDescription(locale),
     path: "/",
   })
 
@@ -53,7 +53,7 @@ export async function generateMetadata({
     metadataBase: new URL(SITE.url),
     title: {
       default: SITE.title,
-      template: `%s — ${SITE.name}`,
+      template: `%s | ${SITE.name}`,
     },
     description: meta.description,
     alternates: meta.alternates,

@@ -29,7 +29,7 @@ export function buildPageMetadata({
   const canonicalPath = localizedPath(locale, path)
   const canonical = absoluteLocalizedUrl(SITE.url, locale, path)
   const languages = hreflangAlternates(SITE.url, path)
-  const pageTitle = title ? `${title} — ${SITE.name}` : SITE.title
+  const pageTitle = title ? `${title} | ${SITE.name}` : SITE.title
   const image = ogImage ?? SITE_MEDIA.ogImage
 
   return {

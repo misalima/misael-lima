@@ -6,16 +6,16 @@ export type { UiCopy }
 export const PROFILE_COPY = {
   en: {
     about: [
-      "I’m a backend engineer focused on Go, TypeScript, and PostgreSQL — modeling domains, designing asynchronous workflows, and shipping the interfaces people need to use them.",
-      "As a pedagogical coordinator in public education, I translate messy human workflows into data models, which is how FélixHub and EduNex started.",
-      "I’m looking for backend-focused, product-minded teams — especially international remote roles.",
+      "I’m a software engineer who builds products end to end, mostly on the backend, with Go, TypeScript and PostgreSQL, from data modeling and APIs to the React interfaces on top.",
+      "Working in public education taught me to translate messy human workflows into data models, which is how FélixHub and EduNex started.",
+      "I’m looking for product-minded teams, especially international remote roles.",
     ],
   },
   pt: {
     about: [
-      "Sou engenheiro backend focado em Go, TypeScript e PostgreSQL — modelar domínios, desenhar fluxos assíncronos e entregar as interfaces que as pessoas precisam para usá-los.",
-      "Como coordenador pedagógico na educação pública, traduzo fluxos humanos bagunçados em modelos de dados — foi assim que nasceram o FélixHub e o EduNex.",
-      "Busco times orientados a produto, com foco em backend — em especial vagas remotas internacionais.",
+      "Sou software engineer e construo produtos de ponta a ponta, principalmente no backend, com Go, TypeScript e PostgreSQL, da modelagem de dados e das APIs até as interfaces em React.",
+      "Trabalhar na educação pública me ensinou a traduzir fluxos humanos bagunçados em modelos de dados, e foi assim que nasceram o FélixHub e o EduNex.",
+      "Busco times orientados a produto, em especial vagas remotas internacionais.",
     ],
   },
 } as const
@@ -29,7 +29,7 @@ export const EDUCATION_COPY = {
     },
     {
       institution: "State University of Alagoas (UNEAL)",
-      degree: "Bachelor’s degree in Letters — English",
+      degree: "Bachelor’s degree in Letters (English)",
       status: "2019",
     },
   ],
@@ -41,7 +41,7 @@ export const EDUCATION_COPY = {
     },
     {
       institution: "Universidade Estadual de Alagoas (UNEAL)",
-      degree: "Graduação em Letras — Inglês",
+      degree: "Graduação em Letras (Inglês)",
       status: "2019",
     },
   ],
@@ -56,10 +56,9 @@ export const EXPERIENCE_COPY = {
       summary:
         "Building a confidential client MVP with a NestJS hexagonal backend, React, PostgreSQL, Prisma, BullMQ, Redis, and SSE.",
       points: [
-        "Built an asynchronous PDF processing pipeline with BullMQ — text extraction in a worker thread with time/memory limits, and live status updates over SSE.",
+        "Built an asynchronous PDF processing pipeline with BullMQ, with text extraction in a worker thread with time/memory limits, live status updates over SSE, and clear separation of retryable failures (e.g. out-of-memory) from terminal ones (e.g. timeout on a bad PDF) so one file couldn’t stall the queue.",
         "Built a Meta Ads integration in NestJS, from OAuth connection to a daily BullMQ collection of Graph API insights per ad account, reprocessing a rolling 28 day window through idempotent PostgreSQL upserts and classifying quota and auth errors so revoked tokens move the connection to a reconnect state.",
         "Implemented refresh-token rotation with reuse detection in Redis, and a configurable business-rules engine with a React Flow visual editor.",
-        "Separated retryable failures (e.g. out-of-memory) from terminal ones (e.g. timeout on a bad PDF) so one file couldn’t stall the queue.",
         "Introduced immutable agent-configuration versions so each request stays tied to the version it used.",
       ],
       note: "Product and client details are omitted under confidentiality obligations.",
@@ -100,10 +99,9 @@ export const EXPERIENCE_COPY = {
       summary:
         "Trabalho num MVP confidencial de cliente com backend NestJS em arquitetura hexagonal, React, PostgreSQL, Prisma, BullMQ, Redis e SSE.",
       points: [
-        "Construí o pipeline assíncrono de processamento de PDFs com BullMQ, com extração de texto numa worker thread limitada por tempo e memória e status ao vivo no frontend via SSE.",
+        "Construí o pipeline assíncrono de processamento de PDFs com BullMQ, com extração de texto numa worker thread limitada por tempo e memória, status ao vivo no frontend via SSE, e separação clara entre falhas que valem nova tentativa (como falta de memória) e as que não valem (como timeout num PDF problemático), para um arquivo não ocupar a fila.",
         "Construí uma integração com Meta Ads em NestJS, da conexão via OAuth até uma coleta diária com BullMQ de métricas da Graph API por conta de anúncio, reprocessando uma janela móvel de 28 dias com upserts idempotentes no PostgreSQL e classificando erros de cota e de autenticação para que tokens revogados levem a conexão ao estado de reconexão.",
         "Implementei rotação de refresh token com detecção de reuso no Redis e um motor configurável de regras de negócio com editor visual em React Flow.",
-        "Separei as falhas que valem nova tentativa, como falta de memória, das que não valem, como um timeout, pra um PDF problemático não ficar ocupando a fila.",
         "Implementei o versionamento imutável das configurações dos agentes, pra cada requisição continuar ligada à versão que usou.",
       ],
       note: "Detalhes de produto e cliente omitidos por obrigação de confidencialidade.",

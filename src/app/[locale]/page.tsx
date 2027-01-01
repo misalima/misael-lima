@@ -6,7 +6,7 @@ import { Experience } from "@/components/home/experience"
 import { Hero } from "@/components/home/hero"
 import { SelectedWork } from "@/components/home/selected-work"
 import { Writing } from "@/components/home/writing"
-import { SITE } from "@/config/site"
+import { siteDescription } from "@/config/site"
 import { isLocale, type Locale } from "@/i18n/config"
 import { buildPageMetadata } from "@/lib/seo"
 
@@ -19,7 +19,7 @@ export async function generateMetadata({
   if (!isLocale(raw)) return {}
   return buildPageMetadata({
     locale: raw as Locale,
-    description: SITE.description,
+    description: siteDescription(raw as Locale),
     path: "/",
   })
 }

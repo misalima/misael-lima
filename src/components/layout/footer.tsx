@@ -38,7 +38,7 @@ export function Footer() {
               </li>
             ))}
           </ul>
-          <p className="text-xs text-faint">© 2026</p>
+          <p className="text-xs text-faint">© {new Date().getFullYear()}</p>
         </div>
       </Container>
     </footer>

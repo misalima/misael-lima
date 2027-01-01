@@ -49,8 +49,8 @@ export const PROJECTS_PT: Record<string, ProjectText> = {
     ownership:
       "Eu fiquei com o projeto inteiro, desde a modelagem do banco e a leitura dos relatórios até as telas, as permissões e a publicação do sistema.",
     status:
-      "Eu uso o FélixHub no meu dia a dia como coordenador pedagógico — em especial para simulados e conselhos de classe. Pelos prints dá para ver como o sistema funciona, e no GitHub deixei o código, as migrações do banco e o comando para rodar os testes.",
-    cardStatus: "Eu uso no meu trabalho de coordenação na escola.",
+      "Eu uso o FélixHub no meu dia a dia na escola, em especial para simulados e conselhos de classe. Pelos prints dá para ver como o sistema funciona, e no GitHub deixei o código, as migrações do banco e o comando para rodar os testes.",
+    cardStatus: "Eu uso no meu dia a dia na escola.",
     entryPoint: "Como trato os relatórios do SIGEduc no conselho de classe",
     heroAlt: "Painel de módulos do FélixHub com atalhos para estudantes, dashboard pedagógico, simulados, conselho de classe e ocorrências",
     galleryAlts: [
@@ -241,7 +241,7 @@ export const PROJECTS_PT: Record<string, ProjectText> = {
       "Tela de acesso do Memora.",
     ],
     architectureCaption:
-      "O cliente React transmite o chat por SSE. O NestJS orquestra quatro camadas de memória no PostgreSQL + pgvector e monta o prompt antes de chamar o LLM. Embedding, resumo e extração de UserMemory rodam em background.",
+      "O cliente React transmite o chat por SSE. O NestJS orquestra quatro camadas de memória no PostgreSQL + pgvector e monta o prompt antes de chamar o LLM. Armazenar embeddings das mensagens, resumo e extração de UserMemory rodam em background.",
     nodeNotes: {
       web: "Interface de chat e configurações",
       api: "Auth, chat, SSE",
@@ -258,7 +258,7 @@ export const PROJECTS_PT: Record<string, ProjectText> = {
         context:
           "Uma janela recente fixa esquece turnos antigos na mesma conversa. Mandar o histórico inteiro desperdiça o orçamento de contexto. Fatos que precisam sobreviver numa conversa nova pedem um store que não esteja preso a um único fio.",
         decision:
-          "Montar o contexto a partir de quatro fontes em paralelo: as últimas N mensagens, o resumo mais recente da conversa, as top-K mensagens semelhantes via pgvector HNSW filtradas por conversationId, e fatos de UserMemory extraídos depois que o turno termina. Embedding, resumo e extração ficam fora do caminho quente para uma chamada lenta ao modelo não quebrar a resposta.",
+          "Montar o contexto a partir de quatro fontes em paralelo: as últimas N mensagens, o resumo mais recente da conversa, as top-K mensagens semelhantes via pgvector HNSW filtradas por conversationId, e fatos de UserMemory extraídos depois que o turno termina. Armazenar embeddings das mensagens, resumo e extração ficam fora do caminho quente para uma chamada lenta ao modelo não quebrar a resposta.",
         alternatives: [
           "Manter só uma janela de mensagens recentes",
           "Persistir o transcript completo em todo prompt",
@@ -307,7 +307,7 @@ export const PROJECTS_PT: Record<string, ProjectText> = {
       "Transparência na interface torna um sistema de memória em camadas inspecionável, em vez de mágico.",
     ],
     snippetCaptions: [
-      "As quatro recuperações rodam em paralelo depois de um único embedding da consulta — a busca pgvector fica filtrada por conversationId; em seguida o prompt é montado numa ordem fixa.",
+      "As quatro recuperações rodam em paralelo depois de um único embedding da consulta. A busca pgvector fica filtrada por conversationId; em seguida o prompt é montado numa ordem fixa.",
     ],
     flow: [
       {
