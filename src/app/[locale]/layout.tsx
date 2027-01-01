@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { Geist, Geist_Mono, IBM_Plex_Sans } from "next/font/google"
+import Script from "next/script"
 import { BackToTop } from "@/components/layout/back-to-top"
 import { Footer } from "@/components/layout/footer"
 import { Navbar } from "@/components/layout/navbar"
@@ -85,11 +86,9 @@ export default async function LocaleLayout({
   return (
     <html lang={htmlLang(locale)} suppressHydrationWarning className={`${sans.variable} ${display.variable} ${mono.variable}`}>
       <body className="font-sans antialiased">
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{history.scrollRestoration="manual";var n=performance.getEntriesByType("navigation")[0];var r=n&&n.type==="reload";if(r&&!location.hash){scrollTo(0,0)}else if(!location.hash){scrollTo(0,0)}}catch(e){}})();`,
-          }}
-        />
+        <Script id="scroll-restoration" strategy="beforeInteractive">
+          {`(function(){try{history.scrollRestoration="manual";if(!location.hash)scrollTo(0,0)}catch(e){}})();`}
+        </Script>
         <LocaleProvider locale={locale}>
           <ScrollSetup />
           <SkipLink />
