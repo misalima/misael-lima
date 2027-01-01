@@ -58,7 +58,7 @@ export function ImageLightbox({
     <dialog
       ref={dialog}
       aria-labelledby={titleId}
-      className="image-lightbox-dialog fixed inset-0 z-50 m-0 flex h-dvh max-h-none w-screen max-w-none flex-col border-0 bg-transparent p-0 text-ink open:flex backdrop:bg-black/90"
+      className="image-lightbox-dialog fixed inset-0 z-50 m-0 hidden h-dvh max-h-none w-screen max-w-none flex-col border-0 bg-transparent p-0 text-ink open:flex backdrop:bg-black/90"
       onClose={onClose}
       onCancel={(event) => {
         event.preventDefault()
