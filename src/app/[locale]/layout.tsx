@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { Geist, Geist_Mono, IBM_Plex_Sans } from "next/font/google"
 import Script from "next/script"
+import { Analytics } from "@vercel/analytics/next"
 import { BackToTop } from "@/components/layout/back-to-top"
 import { Footer } from "@/components/layout/footer"
 import { Navbar } from "@/components/layout/navbar"
@@ -98,6 +99,7 @@ export default async function LocaleLayout({
           <Footer />
           <BackToTop />
         </LocaleProvider>
+        <Analytics />
       </body>
     </html>
   )
