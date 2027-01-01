@@ -30,6 +30,7 @@ export const UI = {
     summary:
       "I build products end to end, mostly on the backend, with Go, TypeScript and PostgreSQL, from data modeling and APIs to the React interfaces on top.",
     timezone: "Brazil · UTC−3",
+    portraitAlt: "Portrait of Misael Lima",
     selectedWork: "Projects",
     selectedWorkDescription: "Selected projects with context, what ships today, and the engineering decisions behind them.",
     viewCaseStudy: "View case study",
@@ -159,6 +160,7 @@ export const UI = {
     summary:
       "Construo produtos de ponta a ponta, principalmente no backend, com Go, TypeScript e PostgreSQL, da modelagem de dados e das APIs até as interfaces em React.",
     timezone: "Brasil · UTC−3",
+    portraitAlt: "Retrato de Misael Lima",
     selectedWork: "Projetos",
     selectedWorkDescription: "Estudos de caso com contexto, o que funciona hoje e as decisões por trás.",
     viewCaseStudy: "Ver estudo de caso",

@@ -1,5 +1,6 @@
 "use client"
 
+import { HeroPortrait } from "@/components/home/hero-portrait"
 import { IconArrowDown, IconDownload, IconGithub, IconLinkedin, IconMail } from "@/components/ui/icons"
 import { ButtonLink } from "@/components/ui/button-link"
 import { RESUME_PATH, SOCIAL_LINKS } from "@/config/links"
@@ -12,8 +13,8 @@ export function Hero() {
 
   return (
     <section className="flex min-h-[calc(100svh-4rem)] flex-col justify-center py-12 sm:py-16">
-      <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
-        <div className="hero-copy max-w-3xl">
+      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-start gap-10 px-5 sm:px-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.75fr)] lg:items-center lg:gap-16">
+        <div className="hero-copy">
           <h1 className="max-w-[10ch] text-[clamp(2.75rem,7vw,5rem)] leading-[0.98] tracking-[-0.035em] text-ink">
             {SITE.name}
           </h1>
@@ -70,6 +71,7 @@ export function Hero() {
             <IconArrowDown className="transition-transform duration-200 ease-[var(--ease-out-soft)] group-hover:translate-y-0.5" />
           </a>
         </div>
+        <HeroPortrait />
       </div>
     </section>
   )
