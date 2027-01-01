@@ -18,8 +18,8 @@ export const PROJECTS: Project[] = [
     ownership:
       "I handled the project from the database design and report parsing through to the screens, access rules, and deployment.",
     status:
-      "I use FélixHub in my day-to-day work as a pedagogical coordinator — especially for practice exams and class councils. The screenshots show how the interface works, and I’ve put the source code, database migrations, and test command on GitHub.",
-    cardStatus: "I use it in my coordinator work at the school.",
+      "I use FélixHub in my day-to-day work at the school, especially for practice exams and class councils. The screenshots show how the interface works, and I’ve put the source code, database migrations, and test command on GitHub.",
+    cardStatus: "I use it in my day-to-day work at the school.",
     entryPoint: "How I handle SIGEduc reports for class councils",
     statusUpdated: "2026-12",
     stack: ["Next.js", "React", "TypeScript", "PostgreSQL", "Supabase", "TanStack Query", "Vitest"],
@@ -36,7 +36,7 @@ export const PROJECTS: Project[] = [
       gallery: [
         {
           src: PROJECT_MEDIA.felixhub.gallery.overview,
-          alt: "School overview by term, with attendance figures, projected pass rates, and open interventions. Interface in Portuguese — FélixHub serves a Brazilian school.",
+          alt: "School overview by term, with attendance figures, projected pass rates, and open interventions. Interface in Portuguese; FélixHub serves a Brazilian school.",
           type: "dashboard",
         },
         {
@@ -291,7 +291,7 @@ result := tx.Model(&job).
       {
         id: "review",
         title: "Coordinator review",
-        explanation: "Live WebSocket updates (with polling fallback) move the plan through the queue. The coordinator reads the AI analysis, writes a verdict and feedback, and marks the devolutiva as sent.",
+        explanation: "Live WebSocket updates (with polling fallback) move the plan through the queue. The coordinator reads the AI analysis, writes a verdict and feedback, and marks the feedback as sent.",
       },
     ],
   },
@@ -307,7 +307,7 @@ result := tx.Model(&job).
     problem:
       "A single recent-message window loses older context, while dumping whole histories into the prompt wastes tokens and still fails across conversations.",
     solution:
-      "Memora streams replies over SSE while assembling context from four layers in parallel, then shows exactly what was used in an “O que o Memora lembrou” panel. Durable facts are extracted asynchronously into UserMemory and managed from settings.",
+      "Memora streams replies over SSE while assembling context from four layers in parallel, then shows exactly what was used in a “(What Memora remembered)” panel. Durable facts are extracted asynchronously into UserMemory and managed from settings.",
     ownership:
       "Independent personal project. I designed and implemented the NestJS backend, Prisma/pgvector schema, memory services, SSE chat API, and the React + Vite frontend.",
     status:
@@ -322,7 +322,7 @@ result := tx.Model(&job).
     featured: true,
     media: {
       hero: PROJECT_MEDIA.memora.hero,
-      heroAlt: "Memora chat with the Memória usada chip and the O que o Memora lembrou side panel open",
+      heroAlt: "Memora chat with the Memória usada chip and the (What Memora remembered) side panel open",
       heroType: "dashboard",
       gallery: [
         {
@@ -349,7 +349,7 @@ result := tx.Model(&job).
     },
     architecture: {
       caption:
-        "The React client streams chat over SSE. NestJS orchestrates four memory layers against PostgreSQL + pgvector, then builds the prompt before calling the LLM. Embedding, summarization, and UserMemory extraction run in the background.",
+        "The React client streams chat over SSE. NestJS orchestrates four memory layers against PostgreSQL + pgvector, then builds the prompt before calling the LLM. Storing message embeddings, summarization, and UserMemory extraction run in the background.",
       nodes: [
         { id: "web", label: "React + Vite", description: "Chat and settings UI", row: 0, column: 0 },
         { id: "api", label: "NestJS API", description: "Auth, chat, SSE", row: 0, column: 1 },
@@ -378,7 +378,7 @@ result := tx.Model(&job).
         context:
           "A fixed recent window forgets older turns in the same chat. Sending the whole history wastes the context budget. Facts that should survive into a new conversation need a store that is not tied to one thread.",
         decision:
-          "Build context from four parallel sources: the last N messages, the latest conversation summary, top-K similar messages via pgvector HNSW filtered by conversationId, and UserMemory facts extracted after the turn completes. Embedding, summarization, and extraction stay off the hot path so a slow model call cannot break the reply.",
+          "Build context from four parallel sources: the last N messages, the latest conversation summary, top-K similar messages via pgvector HNSW filtered by conversationId, and UserMemory facts extracted after the turn completes. Storing message embeddings, summarization, and extraction stay off the hot path so a slow model call cannot break the reply.",
         alternatives: [
           "Keep only a recent message window",
           "Persist full transcripts into every prompt",
@@ -396,11 +396,11 @@ result := tx.Model(&job).
         projectSlug: "memora",
         featured: true,
         homeSummary:
-          "SSE emits memory metadata before tokens so the UI can open an “O que o Memora lembrou” panel for the current reply.",
+          "SSE emits memory metadata before tokens so the UI can open a “(What Memora remembered)” panel for the current reply.",
         context:
           "Layered memory is hard to trust if the product never shows which excerpts, summary, or user facts entered the prompt.",
         decision:
-          "The stream emits a memory event right after conversationReady and before the first token. The frontend keeps that metadata for the live session and opens a side panel with short-term count, summary preview, RAG excerpts, and user memories. Settings expose a memory toggle, custom instructions, and CRUD for saved facts.",
+          "The stream emits a memory event right after conversationReady and before the first token. The frontend keeps that metadata for the live session and opens a “(What Memora remembered)” side panel with short-term count, summary preview, RAG excerpts, and user memories. Settings expose a memory toggle, custom instructions, and CRUD for saved facts.",
         alternatives: [
           "Hide retrieval entirely behind the reply",
           "Persist per-message memory metadata in a new table from day one",

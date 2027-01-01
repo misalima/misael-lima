@@ -45,7 +45,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       languages: hreflangAlternates(SITE.url, path),
     },
     openGraph: {
-      title: `${item.name} — ${SITE.name}`,
+      title: `${item.name} | ${SITE.name}`,
       description: item.tagline,
       url: absoluteLocalizedUrl(SITE.url, locale, path),
       locale: ogLocale(locale),
@@ -54,7 +54,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
     twitter: {
       card: "summary_large_image",
-      title: `${item.name} — ${SITE.name}`,
+      title: `${item.name} | ${SITE.name}`,
       description: item.tagline,
       images: item.media.hero ? [item.media.hero] : undefined,
     },
