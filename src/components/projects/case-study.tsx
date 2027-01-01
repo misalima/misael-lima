@@ -5,6 +5,7 @@ import { IconGithub } from "@/components/ui/icons"
 import { ArchitectureDiagram } from "@/components/architecture/architecture-diagram"
 import { CodeSnippet } from "@/components/projects/code-snippet"
 import { EngineeringDecision } from "@/components/projects/engineering-decision"
+import { LightboxTrigger } from "@/components/projects/image-lightbox"
 import { ProjectGallery } from "@/components/projects/project-gallery"
 import { ProjectMedia } from "@/components/projects/project-media"
 import { SystemFlow } from "@/components/projects/system-flow"
@@ -91,15 +92,27 @@ export function CaseStudy({ project }: { project: Project }) {
         </nav>
 
         {item.media.hero ? (
-          <div className="mt-10">
-            <ProjectMedia
-              src={item.media.hero}
-              alt={item.media.heroAlt}
-              fallback={item.media.heroType}
-              title={item.name}
-              priority
-              className="aspect-[16/10] w-full max-w-5xl border border-line"
-            />
+          <div className="mt-10 max-w-5xl">
+            <LightboxTrigger
+              images={[
+                {
+                  src: item.media.hero,
+                  alt: item.media.heroAlt,
+                  fallback: item.media.heroType,
+                },
+              ]}
+              projectName={item.name}
+              className="group block w-full cursor-zoom-in text-left"
+            >
+              <ProjectMedia
+                src={item.media.hero}
+                alt={item.media.heroAlt}
+                fallback={item.media.heroType}
+                title={item.name}
+                priority
+                className="aspect-[16/10] w-full border border-line transition-[border-color] duration-200 ease-[var(--ease-out-soft)] group-hover:border-accent group-focus-visible:border-accent"
+              />
+            </LightboxTrigger>
           </div>
         ) : null}
       </Container>

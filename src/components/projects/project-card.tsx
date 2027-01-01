@@ -2,11 +2,23 @@
 
 import Link from "next/link"
 import { IconArrowRight } from "@/components/ui/icons"
+import { LightboxTrigger, type LightboxImage } from "@/components/projects/image-lightbox"
 import { ProjectMedia } from "@/components/projects/project-media"
 import type { Project } from "@/content/types"
 import { useLocale } from "@/i18n/provider"
 import { localizedPath } from "@/i18n/routing"
 import { cn } from "@/lib/utils"
+
+function cardImages(project: Project): LightboxImage[] {
+  if (!project.media.hero) return []
+  return [
+    {
+      src: project.media.hero,
+      alt: project.media.heroAlt,
+      fallback: project.media.heroType,
+    },
+  ]
+}
 
 export function ProjectCard({
   project,
@@ -18,34 +30,48 @@ export function ProjectCard({
   const { locale, t } = useLocale()
   const href = localizedPath(locale, `/work/${project.slug}`)
   const cta = project.entryPoint ?? t.viewCaseStudy
+  const images = cardImages(project)
 
   if (layout === "product") {
     return (
       <article className="border-b border-line py-8 sm:py-10">
-        <Link
-          href={href}
-          className="group grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] lg:items-end lg:gap-12"
-        >
-          <ProjectMedia
-            src={project.media.hero}
-            alt={project.media.heroAlt}
-            fallback={project.media.heroType}
-            title={project.name}
-            className="aspect-[16/10] w-full border border-line transition-[border-color] duration-200 ease-[var(--ease-out-soft)] group-hover:border-accent group-focus-visible:border-accent"
-          />
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] lg:items-end lg:gap-12">
+          <LightboxTrigger
+            images={images}
+            projectName={project.name}
+            className="group w-full cursor-zoom-in text-left"
+          >
+            <ProjectMedia
+              src={project.media.hero}
+              alt={project.media.heroAlt}
+              fallback={project.media.heroType}
+              title={project.name}
+              className="aspect-[16/10] w-full border border-line transition-[border-color] duration-200 ease-[var(--ease-out-soft)] group-hover:border-accent group-focus-visible:border-accent"
+            />
+          </LightboxTrigger>
           <div className="min-w-0 pb-1">
             <p className="text-sm text-faint">{project.categories.join(" · ")}</p>
-            <h3 className="mt-2 text-2xl text-ink sm:text-[1.75rem]">{project.name}</h3>
+            <h3 className="mt-2 text-2xl text-ink sm:text-[1.75rem]">
+              <Link
+                href={href}
+                className="transition-colors duration-200 hover:text-accent-strong focus-visible:text-accent-strong"
+              >
+                {project.name}
+              </Link>
+            </h3>
             <p className="mt-3 max-w-md text-sm leading-6 text-mute">{project.tagline}</p>
             {project.cardStatus ? (
               <p className="mt-3 max-w-md text-sm leading-6 text-faint">{project.cardStatus}</p>
             ) : null}
-            <span className="mt-6 inline-flex items-center gap-2 text-sm text-mute transition-colors duration-200 group-hover:text-accent-strong">
+            <Link
+              href={href}
+              className="group mt-6 inline-flex items-center gap-2 text-sm text-mute transition-colors duration-200 hover:text-accent-strong focus-visible:text-accent-strong"
+            >
               {cta}
               <IconArrowRight className="transition-transform duration-200 ease-[var(--ease-out-soft)] group-hover:translate-x-0.5" />
-            </span>
+            </Link>
           </div>
-        </Link>
+        </div>
       </article>
     )
   }
@@ -53,13 +79,17 @@ export function ProjectCard({
   if (layout === "system") {
     return (
       <article className="border-b border-line py-8 sm:py-10">
-        <Link
-          href={href}
-          className="group grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] lg:items-center lg:gap-12"
-        >
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] lg:items-center lg:gap-12">
           <div className="min-w-0 order-2 lg:order-1">
             <p className="text-sm text-faint">{project.categories.join(" · ")}</p>
-            <h3 className="mt-2 text-2xl text-ink sm:text-[1.75rem]">{project.name}</h3>
+            <h3 className="mt-2 text-2xl text-ink sm:text-[1.75rem]">
+              <Link
+                href={href}
+                className="transition-colors duration-200 hover:text-accent-strong focus-visible:text-accent-strong"
+              >
+                {project.name}
+              </Link>
+            </h3>
             <p className="mt-3 max-w-md text-sm leading-6 text-mute">{project.tagline}</p>
             {project.cardStatus ? (
               <p className="mt-3 max-w-md text-sm leading-6 text-faint">{project.cardStatus}</p>
@@ -67,19 +97,28 @@ export function ProjectCard({
             <p className="mt-4 max-w-md font-mono text-[12px] leading-5 text-faint">
               {project.stack.slice(0, 4).join(" → ")}
             </p>
-            <span className="mt-6 inline-flex items-center gap-2 text-sm text-mute transition-colors duration-200 group-hover:text-accent-strong">
+            <Link
+              href={href}
+              className="group mt-6 inline-flex items-center gap-2 text-sm text-mute transition-colors duration-200 hover:text-accent-strong focus-visible:text-accent-strong"
+            >
               {cta}
               <IconArrowRight className="transition-transform duration-200 ease-[var(--ease-out-soft)] group-hover:translate-x-0.5" />
-            </span>
+            </Link>
           </div>
-          <ProjectMedia
-            src={project.media.hero}
-            alt={project.media.heroAlt}
-            fallback={project.media.heroType}
-            title={project.name}
-            className="order-1 aspect-[16/10] w-full border border-line transition-[border-color] duration-200 ease-[var(--ease-out-soft)] group-hover:border-accent group-focus-visible:border-accent lg:order-2"
-          />
-        </Link>
+          <LightboxTrigger
+            images={images}
+            projectName={project.name}
+            className="group order-1 w-full cursor-zoom-in text-left lg:order-2"
+          >
+            <ProjectMedia
+              src={project.media.hero}
+              alt={project.media.heroAlt}
+              fallback={project.media.heroType}
+              title={project.name}
+              className="aspect-[16/10] w-full border border-line transition-[border-color] duration-200 ease-[var(--ease-out-soft)] group-hover:border-accent group-focus-visible:border-accent"
+            />
+          </LightboxTrigger>
+        </div>
       </article>
     )
   }
