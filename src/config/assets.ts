@@ -29,6 +29,11 @@ export const PROJECT_MEDIA = {
   },
 } as const
 
+export const PROFILE_MEDIA = {
+  /** Optimized hero portrait (~1000px WebP). Original JPEG kept at /images/portrait.jpg. */
+  portrait: "/images/portrait.webp",
+} as const
+
 export const SITE_MEDIA = {
   ogImage: "/images/og-image.png",
 } as const
